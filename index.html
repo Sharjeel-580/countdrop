@@ -248,13 +248,28 @@ section{margin-top:0}
 .method{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .method .panel h3{font-size:18px;color:var(--gold2);margin-bottom:8px}
 .method p{color:var(--muted);font-size:13.5px;line-height:1.7;margin:0}
-.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:80;display:grid;place-items:center;padding:18px}
+body.modal-open{overflow:hidden}
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:80;display:grid;place-items:center;padding:18px;overflow-y:auto;overscroll-behavior:contain}
 .modal-backdrop[hidden]{display:none}
-.modal{background:linear-gradient(165deg,var(--card2),var(--card));border:1.5px solid var(--gold);border-radius:18px;padding:26px;max-width:520px;width:100%}
+.modal{background:linear-gradient(165deg,var(--card2),var(--card));border:1.5px solid var(--gold);border-radius:18px;padding:26px;max-width:520px;width:100%;max-height:calc(100dvh - 36px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .modal h3{font-size:26px;color:var(--gold2);margin-bottom:10px}
 .modal p{color:var(--muted);line-height:1.65;font-size:14.5px;margin:0 0 12px}
 .modal p b{color:var(--cream)}
 .modal-actions{display:grid;gap:10px;margin-top:16px}
+/* Download popup: upar title + X hamesha nazar aye, neeche saaray options scroll hon */
+.download-modal{padding:0;display:flex;flex-direction:column;overflow:hidden}
+.modal-head{display:flex;align-items:flex-start;gap:12px;padding:22px 22px 14px;border-bottom:1px solid var(--line);flex:none}
+.modal-head h3{margin:0;flex:1;min-width:0}
+.modal-close{flex:none;width:44px;height:44px;min-width:44px;min-height:44px;border-radius:50%;border:1.5px solid var(--gold);background:rgba(201,164,92,.16);color:var(--gold2);font-size:26px;line-height:1;display:grid;place-items:center;padding:0}
+.modal-close:active{background:rgba(201,164,92,.32)}
+.modal-body{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;padding:16px 22px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(max-width:560px){
+  .modal-backdrop{padding:10px}
+  .modal{max-height:calc(100dvh - 20px)}
+  .modal-head{padding:18px 18px 12px}
+  .modal-head h3{font-size:23px}
+  .modal-body{padding:14px 18px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
 .toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:#0e3b2a;border:1px solid var(--gold);color:var(--cream);padding:12px 20px;border-radius:12px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:92vw;text-align:center}
 .toast.on{opacity:1;transform:translateX(-50%)}
 @media(max-width:900px){
@@ -567,18 +582,23 @@ section{margin-top:0}
   </div>
 </div>
 <div class="modal-backdrop" id="downloadModal" hidden>
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="downloadTitle">
-    <h3 id="downloadTitle">Complete Summary Download</h3>
-    <p>Ek hi file mein saara hisaab: <b>Summary, Top Customers, Top City, Top Books</b>, har customer ki poori history, Country, Daily, Weekly, Monthly, Yearly aur har order ki poori detail — date, naam, masked number, book, city, country, amount, pakka/mumkin/review aur kyun gina.</p>
-    <p><b>Excel ya PDF? Aur kitna save karna hai — sirf Top 10 ya Full List (har minor detail ke saath)?</b></p>
-    <div class="modal-actions">
-      <button class="btn" id="excelFullBtn" type="button">Excel — Complete Summary</button>
-      <button class="btn" id="pdfFullBtn" type="button">PDF — Complete Summary</button>
-      <button class="btn ghost" id="excelTopBtn" type="button">Excel — Top 10 Only</button>
-      <button class="btn ghost" id="pdfTopBtn" type="button">PDF — Top 10 Only</button>
-      <button class="btn ghost" id="csvFullBtn" type="button">CSV — Full Lists (Orders)</button>
-      <button class="btn ghost" id="printFormBtn" type="button">Top Customers Form</button>
-      <button class="btn ghost" id="downloadCloseBtn" type="button">Band Karo</button>
+  <div class="modal download-modal" role="dialog" aria-modal="true" aria-labelledby="downloadTitle">
+    <div class="modal-head">
+      <h3 id="downloadTitle">Complete Summary Download</h3>
+      <button class="modal-close" id="downloadCloseX" type="button" aria-label="Popup band karo">×</button>
+    </div>
+    <div class="modal-body" id="downloadModalBody">
+      <p>Ek hi file mein saara hisaab: <b>Summary, Top Customers, Top City, Top Books</b>, har customer ki poori history, Country, Daily, Weekly, Monthly, Yearly aur har order ki poori detail — date, naam, masked number, book, city, country, amount, pakka/mumkin/review aur kyun gina.</p>
+      <p><b>Excel ya PDF? Aur kitna save karna hai — sirf Top 10 ya Full List (har minor detail ke saath)?</b></p>
+      <div class="modal-actions">
+        <button class="btn" id="excelFullBtn" type="button">Excel — Complete Summary</button>
+        <button class="btn" id="pdfFullBtn" type="button">PDF — Complete Summary</button>
+        <button class="btn ghost" id="excelTopBtn" type="button">Excel — Top 10 Only</button>
+        <button class="btn ghost" id="pdfTopBtn" type="button">PDF — Top 10 Only</button>
+        <button class="btn ghost" id="csvFullBtn" type="button">CSV — Full Lists (Orders)</button>
+        <button class="btn ghost" id="printFormBtn" type="button">Top Customers Form</button>
+        <button class="btn ghost" id="downloadCloseBtn" type="button">Band Karo</button>
+      </div>
     </div>
   </div>
 </div>
@@ -2249,9 +2269,14 @@ function copySummary(){
 function openDownloadModal(){
   if(!stats().live.length){ toast("Pehle data daalo, phir Complete Summary download hogi."); return; }
   $("downloadModal").hidden=false;
-  $("excelFullBtn").focus();
+  document.body.classList.add("modal-open");
+  $("downloadModalBody").scrollTop=0;
+  $("downloadCloseX").focus({preventScroll:true});
 }
-function closeDownloadModal(){ $("downloadModal").hidden=true; }
+function closeDownloadModal(){
+  $("downloadModal").hidden=true;
+  document.body.classList.remove("modal-open");
+}
 function saveBlob(blob,name){
   var a=document.createElement("a");
   a.href=URL.createObjectURL(blob); a.download=name;
@@ -2627,6 +2652,7 @@ $("pdfFullBtn").addEventListener("click",function(){ downloadPDF("full"); });
 $("pdfTopBtn").addEventListener("click",function(){ downloadPDF("top"); });
 $("csvFullBtn").addEventListener("click",function(){ closeDownloadModal(); downloadCSV(); });
 $("downloadCloseBtn").addEventListener("click",closeDownloadModal);
+$("downloadCloseX").addEventListener("click",closeDownloadModal);
 $("downloadModal").addEventListener("click",function(e){
   if(e.target===$("downloadModal")) closeDownloadModal();
 });
