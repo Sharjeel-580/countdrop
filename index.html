@@ -248,21 +248,25 @@ section{margin-top:0}
 .method{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .method .panel h3{font-size:18px;color:var(--gold2);margin-bottom:8px}
 .method p{color:var(--muted);font-size:13.5px;line-height:1.7;margin:0}
-body.modal-open{overflow:hidden}
-.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:80;display:grid;place-items:center;padding:18px;overflow-y:auto;overscroll-behavior:contain}
+/* Popup khula ho to peeche wali page bilkul band: body fixed lock (JS top set karta hai),
+   taake phone par touch drag se bhi background page na hile. Scroll sirf popup ke andar. */
+html.modal-open,body.modal-open{overflow:hidden;overscroll-behavior:none}
+body.modal-open{position:fixed;left:0;right:0;width:100%}
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:80;display:grid;place-items:center;padding:18px;overflow:hidden;overscroll-behavior:none}
 .modal-backdrop[hidden]{display:none}
-.modal{background:linear-gradient(165deg,var(--card2),var(--card));border:1.5px solid var(--gold);border-radius:18px;padding:26px;max-width:520px;width:100%;max-height:calc(100dvh - 36px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.modal{background:linear-gradient(165deg,var(--card2),var(--card));border:1.5px solid var(--gold);border-radius:18px;padding:26px;max-width:520px;width:100%;max-height:calc(100dvh - 36px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
 .modal h3{font-size:26px;color:var(--gold2);margin-bottom:10px}
 .modal p{color:var(--muted);line-height:1.65;font-size:14.5px;margin:0 0 12px}
 .modal p b{color:var(--cream)}
 .modal-actions{display:grid;gap:10px;margin-top:16px}
 /* Download popup: upar title + X hamesha nazar aye, neeche saaray options scroll hon */
 .download-modal{padding:0;display:flex;flex-direction:column;overflow:hidden}
-.modal-head{display:flex;align-items:flex-start;gap:12px;padding:22px 22px 14px;border-bottom:1px solid var(--line);flex:none}
+.modal-head{display:flex;align-items:flex-start;gap:12px;padding:22px 22px 14px;border-bottom:1px solid var(--line);flex:none;touch-action:none}
 .modal-head h3{margin:0;flex:1;min-width:0}
 .modal-close{flex:none;width:44px;height:44px;min-width:44px;min-height:44px;border-radius:50%;border:1.5px solid var(--gold);background:rgba(201,164,92,.16);color:var(--gold2);font-size:26px;line-height:1;display:grid;place-items:center;padding:0}
 .modal-close:active{background:rgba(201,164,92,.32)}
-.modal-body{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;padding:16px 22px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+/* flex:1 + min-height:0 lazmi hai, warna ye hissa sikudta nahi aur andar scroll banta hi nahi */
+.modal-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;padding:16px 22px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 @media(max-width:560px){
   .modal-backdrop{padding:10px}
   .modal{max-height:calc(100dvh - 20px)}
@@ -2266,16 +2270,54 @@ function copySummary(){
    Tarteeb: Summary, Top Customers, Top City, Top Books, Customer History,
    Country, Daily, Weekly, Monthly, Yearly, Orders.
    Har sheet mein upar bara bold Top 10, Full List mode mein neeche poori list. */
+/* Popup khula ho to peeche wali page bilkul band.
+   Sirf overflow:hidden phone (Android/iOS) par kaam nahi karta, is liye body ko
+   position:fixed karke usi jagah jam kar dete hain; band honay par scroll wapas
+   bilkul wahi jagah aa jata hai jahan popup khula tha. */
+var modalLockY=null;
+function lockPageScroll(){
+  if(modalLockY!==null) return;
+  modalLockY=window.scrollY||document.documentElement.scrollTop||0;
+  var de=document.documentElement, b=document.body;
+  var barW=window.innerWidth-de.clientWidth;
+  if(barW>0) b.style.paddingRight=barW+"px";
+  b.style.top=(-modalLockY)+"px";
+  de.classList.add("modal-open");
+  b.classList.add("modal-open");
+}
+function unlockPageScroll(){
+  if(modalLockY===null) return;
+  var y=modalLockY; modalLockY=null;
+  var de=document.documentElement, b=document.body;
+  de.classList.remove("modal-open");
+  b.classList.remove("modal-open");
+  b.style.top=""; b.style.paddingRight="";
+  var prev=de.style.scrollBehavior;
+  de.style.scrollBehavior="auto";
+  window.scrollTo(0,y);
+  de.style.scrollBehavior=prev;
+}
+/* Popup ke scroll walay hissay ke bahir touch drag / wheel bilkul band,
+   taake peeche wali page kisi surat na hile. Andar wala scroll azaad chalta hai. */
+function guardModalScroll(e){
+  if($("downloadModal").hidden&&$("confirmModal").hidden) return;
+  var t=e.target;
+  if(t&&t.closest&&(t.closest("#downloadModalBody")||t.closest("#confirmModal .modal"))) return;
+  e.preventDefault();
+}
+document.addEventListener("touchmove",guardModalScroll,{passive:false});
+document.addEventListener("wheel",guardModalScroll,{passive:false});
 function openDownloadModal(){
   if(!stats().live.length){ toast("Pehle data daalo, phir Complete Summary download hogi."); return; }
+  lockPageScroll();
   $("downloadModal").hidden=false;
-  document.body.classList.add("modal-open");
   $("downloadModalBody").scrollTop=0;
   $("downloadCloseX").focus({preventScroll:true});
 }
 function closeDownloadModal(){
+  if($("downloadModal").hidden) return;
   $("downloadModal").hidden=true;
-  document.body.classList.remove("modal-open");
+  unlockPageScroll();
 }
 function saveBlob(blob,name){
   var a=document.createElement("a");
@@ -2718,12 +2760,12 @@ dz.addEventListener("drop",function(e){ handleFiles(e.dataTransfer.files); });
 $("sampleBtn").addEventListener("click",function(){ loadSample(); showView("overview"); toast("Sample data load ho gaya hai — ye asal orders nahi hain."); });
 $("sampleBtn2").addEventListener("click",function(){ loadSample(); showView("overview"); toast("Sample data load ho gaya hai — ye asal orders nahi hain."); });
 $("pickBtn3").addEventListener("click",function(){ $("fileInput").click(); });
-function askClear(){ $("confirmModal").hidden=false; $("confirmClearBtn").focus(); }
+function askClear(){ lockPageScroll(); $("confirmModal").hidden=false; $("confirmClearBtn").focus({preventScroll:true}); }
 $("clearBtn").addEventListener("click",askClear);
 $("sideClearBtn").addEventListener("click",askClear);
-$("cancelClearBtn").addEventListener("click",function(){ $("confirmModal").hidden=true; });
+$("cancelClearBtn").addEventListener("click",function(){ $("confirmModal").hidden=true; unlockPageScroll(); });
 $("confirmClearBtn").addEventListener("click",function(){
-  $("confirmModal").hidden=true;
+  $("confirmModal").hidden=true; unlockPageScroll();
   state.files=[]; state.isSample=false; state.overrides={}; state.corrections={};
   state.dupOk={}; state.showLimit=60; state.open={}; state.globalQuery="";
   state.globalFrom=""; state.globalTo=""; state.dateFormatChoice=null;
