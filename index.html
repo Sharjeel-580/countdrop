@@ -1,0 +1,1164 @@
+<!doctype html>
+<html lang="ur">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>CountDrop — Drop Your Chat Export. Get Your Order Count.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+:root{
+  --bg:#06231a; --bg2:#04180f; --card:#0a2f22; --card2:#0d3828; --line:rgba(201,164,92,.28);
+  --gold:#c9a45c; --gold2:#e8cd8f; --cream:#f4ecd9; --muted:#b9c4b2; --dim:#8fa393;
+  --green:#3fae7c; --amber:#e0a83e; --rose:#d97a6c; --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:
+  radial-gradient(900px 480px at 85% -80px, rgba(201,164,92,.16), transparent 60%),
+  radial-gradient(700px 500px at -10% 30%, rgba(63,174,124,.12), transparent 60%),
+  linear-gradient(180deg,var(--bg),var(--bg2));
+  color:var(--cream);font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,input,select{min-height:42px;font:inherit}
+button{cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 18px 56px}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;letter-spacing:.01em;margin:0}
+a{color:var(--gold2)}
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:stretch;margin-top:6px}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.brand .drop{width:42px;height:42px;border:1px solid var(--line);border-radius:12px;display:grid;place-items:center;background:rgba(201,164,92,.08)}
+.brand .name{font-family:Marcellus,serif;font-size:26px;letter-spacing:.06em}
+.brand .name span{color:var(--gold)}
+.sample-badge{margin-left:auto;background:var(--gold);color:#231a05;font-weight:800;font-size:12px;letter-spacing:.14em;padding:6px 12px;border-radius:999px;display:none}
+.sample-badge.on{display:inline-block}
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.12}
+.hero h1 em{font-style:normal;color:var(--gold2)}
+.hero .sub{color:var(--muted);font-size:16px;line-height:1.65;margin:16px 0 20px;max-width:34em}
+.purpose{display:flex;flex-wrap:wrap;gap:8px}
+.purpose a{text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:9px 15px;font-size:13.5px;font-weight:700;color:var(--cream);background:rgba(201,164,92,.06);display:inline-flex;align-items:center;min-height:38px}
+.purpose a b{color:var(--gold);margin-right:7px;font-family:Marcellus,serif}
+/* ---------- dropzone ---------- */
+.dropcard{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.dropzone{border:1.6px dashed rgba(201,164,92,.55);border-radius:14px;padding:30px 18px;text-align:center;transition:.15s;background:rgba(4,24,15,.35)}
+.dropzone.drag{border-color:var(--gold2);background:rgba(201,164,92,.12)}
+.dropzone .big{font-family:Marcellus,serif;font-size:23px;margin:10px 0 6px}
+.dropzone p{color:var(--muted);margin:4px 0;font-size:14px;line-height:1.55}
+.btn{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#231a05;border:0;border-radius:12px;padding:12px 22px;font-weight:800;font-size:15px}
+.btn:hover{filter:brightness(1.06)}
+.btn.ghost{background:transparent;color:var(--gold2);border:1px solid var(--line)}
+.btn.ghost:hover{background:rgba(201,164,92,.1)}
+.btn.danger{background:transparent;color:#f0a294;border:1px solid rgba(217,122,108,.5)}
+.btn.small{padding:8px 14px;font-size:13.5px;border-radius:10px}
+.privacy{font-size:12.5px;color:var(--dim);margin-top:12px;text-align:center}
+.filelist{margin-top:14px;display:grid;gap:8px}
+.fileitem{display:flex;gap:10px;align-items:center;background:rgba(4,24,15,.45);border:1px solid rgba(201,164,92,.18);border-radius:12px;padding:10px 12px;font-size:13.5px}
+.fileitem .fn{font-weight:700;word-break:break-all}
+.fileitem .fs{color:var(--muted);font-size:12.5px}
+.fileitem .st{margin-left:auto;text-align:right;color:var(--gold2);font-size:12.5px;font-weight:700;white-space:nowrap}
+.fileitem .st.err{color:#f0a294}
+.fileitem button{background:none;border:0;color:var(--dim);font-size:18px;min-width:36px;min-height:36px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+/* ---------- kpi ---------- */
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:26px 0 8px}
+.kpi{background:linear-gradient(165deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:16px 14px}
+.kpi .n{font-family:Marcellus,serif;font-size:34px;color:var(--gold2);line-height:1}
+.kpi .l{font-size:12.5px;font-weight:700;color:var(--muted);margin-top:7px;line-height:1.4}
+.kpi .s{font-size:11.5px;color:var(--dim);margin-top:2px}
+.range-note{color:var(--dim);font-size:13px;margin:8px 2px 0}
+/* ---------- sections ---------- */
+section{margin-top:34px}
+.sec-head{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:18px;flex-wrap:wrap}
+.sec-head .no{font-family:Marcellus,serif;color:var(--gold);font-size:20px}
+.sec-head h2{font-size:clamp(24px,3.4vw,32px)}
+.sec-head .hint{color:var(--dim);font-size:13px;margin-left:auto;text-align:right}
+.panel{background:linear-gradient(165deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.minis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.mini{background:rgba(4,24,15,.4);border:1px solid rgba(201,164,92,.18);border-radius:14px;padding:14px}
+.mini .n{font-family:Marcellus,serif;font-size:28px;color:var(--cream)}
+.mini .n span{color:var(--gold)}
+.mini .l{font-size:12.5px;color:var(--muted);font-weight:700;margin-top:4px;line-height:1.45}
+.rows{display:grid;gap:2px}
+.row{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:10px 6px;border-bottom:1px solid rgba(201,164,92,.12)}
+.row:last-child{border-bottom:0}
+.rank{font-family:Marcellus,serif;color:var(--gold);font-size:17px;text-align:center}
+.row .main{font-weight:800;font-size:15.5px}
+.row .meta{color:var(--muted);font-size:12.5px;margin-top:2px;line-height:1.5}
+.row .val{text-align:right}
+.row .val .c{font-family:Marcellus,serif;font-size:22px;color:var(--gold2)}
+.row .val .p{font-size:12px;color:var(--dim);font-weight:700}
+.bar{height:6px;background:rgba(201,164,92,.15);border-radius:99px;margin-top:7px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:99px}
+.empty{color:var(--dim);text-align:center;padding:26px 10px;font-size:14.5px;line-height:1.6}
+.note{color:var(--muted);font-size:13px;line-height:1.65;margin-top:14px}
+.note b{color:var(--gold2)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.split h3{font-size:19px;margin-bottom:6px;color:var(--gold2)}
+.scrollbox{max-height:340px;overflow-y:auto;padding-right:4px}
+/* periods */
+.periods{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.prow{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:8px 4px;border-bottom:1px solid rgba(201,164,92,.1)}
+.prow:last-child{border-bottom:0}
+.prow .pl{font-size:13.5px;font-weight:700}
+.prow .pc{font-family:Marcellus,serif;font-size:18px;color:var(--gold2);text-align:right}
+.prow .pc small{display:block;font-family:Manrope,sans-serif;font-size:11px;color:var(--dim);font-weight:700}
+.daterange{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:16px}
+.daterange label{font-size:12.5px;font-weight:800;color:var(--muted);display:grid;gap:6px}
+.daterange input{background:rgba(4,24,15,.55);border:1px solid var(--line);border-radius:10px;color:var(--cream);padding:9px 12px;color-scheme:dark}
+.range-result{display:flex;flex-wrap:wrap;gap:10px 26px;background:rgba(4,24,15,.4);border:1px solid rgba(201,164,92,.2);border-radius:14px;padding:14px 16px;font-size:14px}
+.range-result b{color:var(--gold2);font-family:Marcellus,serif;font-size:20px;margin-right:6px}
+/* orders */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.filters input,.filters select{background:rgba(4,24,15,.55);border:1px solid var(--line);border-radius:10px;color:var(--cream);padding:9px 12px}
+.filters input{flex:1;min-width:180px}
+.order{border:1px solid rgba(201,164,92,.18);background:rgba(4,24,15,.35);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.order .top{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.order .who{font-weight:800;font-size:15.5px}
+.tag{font-size:11px;font-weight:800;letter-spacing:.06em;padding:4px 10px;border-radius:999px;text-transform:uppercase}
+.tag.pakka{background:rgba(63,174,124,.18);color:#7fd6ab;border:1px solid rgba(63,174,124,.45)}
+.tag.mumkin{background:rgba(224,168,62,.15);color:#f2c66d;border:1px solid rgba(224,168,62,.45)}
+.tag.review{background:rgba(217,122,108,.14);color:#f0a294;border:1px solid rgba(217,122,108,.45)}
+.order .meta{color:var(--muted);font-size:13px;line-height:1.65;margin-top:6px}
+.order .meta b{color:var(--cream)}
+.wajah{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.wajah span{font-size:11.5px;font-weight:700;color:var(--gold2);border:1px solid rgba(201,164,92,.35);border-radius:999px;padding:3px 10px}
+.order .acts{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap}
+.classline{display:flex;flex-wrap:wrap;gap:10px 24px;margin-bottom:16px;font-size:14px;color:var(--muted)}
+.classline b{font-family:Marcellus,serif;font-size:20px;margin-right:5px}
+.classline .g b{color:#7fd6ab}.classline .a b{color:#f2c66d}.classline .r b{color:#f0a294}.classline .d b{color:var(--gold2)}
+/* printable form */
+.form{background:linear-gradient(170deg,#0e3b2a,#082a1e);border:1.5px solid var(--gold);border-radius:6px;padding:30px;position:relative}
+.form:before{content:"";position:absolute;inset:8px;border:1px solid rgba(201,164,92,.4);border-radius:4px;pointer-events:none}
+.form .fbrand{text-align:center;font-family:Marcellus,serif;letter-spacing:.22em;color:var(--gold);font-size:13px}
+.form h3{text-align:center;font-size:30px;margin:8px 0 4px}
+.form .fsub{text-align:center;color:var(--muted);font-size:13px;margin-bottom:20px}
+.form table{width:100%;border-collapse:collapse;font-size:14px}
+.form th{text-align:left;color:var(--gold);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;padding:9px 8px;border-bottom:1.5px solid var(--gold)}
+.form td{padding:10px 8px;border-bottom:1px solid rgba(201,164,92,.2);vertical-align:top}
+.form td.num,.form th.num{text-align:right}
+.form .disclaimer{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7;border-top:1px solid rgba(201,164,92,.3);padding-top:14px}
+.method{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.method .panel h3{font-size:18px;color:var(--gold2);margin-bottom:8px}
+.method p{color:var(--muted);font-size:13.5px;line-height:1.7;margin:0}
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:#0e3b2a;border:1px solid var(--gold);color:var(--cream);padding:12px 20px;border-radius:12px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:92vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .kpis{grid-template-columns:repeat(3,1fr)}
+  .periods,.split{grid-template-columns:1fr}
+  .method{grid-template-columns:1fr}
+  .minis{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:560px){
+  .wrap{padding:16px 13px 48px}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .kpi .n{font-size:28px}
+  .form{padding:22px 16px}
+  .form table{font-size:12.5px}
+  .form th,.form td{padding:8px 5px}
+  .sec-head .hint{margin-left:0;text-align:left;width:100%}
+  .row{grid-template-columns:26px 1fr auto;gap:8px}
+}
+@media print{
+  body{background:#fff}
+  .wrap>*{display:none!important}
+  #printSection{display:block!important;margin:0}
+  #printSection .sec-head,#printSection .actions{display:none!important}
+  .form{background:#fff;color:#14231b;border-color:#8a6d2f}
+  .form h3,.form td{color:#14231b}
+  .form .fsub,.form .disclaimer{color:#444}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div>
+      <div class="brand">
+        <div class="drop" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3c3.2 4.1 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 2.8-6.9 6-11z" stroke="#c9a45c" stroke-width="1.6"/><path d="M9.5 14.5a2.6 2.6 0 0 0 2.5 2.7" stroke="#e8cd8f" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </div>
+        <div class="name">Count<span>Drop</span></div>
+        <span class="sample-badge" id="sampleBadge">SAMPLE DATA</span>
+      </div>
+      <h1>Drop Your Chat Export.<br><em>Get Your Order Count.</em></h1>
+      <p class="sub">WhatsApp chat export daalo, aur foran pata chalega: kaun customer baar baar order karta hai, kaun si book sab se zyada repeat gayi, kis sheher aur kis mulk se kitne orders aye.</p>
+      <nav class="purpose" aria-label="Main stats">
+        <a href="#repeatCustomers"><b>01</b>Repeat Customers</a>
+        <a href="#repeatBooks"><b>02</b>Repeat Books</a>
+        <a href="#areas"><b>03</b>Areas / City</a>
+        <a href="#country"><b>04</b>Country</a>
+        <a href="#periods"><b>05</b>Daily–Yearly</a>
+      </nav>
+    </div>
+
+    <div class="dropcard">
+      <div class="dropzone" id="dropzone">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 16V4m0 0 4.5 4.5M12 4 7.5 8.5" stroke="#c9a45c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 16v3a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-3" stroke="#c9a45c" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <div class="big">Chat files yahan drop karo</div>
+        <p>TXT, ZIP aur VCF — <b>ek se zyada files ek saath</b> select ho sakti hain.<br>Sab files merge ho kar ek hi report banegi, duplicate dobara nahi gina jayega.</p>
+        <p style="margin:16px 0 4px"><button class="btn" id="pickBtn" type="button">Files Select Karo</button></p>
+        <input type="file" id="fileInput" multiple accept=".txt,.zip,.vcf,text/plain,application/zip,text/vcard,text/x-vcard" hidden>
+      </div>
+      <div class="filelist" id="fileList"></div>
+      <div class="actions">
+        <button class="btn ghost small" id="sampleBtn" type="button">Sample Data Dekho</button>
+        <button class="btn ghost small" id="csvBtn" type="button">Report CSV Download</button>
+        <button class="btn ghost small" id="copyBtn" type="button">Summary Copy Karo</button>
+        <button class="btn danger small" id="clearBtn" type="button">Data Saaf Karo</button>
+      </div>
+      <p class="privacy">File sirf tumhare browser mein parhi jati hai — kahin upload nahi hoti. Customer numbers hamesha chhupay hue (mask) dikhte hain.</p>
+    </div>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+  <p class="range-note" id="rangeNote"></p>
+
+  <section id="repeatCustomers">
+    <div class="sec-head"><span class="no">01</span><h2>Repeat Customers</h2>
+      <span class="hint">Pehchan mobile number se hoti hai, naam message se liya jata hai</span></div>
+    <div class="panel">
+      <div class="minis" id="repeatMinis"></div>
+      <h3 style="font-size:19px;color:var(--gold2);margin-bottom:6px">Sab se zyada order karne wale customers</h3>
+      <div class="rows" id="repeatRows"></div>
+      <p class="note" id="repeatNote"></p>
+    </div>
+  </section>
+
+  <section id="repeatBooks">
+    <div class="sec-head"><span class="no">02</span><h2>Repeat Books</h2>
+      <span class="hint">Book ka naam order message ki pehli line se, qeemat / delivery hata kar</span></div>
+    <div class="panel">
+      <div class="rows" id="bookRows"></div>
+      <p class="note">Ek hi book ke mukhtalif likhne ke andaaz (masalan <b>Seerat-un-Nabi</b> aur <b>Seerat un Nabi</b>) ek saath jod diye jate hain. Percent kul pakka orders se hai.</p>
+    </div>
+  </section>
+
+  <section id="areas">
+    <div class="sec-head"><span class="no">03</span><h2>Areas / City Stats</h2>
+      <span class="hint">Sheher address se — English, Roman Urdu aur Urdu script, teeno pehchane jate hain</span></div>
+    <div class="panel">
+      <div class="rows" id="cityRows"></div>
+      <div class="split" style="margin-top:20px">
+        <div>
+          <h3>Province (jahan likha ho)</h3>
+          <div class="rows" id="provinceRows"></div>
+        </div>
+        <div>
+          <h3>Top Local Areas</h3>
+          <div class="rows" id="localAreaRows"></div>
+        </div>
+      </div>
+      <p class="note">Jis order mein sheher saaf na mile, wo <b>“City confirm nahi”</b> mein alag rakha jata hai — andaza nahi lagaya jata. Province sirf wahi gina jata hai jo address mein asal mein likha ho.</p>
+    </div>
+  </section>
+
+  <section id="country">
+    <div class="sec-head"><span class="no">04</span><h2>Country Stats</h2>
+      <span class="hint">Mulk mobile number ke code se — 03 / +92 matlab Pakistan</span></div>
+    <div class="panel"><div class="rows" id="countryRows"></div></div>
+  </section>
+
+  <section id="periods">
+    <div class="sec-head"><span class="no">05</span><h2>Daily · Weekly · Monthly · Yearly</h2>
+      <span class="hint">Sab periods ek hi page par — tab badalna nahi parta</span></div>
+    <div class="panel" style="margin-bottom:16px">
+      <h3 style="font-size:19px;color:var(--gold2);margin-bottom:14px">Date-to-Date Hisaab</h3>
+      <div class="daterange">
+        <label>Shuru ki date<input type="date" id="fromDate"></label>
+        <label>Aakhri date<input type="date" id="toDate"></label>
+        <button class="btn ghost small" id="fullRangeBtn" type="button">Poori Chat</button>
+      </div>
+      <div class="range-result" id="rangeResult"></div>
+    </div>
+    <div class="periods">
+      <div class="panel"><h3 style="font-size:19px;color:var(--gold2);margin-bottom:8px">Daily — Rozana Orders</h3><div class="scrollbox" id="dailyRows"></div></div>
+      <div class="panel"><h3 style="font-size:19px;color:var(--gold2);margin-bottom:8px">Weekly — Hafta Waar</h3><div class="scrollbox" id="weeklyRows"></div></div>
+      <div class="panel"><h3 style="font-size:19px;color:var(--gold2);margin-bottom:8px">Monthly — Mahina Waar</h3><div class="scrollbox" id="monthlyRows"></div></div>
+      <div class="panel"><h3 style="font-size:19px;color:var(--gold2);margin-bottom:8px">Yearly — Saal Waar</h3><div id="yearlyRows"></div></div>
+    </div>
+  </section>
+
+  <section id="ordersSection">
+    <div class="sec-head"><span class="no">06</span><h2>Orders ki Tafseel</h2>
+      <span class="hint">Har order ke saath wajah bhi hai ke ye order kyun gina gaya</span></div>
+    <div class="panel">
+      <div class="classline" id="classLine"></div>
+      <div class="filters">
+        <input type="search" id="orderSearch" placeholder="Naam, book ya sheher likh kar dhoondo…" aria-label="Orders search">
+        <select id="orderFilter" aria-label="Order qisam">
+          <option value="all">Sab orders</option>
+          <option value="pakka">Sirf Pakka</option>
+          <option value="mumkin">Sirf Mumkin</option>
+          <option value="review">Sirf Review Chahiye</option>
+        </select>
+      </div>
+      <div id="orderList"></div>
+      <div style="text-align:center;margin-top:8px"><button class="btn ghost small" id="moreBtn" type="button" hidden>Aur Orders Dikhao</button></div>
+      <p class="note"><b>Pakka</b> = message mein customer ka mobile number hai. <b>Mumkin</b> = number nahi, lekin naam + address + sheher saaf hai. <b>Review Chahiye</b> = kuch nishaniyan hain, pakka nahi kaha ja sakta. Mumkin / Review order ko tum khud Pakka ya Reject kar sakte ho, report foran badal jayegi. <b>Done</b> wale messages confirmed alag gine jate hain.</p>
+    </div>
+  </section>
+
+  <section id="printSection">
+    <div class="sec-head"><span class="no">07</span><h2>Top Repeat Customers — Printable Form</h2>
+      <span class="hint">Print / PDF ke liye browser ka Print use karo, sirf ye form print hoga</span></div>
+    <div class="form" id="printForm"></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="no">08</span><h2>Hisaab Kaise Hota Hai</h2></div>
+    <div class="method">
+      <div class="panel"><h3>Customer ki pehchan</h3><p>Group mein orders ek hi banda post karta hai, customer khud group mein nahi hota. Is liye customer ki pehchan order message ke andar wale <b>mobile number</b> se hoti hai, aur naam message se liya jata hai. Ek banda do number use kare to do customer gine jayenge — is liye “Client of the Year” ka pakka dawa nahi kiya jata.</p></div>
+      <div class="panel"><h3>Order ki pehchan</h3><p>Sirf “ORDER” lafz nahi dhoonda jata. Har message ko number, naam, address, sheher, book aur amount jaisi nishaniyon par parakha jata hai. Photo (media) wala message alag order nahi gina jata. Ek jaisa order dobara aye to ek hi gina jata hai, lekin wahi customer nayi date par order kare to wo naya order hai.</p></div>
+      <div class="panel"><h3>Amount aur dates</h3><p>Jis order mein qeemat likhi ho, sirf wahi amount mein judti hai. Jahan amount na mile, wahan saaf likha aata hai <b>“Amount likha nahi mila”</b> — jhoota total nahi banta. WhatsApp ki date <b>M/D/YY</b> (mahina pehle) ke hisaab se parhi jati hai.</p></div>
+    </div>
+  </section>
+
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+"use strict";
+/* ================= CountDrop =================
+   WhatsApp chat export se order stats:
+   Repeat Customers / Repeat Books / Areas-City / Country / Periods.
+   Sab hisaab browser mein hota hai, file kahin upload nahi hoti. */
+
+var $ = function(id){ return document.getElementById(id); };
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function fmt(n){ return Number(n||0).toLocaleString("en-US"); }
+function pct(part,total){ return total ? (Math.round(part/total*1000)/10) : 0; }
+var MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function dstr(d){ return d.getDate()+" "+MONTHS[d.getMonth()]+" "+d.getFullYear(); }
+function toast(msg){ var t=$("toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove("on");},3200); }
+
+/* ---------- Sheher (English + Roman + Urdu script) ---------- */
+var CITIES=[
+ ["Lahore","لاہور"],["Karachi","کراچی"],["Islamabad","اسلام آباد"],["Rawalpindi","راولپنڈی"],
+ ["Faisalabad","فیصل آباد"],["Multan","ملتان"],["Peshawar","پشاور"],["Quetta","کوئٹہ"],
+ ["Sargodha","سرگودھا"],["Gujranwala","گوجرانوالہ"],["Sialkot","سیالکوٹ"],["Hyderabad","حیدرآباد"],
+ ["Bahawalpur","بہاولپور"],["Sukkur","سکھر"],["Larkana","لاڑکانہ"],["Sheikhupura","شیخوپورہ"],
+ ["Jhang","جھنگ"],["Rahim Yar Khan","رحیم یار خان"],["Gujrat","گجرات"],["Kasur","قصور"],
+ ["Okara","اوکاڑہ"],["Sahiwal","ساہیوال"],["Wah Cantt","واہ کینٹ"],["Dera Ghazi Khan","ڈیرہ غازی خان"],
+ ["Mirpur","میرپور"],["Abbottabad","ایبٹ آباد"],["Mardan","مردان"],["Mingora","مینگورہ"],["Swat","سوات"],
+ ["Nawabshah","نواب شاہ"],["Chiniot","چنیوٹ"],["Kamoke","کامونکی"],["Hafizabad","حافظ آباد"],
+ ["Kohat","کوہاٹ"],["Jacobabad","جیکب آباد"],["Shikarpur","شکارپور"],["Muzaffargarh","مظفر گڑھ"],
+ ["Khanewal","خانیوال"],["Gojra","گوجرہ"],["Bahawalnagar","بہاولنگر"],["Muridke","مریدکے"],
+ ["Pakpattan","پاکپتن"],["Jaranwala","جڑانوالہ"],["Chishtian","چشتیاں"],["Attock","اٹک"],
+ ["Dera Ismail Khan","ڈیرہ اسماعیل خان"],["Kot Addu","کوٹ ادو"],["Wazirabad","وزیر آباد"],
+ ["Mansehra","مانسہرہ"],["Layyah","لیہ"],["Swabi","صوابی"],["Charsadda","چارسدہ"],
+ ["Nowshera","نوشہرہ"],["Khushab","خوشاب"],["Chakwal","چکوال"],["Mianwali","میانوالی"],
+ ["Bhakkar","بھکر"],["Toba Tek Singh","ٹوبہ ٹیک سنگھ"],["Vehari","وہاڑی"],["Lodhran","لودھراں"],
+ ["Mandi Bahauddin","منڈی بہاؤالدین"],["Narowal","نارووال"],["Jhelum","جہلم"],["Bhalwal","بھلوال"],
+ ["Kot Momin","کوٹ مومن"],["Shahpur","شاہ پور"],["Sillanwali","سلانوالی"],["Talagang","تلہ گنگ"],
+ ["Taxila","ٹیکسلا"],["Haripur","ہری پور"],["Muzaffarabad","مظفر آباد"],["Gilgit","گلگت"],
+ ["Skardu","سکردو"],["Khuzdar","خضدار"],["Turbat","تربت"],["Gwadar","گوادر"],["Zhob","ژوب"],
+ ["Bannu","بنوں"],["Hangu","ہنگو"],["Chitral","چترال"],
+ ["Badin","بدین"],["Thatta","ٹھٹھہ"],["Mirpurkhas","میرپورخاص"],["Dadu","دادو"],["Khairpur","خیرپور"],
+ ["Sanghar","سانگھڑ"],["Tando Allahyar","ٹنڈو اللہ یار"],["Umerkot","عمرکوٹ"],["Mithi","مٹھی"],
+ ["Arifwala","عارف والا"],["Burewala","بورے والا"],["Chichawatni","چیچہ وطنی"],["Depalpur","دیپالپور"],
+ ["Fateh Jang","فتح جنگ"],["Hujra Shah Muqeem","حجرہ شاہ مقیم"],["Kallar Kahar","کلر کہار"],
+ ["Kamalia","کمالیہ"],["Kharian","کھاریاں"],["Lala Musa","لالہ موسیٰ"],["Mailsi","میلسی"],
+ ["Phalia","پھالیہ"],["Pind Dadan Khan","پنڈ دادن خان"],["Renala Khurd","رینالہ خورد"],
+ ["Sadiqabad","صادق آباد"],["Sambrial","سمبڑیال"],["Shakargarh","شکر گڑھ"],["Shorkot","شورکوٹ"],
+ ["Tandlianwala","تاندلیانوالہ"],["Zafarwal","ظفروال"],["Ahmedpur East","احمد پور شرقیہ"],
+ ["Alipur","علی پور"],["Hasilpur","حاصل پور"],["Jatoi","جتوئی"],["Karor Lal Esan","کروڑ لعل عیسن"],
+ ["Kotli","کوٹلی"],["Bhimber","بھمبر"],["Rawalakot","راولاکوٹ"],
+ ["Dubai","دبئی"],["Sharjah",""],["Abu Dhabi",""],["London","لندن"],["Toronto",""],
+ ["New York",""],["Riyadh",""],["Jeddah",""],["Doha",""],["Kuwait City",""],["Muscat",""]
+];
+var CITY_ALIASES={"lhr":"Lahore","khi":"Karachi","isb":"Islamabad","rwp":"Rawalpindi","fsd":"Faisalabad","sgd":"Sargodha","grw":"Gujranwala","skt":"Sialkot","hyd":"Hyderabad","pesh":"Peshawar","dera ghazi khan":"Dera Ghazi Khan","dg khan":"Dera Ghazi Khan","di khan":"Dera Ismail Khan","rahimyar khan":"Rahim Yar Khan","ryk":"Rahim Yar Khan","toba":"Toba Tek Singh","mir pur":"Mirpur","faislabad":"Faisalabad","gujranwla":"Gujranwala","sargoda":"Sargodha","rawalpindi cantt":"Rawalpindi","islamabd":"Islamabad","karach":"Karachi","lahor":"Lahore"};
+var PROVINCES=[["Punjab","پنجاب"],["Sindh","سندھ"],["Khyber Pakhtunkhwa","خیبر پختونخوا"],["KPK","Khyber Pakhtunkhwa"],["Balochistan","بلوچستان"],["Azad Kashmir","آزاد کشمیر"],["Gilgit-Baltistan","گلگت بلتستان"],["Islamabad Capital Territory","Islamabad Capital Territory"]];
+var COUNTRY_CODES={"92":"Pakistan","91":"India","971":"UAE","966":"Saudi Arabia","44":"United Kingdom","1":"USA / Canada","61":"Australia","974":"Qatar","965":"Kuwait","968":"Oman","973":"Bahrain","880":"Bangladesh","94":"Sri Lanka","977":"Nepal","93":"Afghanistan","98":"Iran","90":"Turkey","60":"Malaysia","65":"Singapore","49":"Germany","33":"France","39":"Italy","34":"Spain","86":"China","81":"Japan","82":"South Korea","234":"Nigeria","27":"South Africa","353":"Ireland","31":"Netherlands","32":"Belgium","41":"Switzerland","43":"Austria","46":"Sweden","47":"Norway","45":"Denmark","358":"Finland","48":"Poland","7":"Russia / Kazakhstan","62":"Indonesia","63":"Philippines","66":"Thailand","84":"Vietnam","20":"Egypt","212":"Morocco","213":"Algeria","964":"Iraq","962":"Jordan","961":"Lebanon","963":"Syria","967":"Yemen","254":"Kenya","255":"Tanzania","256":"Uganda","233":"Ghana","64":"New Zealand"};
+
+/* ---------- Phone pehchan ---------- */
+function extractPhones(text){
+  var out=[], seen={}, m;
+  var re=/\+?\d[\d\s().-]{8,}\d/g;
+  while((m=re.exec(text))!==null){
+    var raw=m[0].trim(), digits=raw.replace(/\D/g,""), plus=raw.charAt(0)==="+";
+    var norm=null, country=null;
+    if(digits.length===11 && digits.indexOf("03")===0){ norm=digits; country="Pakistan"; }
+    else if(digits.length===12 && digits.indexOf("923")===0){ norm="0"+digits.slice(2); country="Pakistan"; }
+    else if(digits.length===14 && digits.indexOf("00923")===0){ norm="0"+digits.slice(4); country="Pakistan"; }
+    else if(plus && digits.length>=10 && digits.length<=15){
+      norm="+"+digits;
+      var code=null;
+      [3,2,1].forEach(function(len){ if(!code && COUNTRY_CODES[digits.slice(0,len)]) code=digits.slice(0,len); });
+      country=code?COUNTRY_CODES[code]:("Code +"+digits.slice(0,3));
+      if(country==="Pakistan" && digits.length===12) norm="0"+digits.slice(2);
+    }
+    if(norm && !seen[norm]){ seen[norm]=1; out.push({norm:norm,country:country}); }
+  }
+  return out;
+}
+function maskPhone(norm){
+  if(!norm) return "Number nahi";
+  var d=norm.replace(/\D/g,""), last=d.slice(-2);
+  if(norm.charAt(0)==="+"){
+    var codeLen=3;
+    [3,2,1].forEach(function(len){ if(COUNTRY_CODES[d.slice(0,len)] && codeLen===3) codeLen=len; });
+    if(COUNTRY_CODES[d.slice(0,1)] && !COUNTRY_CODES[d.slice(0,2)] && !COUNTRY_CODES[d.slice(0,3)]) codeLen=1;
+    else if(COUNTRY_CODES[d.slice(0,2)] && !COUNTRY_CODES[d.slice(0,3)]) codeLen=2;
+    return "+"+d.slice(0,codeLen)+" ••• ••"+last;
+  }
+  return norm.slice(0,4)+" ••• ••"+last;
+}
+function normPhoneKey(raw){
+  var p=extractPhones(String(raw||""));
+  return p.length?p[0].norm:null;
+}
+
+/* ---------- City / Province / Area ---------- */
+function findCity(text){
+  var lower=" "+text.toLowerCase().replace(/[^a-z\u0600-\u06FF]+/g," ")+" ";
+  var best=null,bestLen=0;
+  CITIES.forEach(function(c){
+    [c[0].toLowerCase(),c[1]].forEach(function(name){
+      if(name && lower.indexOf(" "+name+" ")>-1 && name.length>bestLen){ best=c[0]; bestLen=name.length; }
+    });
+  });
+  if(best) return best;
+  for(var alias in CITY_ALIASES){
+    if(lower.indexOf(" "+alias+" ")>-1) return CITY_ALIASES[alias];
+  }
+  return null;
+}
+function findProvince(text){
+  var lower=text.toLowerCase();
+  for(var i=0;i<PROVINCES.length;i++){
+    var en=PROVINCES[i][0], ur=PROVINCES[i][1];
+    if(lower.indexOf(en.toLowerCase())>-1 || (ur && text.indexOf(ur)>-1)){
+      return en==="KPK" ? "Khyber Pakhtunkhwa" : en;
+    }
+  }
+  return null;
+}
+function findLocalArea(text){
+  var m=text.match(/([A-Za-z][A-Za-z ]{2,28}?\b(?:Town|Colony|Housing Society|Society|Block\s*[A-Z0-9]+|Phase\s*[0-9IVX]+|Chowk|Bazar|Market|Road|Street|Gali|Mohalla|Village|Tehsil))\b/);
+  if(!m) return null;
+  var a=m[1].trim().replace(/\s+/g," ");
+  if(/^(house|street|road|near|opposite)$/i.test(a)) return null;
+  return a.length>34?a.slice(0,34):a;
+}
+
+/* ---------- Amount ---------- */
+function extractAmount(text){
+  var m=text.match(/(?:Rs\.?|PKR|Rupees?)\s*([0-9][0-9,]*)/i) || text.match(/([0-9][0-9,]*)\s*(?:\/-|Rs\.?|PKR|Rupees?)\b/i);
+  if(!m) return null;
+  var v=parseInt(m[1].replace(/,/g,""),10);
+  return (v>=50 && v<=500000)?v:null;
+}
+
+/* ---------- Naam aur Book ---------- */
+var ADDRESS_WORDS=/\b(house|street|st\.|road|rd\.|block|phase|town|colony|mohalla|near|opposite|plaza|market|chowk|gali|bazar|village|tehsil|district|post office|p\/o|sector|avenue|lane|floor|shop|office|masjid|school|college|hospital|station|bridge|pull|adda|chak|dera|kot|wala|wali)\b/i;
+var GREETING=/^(assalam|salam|aoa|hello|hi\b|bhai|janab|dear|order|new order|done|ok|shukria|thanks|jazak)/i;
+function cleanLine(l){ return l.replace(/^[\s\-•*#>]+/,"").trim(); }
+function extractName(lines, phoneNorm, contacts){
+  if(phoneNorm && contacts[phoneNorm]) return {name:contacts[phoneNorm], source:"VCF contact se"};
+  for(var i=0;i<lines.length;i++){
+    var m=lines[i].match(/^(?:name|customer|client|naam)\s*[:\-]\s*(.+)$/i);
+    if(m && m[1].trim().length>=2) return {name:m[1].trim().slice(0,40), source:"Message mein likha hai"};
+  }
+  /* Pehli line aam tor par book hoti hai, is liye naam doosri line se dhoondo */
+  for(var j=1;j<lines.length;j++){
+    var l=cleanLine(lines[j]);
+    if(!l || /\d/.test(l) || ADDRESS_WORDS.test(l) || GREETING.test(l)) continue;
+    if(findCity(l) && l.split(/\s+/).length<=2) continue;
+    var words=l.split(/\s+/);
+    if(words.length>=1 && words.length<=4 && /^[A-Za-z\u0600-\u06FF.' ]+$/.test(l) && l.length>=3){
+      return {name:l.slice(0,40), source:"Message se andaza"};
+    }
+  }
+  /* Ek hi line wala message: comma se pehla hissa naam ho sakta hai */
+  if(lines.length===1){
+    var parts=lines[0].split(",");
+    for(var k=0;k<parts.length;k++){
+      var p=cleanLine(parts[k]);
+      if(p && !/\d/.test(p) && !ADDRESS_WORDS.test(p) && !GREETING.test(p) && !/\b(book|kitab|order|delivery|chahiye)\b/i.test(p) && p.split(/\s+/).length>=2 && p.split(/\s+/).length<=3 && !findCity(p)){
+        return {name:p.slice(0,40), source:"Message se andaza"};
+      }
+    }
+  }
+  return {name:"Naam nahi mila", source:"Message mein naam saaf nahi"};
+}
+function extractBook(lines){
+  if(!lines.length) return null;
+  var first=cleanLine(lines[0]);
+  first=first.replace(/^(?:book|title|kitab)\s*[:\-]\s*/i,"");
+  if(!first || GREETING.test(first) || extractPhones(first).length) return null;
+  if(ADDRESS_WORDS.test(first) && !/(rs\.?|pkr|\/-)/i.test(first)) return null;
+  if(findCity(first) && first.split(/\s+/).length<=2) return null;
+  var book=first
+    .replace(/(?:Rs\.?|PKR|Rupees?)\s*[0-9][0-9,]*/ig,"")
+    .replace(/[0-9][0-9,]*\s*(?:\/-|Rs\.?|PKR)/ig,"")
+    .replace(/\b(?:delivery|dc|charges?|free delivery|cod|cash on delivery)\b[^,)]*/ig,"")
+    .replace(/\b(?:qty|quantity|pieces?|copies|copy)\s*[:x]?\s*\d+/ig,"")
+    .replace(/\s+x\s*\d+\s*$/i,"")
+    .replace(/^[\d]+[.)]\s*/,"")
+    .replace(/[\s\-–—,;:]+$/,"").trim();
+  if(book.length<3 || /^\d+$/.test(book)) return null;
+  if(lines.length===1 && book.split(/\s+/).length>8) return null;
+  return book.slice(0,70);
+}
+function bookKey(book){
+  return book.toLowerCase()
+    .replace(/\b(saw|s\.a\.w\.?|pbuh|p\.b\.u\.h\.?|ra|r\.a\.?|rehmatullah|alayh|alaih)\b/g,"")
+    .replace(/[^a-z0-9\u0600-\u06FF]+/g,"")
+    .replace(/(book|kitab|edition|ed)$/,"");
+}
+
+/* ---------- WhatsApp chat parse (M/D/YY — mahina pehle) ---------- */
+function parseChat(text){
+  var lines=String(text||"").replace(/\r\n?/g,"\n").split("\n");
+  var msgs=[], cur=null;
+  var re1=/^\[(\d{1,2})\/(\d{1,2})\/(\d{2,4}),?\s+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*([AaPp][Mm])?\]\s*([^:]{1,60}?):\s?(.*)$/;
+  var re2=/^(\d{1,2})\/(\d{1,2})\/(\d{2,4}),?\s+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*([AaPp][Mm])?\s*-\s*([^:]{1,60}?):\s?(.*)$/;
+  var re3=/^(\d{1,2})-(\d{1,2})-(\d{2,4}),?\s+(\d{1,2}):(\d{2})\s*([AaPp][Mm])?\s*-\s*([^:]{1,60}?):\s?(.*)$/;
+  function toDate(mo,da,yr,hh,mm,ap){
+    mo=+mo; da=+da; yr=+yr; hh=+hh; mm=+mm;
+    if(yr<100) yr+=2000;
+    if(mo>12 && da<=12){ var t=mo; mo=da; da=t; } /* agar din pehle likha ho to sambhal lo */
+    if(ap){ var pm=/pm/i.test(ap); if(pm && hh<12) hh+=12; if(!pm && hh===12) hh=0; }
+    var d=new Date(yr,mo-1,da,hh,mm);
+    return isNaN(d.getTime())?null:d;
+  }
+  lines.forEach(function(line){
+    var m=line.match(re1)||line.match(re2);
+    if(m){
+      var d=toDate(m[1],m[2],m[3],m[4],m[5],m[7]);
+      if(d){ cur={date:d,sender:m[8].trim(),text:m[9]||""}; msgs.push(cur); return; }
+    }
+    var m3=line.match(re3);
+    if(m3){
+      var d3=toDate(m3[1],m3[2],m3[3],m3[4],m3[5],m3[6]);
+      if(d3){ cur={date:d3,sender:m3[7].trim(),text:m3[8]||""}; msgs.push(cur); return; }
+    }
+    if(cur) cur.text+="\n"+line;
+  });
+  return msgs;
+}
+
+/* ---------- VCF parse ---------- */
+function parseVCF(text, contacts){
+  var count=0, blocks=String(text||"").split(/BEGIN:VCARD/i).slice(1);
+  blocks.forEach(function(b){
+    var fn=(b.match(/^FN[^:]*:(.+)$/im)||[])[1];
+    var n=(b.match(/^N[^:]*:(.+)$/im)||[])[1];
+    var tel=(b.match(/^TEL[^:]*:(.+)$/im)||[])[1];
+    var name=fn?fn.trim():(n?n.split(";").filter(Boolean).reverse().join(" ").trim():null);
+    if(name && tel){
+      var key=normPhoneKey(tel.trim());
+      if(key){ contacts[key]=name.slice(0,40); count++; }
+    }
+  });
+  return count;
+}
+
+/* ---------- Order detection (context-based scoring) ---------- */
+function analyzeMessages(msgs, contacts){
+  var orders=[], doneCount=0, mediaCount=0, seenMsg={}, dupMsgs=0;
+  msgs.forEach(function(msg){
+    var text=msg.text.trim();
+    var key=msg.date.getTime()+"|"+msg.sender+"|"+text.toLowerCase().replace(/\s+/g," ");
+    if(seenMsg[key]){ dupMsgs++; return; }
+    seenMsg[key]=1;
+    if(!text) return;
+    if(/^<media omitted>$/i.test(text)||/^(image|video|audio|document|sticker) omitted$/i.test(text)){ mediaCount++; return; }
+    if(/^(messages and calls are end-to-end encrypted|.*created group.*|.*added you.*|.*changed the subject.*|.*security code changed.*)$/i.test(text)) return;
+
+    var lines=text.split("\n").map(function(l){return l.trim();}).filter(Boolean);
+    var phones=extractPhones(text);
+    var isDone=/^done\b/i.test(text)||/\border\s+(done|confirmed)\b/i.test(text)||/^confirmed\b/i.test(text);
+    if(isDone && !phones.length && lines.length<=2){ doneCount++; return; }
+
+    var cityText=lines.slice(1).join("\n")||text;
+    var city=findCity(cityText)||findCity(text);
+    var province=findProvince(text);
+    var area=findLocalArea(text);
+    var amount=extractAmount(text);
+    var book=extractBook(lines);
+    var nameInfo=extractName(lines, phones.length?phones[0].norm:null, contacts);
+    var hasAddress=ADDRESS_WORDS.test(text);
+    var orderWords=/\b(order|book|kitab|delivery|cod|parcel|copies|copy chahiye|bhej dein|bhej den|send kar)\b/i.test(text);
+
+    var wajah=[], score=0;
+    if(phones.length){ score+=50; wajah.push("Mobile number hai"); }
+    if(city){ score+=15; wajah.push("Sheher: "+city); }
+    if(hasAddress){ score+=15; wajah.push("Address ki nishani hai"); }
+    if(nameInfo.name!=="Naam nahi mila"){ score+=10; wajah.push("Customer ka naam mila"); }
+    if(book){ score+=10; wajah.push("Book ka naam pehli line mein"); }
+    if(amount){ score+=10; wajah.push("Amount likha hai"); }
+    if(orderWords){ score+=5; wajah.push("Order wale alfaaz"); }
+    if(isDone){ wajah.push("Done / Confirmed bhi likha hai"); }
+
+    var cls=null;
+    if(phones.length) cls="pakka";
+    else if(city && hasAddress && (nameInfo.name!=="Naam nahi mila"||book) && score>=35) cls="mumkin";
+    else if(score>=20 && (hasAddress||city||orderWords)) cls="review";
+    if(!cls) return;
+
+    orders.push({
+      id:orders.length+1, date:msg.date, sender:msg.sender, text:text,
+      cls:cls, manual:null, score:score, wajah:wajah,
+      phone:phones.length?phones[0].norm:null,
+      country:phones.length?phones[0].country:null,
+      name:nameInfo.name, nameSource:nameInfo.source,
+      book:book, city:city, province:province, area:area,
+      amount:amount, done:isDone
+    });
+  });
+
+  /* Duplicate orders hatao: wahi number + wahi book + wahi din + wahi address */
+  var seen={}, kept=[], dupOrders=0;
+  orders.forEach(function(o){
+    var day=o.date.getFullYear()+"-"+o.date.getMonth()+"-"+o.date.getDate();
+    var k=(o.phone||o.name.toLowerCase())+"|"+(o.book?bookKey(o.book):"")+"|"+day+"|"+
+          o.text.toLowerCase().replace(/[^a-z0-9\u0600-\u06FF]+/g,"").slice(0,120);
+    if(seen[k]){ dupOrders++; return; }
+    seen[k]=1; kept.push(o);
+  });
+  kept.sort(function(a,b){return b.date-a.date;});
+  kept.forEach(function(o,i){ o.id=i+1; });
+  return {orders:kept, done:doneCount, media:mediaCount, duplicates:dupMsgs+dupOrders, totalMessages:msgs.length};
+}
+</script>
+<script>
+"use strict";
+/* ================= State + Sample + Stats + Render ================= */
+var state={ files:[], orders:[], done:0, media:0, duplicates:0, totalMessages:0,
+            contacts:{}, contactCount:0, isSample:false, overrides:{},
+            showLimit:60, from:null, to:null };
+var fileSeq=0;
+
+function orderKey(o){ return o.date.getTime()+"|"+(o.phone||"")+"|"+o.text.toLowerCase().replace(/\s+/g," ").slice(0,140); }
+function effCls(o){ return state.overrides[orderKey(o)] || o.cls; }
+
+function recompute(){
+  state.contacts={}; state.contactCount=0;
+  state.files.forEach(function(f){
+    (f.vcfs||[]).forEach(function(t){ state.contactCount+=parseVCF(t,state.contacts); });
+  });
+  var allMsgs=[];
+  state.files.forEach(function(f){
+    (f.texts||[]).forEach(function(t){ allMsgs=allMsgs.concat(parseChat(t.text)); });
+  });
+  var res=analyzeMessages(allMsgs,state.contacts);
+  state.orders=res.orders; state.done=res.done; state.media=res.media;
+  state.duplicates=res.duplicates; state.totalMessages=res.totalMessages;
+  if(state.orders.length){
+    var dates=state.orders.map(function(o){return o.date.getTime();});
+    state.from=new Date(Math.min.apply(null,dates));
+    state.to=new Date(Math.max.apply(null,dates));
+    $("fromDate").value=isoDate(state.from); $("toDate").value=isoDate(state.to);
+  }
+  renderAll();
+}
+function isoDate(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+
+function groupBy(list,keyFn){
+  var map={}, order=[];
+  list.forEach(function(item){
+    var k=keyFn(item);
+    if(k==null) return;
+    if(!map[k]){ map[k]=[]; order.push(k); }
+    map[k].push(item);
+  });
+  return order.map(function(k){ return {key:k,items:map[k]}; });
+}
+function mostCommon(values){
+  var counts={},best=null,bestN=0;
+  values.forEach(function(v){ if(!v) return; counts[v]=(counts[v]||0)+1; if(counts[v]>bestN){bestN=counts[v];best=v;} });
+  return best;
+}
+function stats(){
+  var live=state.orders.filter(function(o){ return effCls(o)!=="reject"; });
+  var pakka=live.filter(function(o){ return effCls(o)==="pakka"; });
+  var mumkin=live.filter(function(o){ return effCls(o)==="mumkin"; });
+  var review=live.filter(function(o){ return effCls(o)==="review"; });
+  var customers=groupBy(pakka.filter(function(o){return o.phone;}),function(o){return o.phone;})
+    .map(function(g){
+      var items=g.items.slice().sort(function(a,b){return a.date-b.date;});
+      return { phone:g.key, orders:items.length, items:items,
+        name:mostCommon(items.map(function(o){return o.name!=="Naam nahi mila"?o.name:null;}))||"Naam nahi mila",
+        city:mostCommon(items.map(function(o){return o.city;})),
+        country:items[0].country,
+        books:groupBy(items.filter(function(o){return o.book;}),function(o){return bookKey(o.book);}).length,
+        first:items[0].date, last:items[items.length-1].date };
+    }).sort(function(a,b){ return b.orders-a.orders || b.last-a.last; });
+  var repeat=customers.filter(function(c){return c.orders>=2;});
+  var books=groupBy(pakka.filter(function(o){return o.book;}),function(o){return bookKey(o.book);})
+    .map(function(g){
+      return { title:mostCommon(g.items.map(function(o){return o.book;})),
+        orders:g.items.length,
+        customers:groupBy(g.items.filter(function(o){return o.phone;}),function(o){return o.phone;}).length,
+        repeatBuyers:groupBy(g.items.filter(function(o){return o.phone;}),function(o){return o.phone;})
+          .filter(function(x){return x.items.length>=2;}).length,
+        last:g.items.reduce(function(m,o){return o.date>m?o.date:m;},g.items[0].date) };
+    }).sort(function(a,b){return b.orders-a.orders;});
+  var cities=groupBy(pakka,function(o){return o.city||"__none";})
+    .map(function(g){
+      return { city:g.key==="__none"?null:g.key, orders:g.items.length,
+        customers:groupBy(g.items.filter(function(o){return o.phone;}),function(o){return o.phone;}).length,
+        repeatCustomers:groupBy(g.items.filter(function(o){return o.phone;}),function(o){return o.phone;})
+          .filter(function(x){return x.items.length>=2;}).length,
+        province:mostCommon(g.items.map(function(o){return o.province;})) };
+    }).sort(function(a,b){return b.orders-a.orders;});
+  var provinces=groupBy(pakka.filter(function(o){return o.province;}),function(o){return o.province;})
+    .map(function(g){return {name:g.key,orders:g.items.length};})
+    .sort(function(a,b){return b.orders-a.orders;});
+  var areas=groupBy(pakka.filter(function(o){return o.area;}),function(o){return o.area.toLowerCase();})
+    .map(function(g){return {name:mostCommon(g.items.map(function(o){return o.area;})),orders:g.items.length,
+      city:mostCommon(g.items.map(function(o){return o.city;}))};})
+    .sort(function(a,b){return b.orders-a.orders;});
+  var countries=groupBy(pakka,function(o){return o.country||"__none";})
+    .map(function(g){return {name:g.key==="__none"?null:g.key,orders:g.items.length,
+      customers:groupBy(g.items.filter(function(o){return o.phone;}),function(o){return o.phone;}).length};})
+    .sort(function(a,b){return b.orders-a.orders;});
+  var amountFound=pakka.filter(function(o){return o.amount;});
+  return { live:live,pakka:pakka,mumkin:mumkin,review:review,customers:customers,repeat:repeat,
+    oneTime:customers.filter(function(c){return c.orders===1;}),
+    repeatOrders:repeat.reduce(function(s,c){return s+c.orders;},0),
+    books:books,bookUnknown:pakka.filter(function(o){return !o.book;}).length,
+    cities:cities,provinces:provinces,areas:areas,countries:countries,
+    amountTotal:amountFound.reduce(function(s,o){return s+o.amount;},0),
+    amountFound:amountFound.length, amountMissing:pakka.length-amountFound.length };
+}
+
+function rowHTML(rank,main,meta,count,total,extra){
+  return '<div class="row"><div class="rank">'+rank+'</div><div>'+
+    '<div class="main">'+main+'</div>'+(meta?'<div class="meta">'+meta+'</div>':"")+
+    '<div class="bar"><i style="width:'+(total?Math.max(2,count/total*100):0)+'%"></i></div></div>'+
+    '<div class="val"><div class="c">'+fmt(count)+'</div><div class="p">'+pct(count,total)+'%'+(extra?" · "+extra:"")+'</div></div></div>';
+}
+function emptyHTML(msg){ return '<div class="empty">'+msg+'</div>'; }
+
+function renderAll(){
+  var s=stats();
+  $("sampleBadge").classList.toggle("on",state.isSample);
+  renderFiles(); renderKpis(s); renderRepeat(s); renderBooks(s); renderAreas(s);
+  renderCountries(s); renderPeriods(s); renderRange(s); renderOrders(s); renderForm(s);
+}
+
+function renderFiles(){
+  var box=$("fileList");
+  if(!state.files.length){ box.innerHTML=""; return; }
+  box.innerHTML=state.files.map(function(f){
+    return '<div class="fileitem"><div><div class="fn">'+esc(f.name)+'</div>'+
+      '<div class="fs">'+esc(f.detail||"")+'</div></div>'+
+      '<div class="st'+(f.error?" err":"")+'">'+esc(f.status)+'</div>'+
+      '<button type="button" data-remove="'+f.id+'" aria-label="File hatao">×</button></div>';
+  }).join("");
+  box.querySelectorAll("[data-remove]").forEach(function(b){
+    b.addEventListener("click",function(){
+      state.files=state.files.filter(function(f){return f.id!=b.getAttribute("data-remove");});
+      if(!state.files.length) state.isSample=false;
+      recompute();
+    });
+  });
+}
+
+function renderKpis(s){
+  var kpis=[
+    [fmt(s.pakka.length),"Pakka Orders","mobile number wale"],
+    [fmt(s.customers.length),"Unique Customers","alag alag numbers"],
+    [fmt(s.repeat.length),"Repeat Customers","2 ya zyada orders"],
+    [fmt(s.books.length),"Alag Books","repeat books neeche"],
+    [fmt(s.cities.filter(function(c){return c.city;}).length),"Sheher (Cities)","address se mile"],
+    [fmt(state.done),"Done Confirmed","Done wale messages"]
+  ];
+  $("kpis").innerHTML=kpis.map(function(k){
+    return '<div class="kpi"><div class="n">'+k[0]+'</div><div class="l">'+k[1]+'</div><div class="s">'+k[2]+'</div></div>';
+  }).join("");
+  if(state.orders.length){
+    var dates=state.orders.map(function(o){return o.date.getTime();});
+    $("rangeNote").textContent=(state.isSample?"SAMPLE DATA · ":"")+
+      "Chat: "+dstr(new Date(Math.min.apply(null,dates)))+" se "+dstr(new Date(Math.max.apply(null,dates)))+
+      " tak · Kul messages: "+fmt(state.totalMessages)+
+      " · Duplicate hataye: "+fmt(state.duplicates)+
+      " · Media messages: "+fmt(state.media)+
+      (state.contactCount?" · VCF contacts: "+fmt(state.contactCount):"")+
+      " · Amount mila: "+fmt(s.amountFound)+" orders mein (Rs "+fmt(s.amountTotal)+"), baaki "+fmt(s.amountMissing)+" mein amount likha nahi mila";
+  } else {
+    $("rangeNote").textContent="Abhi koi data nahi. Chat export drop karo ya Sample Data dekho.";
+  }
+}
+
+function renderRepeat(s){
+  var total=s.pakka.length;
+  $("repeatMinis").innerHTML=[
+    [fmt(s.customers.length),"Unique customers<br>(alag numbers)"],
+    [fmt(s.repeat.length)+'<span> · '+pct(s.repeat.length,s.customers.length)+'%</span>',"Repeat customers<br>(2 ya zyada orders)"],
+    [fmt(s.repeatOrders)+'<span> · '+pct(s.repeatOrders,total)+'%</span>',"Repeat customers ke<br>kul orders"],
+    [fmt(s.oneTime.length),"Ek dafa order<br>karne wale"]
+  ].map(function(m){return '<div class="mini"><div class="n">'+m[0]+'</div><div class="l">'+m[1]+'</div></div>';}).join("");
+  var top=s.customers.slice(0,15);
+  $("repeatRows").innerHTML=top.length?top.map(function(c,i){
+    return rowHTML(i+1,esc(c.name)+(c.orders>=2?' <span class="tag pakka">Repeat ×'+c.orders+'</span>':""),
+      maskPhone(c.phone)+(c.city?" · "+esc(c.city):" · City confirm nahi")+
+      (c.country&&c.country!=="Pakistan"?" · "+esc(c.country):"")+
+      " · "+c.books+" alag book"+(c.books===1?"":"s")+
+      " · Pehla: "+dstr(c.first)+" · Aakhri: "+dstr(c.last),
+      c.orders,total,"orders");
+  }).join(""):emptyHTML("Abhi koi pakka order nahi mila. Chat export drop karo, repeat customers yahan naam aur sheher ke saath ayenge.");
+  $("repeatNote").innerHTML=s.customers.length?
+    "Pehchan <b>mobile number</b> se hai, naam message se liya gaya hai (andaza ho sakta hai). Is liye ye list “sab se zyada order karne wale numbers” hai — <b>Client of the Year ka pakka dawa nahi</b>, kyun ke ek banda do number bhi use kar sakta hai.":
+    "";
+}
+
+function renderBooks(s){
+  var total=s.pakka.length;
+  var html=s.books.slice(0,15).map(function(b,i){
+    return rowHTML(i+1,esc(b.title),
+      fmt(b.customers)+" customers"+(b.repeatBuyers?" · "+fmt(b.repeatBuyers)+" ne dobara mangwayi":"")+
+      " · Aakhri order: "+dstr(b.last),
+      b.orders,total,"orders");
+  }).join("");
+  if(s.bookUnknown) html+=rowHTML("—","Book naam confirm nahi","Pehli line se book ka naam saaf nahi mila",s.bookUnknown,total,"orders");
+  $("bookRows").innerHTML=html||emptyHTML("Abhi koi book nahi mili. Order message ki pehli line mein book ka naam ho to repeat books yahan ayengi.");
+}
+
+function renderAreas(s){
+  var total=s.pakka.length;
+  $("cityRows").innerHTML=s.cities.length?s.cities.slice(0,20).map(function(c,i){
+    return rowHTML(c.city?i+1:"—",c.city?esc(c.city):"City confirm nahi",
+      fmt(c.customers)+" customers"+(c.repeatCustomers?" · "+fmt(c.repeatCustomers)+" repeat":"")+
+      " · Province: "+(c.province?esc(c.province):"address mein likha nahi"),
+      c.orders,total,"orders");
+  }).join(""):emptyHTML("Abhi koi order nahi. Sheher wise stats yahan ayenge.");
+  $("provinceRows").innerHTML=s.provinces.length?s.provinces.map(function(p,i){
+    return rowHTML(i+1,esc(p.name),"",p.orders,total,"orders");
+  }).join(""):emptyHTML("Kisi address mein province likha nahi mila.");
+  $("localAreaRows").innerHTML=s.areas.length?s.areas.slice(0,10).map(function(a,i){
+    return rowHTML(i+1,esc(a.name),a.city?esc(a.city):"",a.orders,total,"orders");
+  }).join(""):emptyHTML("Local area (town / block / colony) saaf nahi mila.");
+}
+
+function renderCountries(s){
+  var total=s.pakka.length;
+  $("countryRows").innerHTML=s.countries.length?s.countries.map(function(c,i){
+    return rowHTML(c.name?i+1:"—",c.name?esc(c.name):"Country confirm nahi",
+      fmt(c.customers)+" customers",c.orders,total,"orders");
+  }).join(""):emptyHTML("Abhi koi order nahi. Country stats number ke code se yahan ayenge.");
+}
+
+/* ---------- Periods ---------- */
+function periodRows(groups,total,limit){
+  if(!groups.length) return emptyHTML("Data nahi hai.");
+  var max=Math.max.apply(null,groups.map(function(g){return g.count;}));
+  return groups.slice(0,limit||groups.length).map(function(g){
+    return '<div class="prow"><div><div class="pl">'+esc(g.label)+'</div>'+
+      '<div class="bar"><i style="width:'+Math.max(2,g.count/max*100)+'%"></i></div></div>'+
+      '<div class="pc">'+fmt(g.count)+'<small>'+pct(g.count,total)+'% orders'+(g.extra?" · "+g.extra:"")+'</small></div></div>';
+  }).join("");
+}
+function renderPeriods(s){
+  var pakka=s.pakka,total=pakka.length;
+  var daily=groupBy(pakka,function(o){return isoDate(o.date);})
+    .map(function(g){var d=g.items[0].date;return {label:dstr(d),count:g.items.length,sort:d.getTime()};})
+    .sort(function(a,b){return b.sort-a.sort;});
+  $("dailyRows").innerHTML=periodRows(daily,total);
+  var weekly=groupBy(pakka,function(o){
+      var d=new Date(o.date.getFullYear(),o.date.getMonth(),o.date.getDate());
+      var dow=(d.getDay()+6)%7; d.setDate(d.getDate()-dow); return isoDate(d);
+    }).map(function(g){
+      var start=new Date(g.key+"T00:00:00"),end=new Date(start); end.setDate(end.getDate()+6);
+      return {label:dstr(start)+" – "+dstr(end),count:g.items.length,sort:start.getTime()};
+    }).sort(function(a,b){return b.sort-a.sort;});
+  $("weeklyRows").innerHTML=periodRows(weekly,total);
+  var monthly=groupBy(pakka,function(o){return o.date.getFullYear()+"-"+o.date.getMonth();})
+    .map(function(g){var d=g.items[0].date;return {label:MONTHS[d.getMonth()]+" "+d.getFullYear(),count:g.items.length,sort:d.getFullYear()*12+d.getMonth()};})
+    .sort(function(a,b){return b.sort-a.sort;});
+  $("monthlyRows").innerHTML=periodRows(monthly,total);
+  var yearly=groupBy(pakka,function(o){return o.date.getFullYear();})
+    .map(function(g){return {label:String(g.key),count:g.items.length,sort:+g.key};})
+    .sort(function(a,b){return b.sort-a.sort;});
+  $("yearlyRows").innerHTML=periodRows(yearly,total);
+}
+function renderRange(s){
+  var from=$("fromDate").value,to=$("toDate").value;
+  if(!from||!to||!s.pakka.length){
+    $("rangeResult").innerHTML='<span style="color:var(--dim)">Date select karo, is doran ka hisaab yahan ayega.</span>';
+    return;
+  }
+  var f=new Date(from+"T00:00:00"),t=new Date(to+"T23:59:59");
+  var inRange=s.pakka.filter(function(o){return o.date>=f&&o.date<=t;});
+  var cust=groupBy(inRange.filter(function(o){return o.phone;}),function(o){return o.phone;});
+  var rep=cust.filter(function(g){return g.items.length>=2;});
+  var topCity=mostCommon(inRange.map(function(o){return o.city;}));
+  var topBook=mostCommon(inRange.map(function(o){return o.book;}));
+  $("rangeResult").innerHTML=
+    "<span><b>"+fmt(inRange.length)+"</b>Pakka orders</span>"+
+    "<span><b>"+fmt(cust.length)+"</b>Unique customers</span>"+
+    "<span><b>"+fmt(rep.length)+"</b>Repeat customers</span>"+
+    "<span><b>"+esc(topCity||"—")+"</b>Top city</span>"+
+    "<span><b>"+esc(topBook||"—")+"</b>Top book</span>";
+}
+
+/* ---------- Orders list ---------- */
+function renderOrders(s){
+  $("classLine").innerHTML=
+    '<span class="g"><b>'+fmt(s.pakka.length)+'</b>Pakka Orders</span>'+
+    '<span class="a"><b>'+fmt(s.mumkin.length)+'</b>Mumkin Orders</span>'+
+    '<span class="r"><b>'+fmt(s.review.length)+'</b>Review Chahiye</span>'+
+    '<span class="d"><b>'+fmt(state.done)+'</b>Done Confirmed</span>';
+  var q=($("orderSearch").value||"").toLowerCase(), filter=$("orderFilter").value;
+  var list=s.live.filter(function(o){
+    if(filter!=="all"&&effCls(o)!==filter) return false;
+    if(q && (o.name+" "+(o.book||"")+" "+(o.city||"")).toLowerCase().indexOf(q)<0) return false;
+    return true;
+  });
+  var shown=list.slice(0,state.showLimit);
+  $("orderList").innerHTML=shown.length?shown.map(function(o){
+    var cls=effCls(o);
+    var label=cls==="pakka"?"Pakka":cls==="mumkin"?"Mumkin":"Review Chahiye";
+    return '<div class="order"><div class="top"><span class="who">'+esc(o.name)+'</span>'+
+      '<span class="tag '+cls+'">'+label+'</span>'+
+      '<span style="color:var(--dim);font-size:12.5px">'+dstr(o.date)+'</span></div>'+
+      '<div class="meta">Book: <b>'+esc(o.book||"Book naam confirm nahi")+'</b>'+
+      ' · Sheher: <b>'+esc(o.city||"City confirm nahi")+'</b>'+
+      (o.province?' · Province: <b>'+esc(o.province)+'</b>':"")+
+      ' · Mulk: <b>'+esc(o.country||"Confirm nahi")+'</b>'+
+      ' · Number: <b>'+maskPhone(o.phone)+'</b>'+
+      ' · Amount: <b>'+(o.amount?"Rs "+fmt(o.amount):"Amount likha nahi mila")+'</b>'+
+      '<br>Naam: '+esc(o.nameSource)+' · Bhejne wala: '+esc(o.sender)+'</div>'+
+      '<div class="wajah">'+o.wajah.map(function(w){return "<span>"+esc(w)+"</span>";}).join("")+'</div>'+
+      (cls!=="pakka"?'<div class="acts"><button class="btn small" type="button" data-act="pakka" data-key="'+esc(orderKey(o))+'">Pakka Karo</button>'+
+        '<button class="btn danger small" type="button" data-act="reject" data-key="'+esc(orderKey(o))+'">Reject Karo</button></div>':"")+
+      '</div>';
+  }).join(""):emptyHTML("Is filter mein koi order nahi mila.");
+  $("moreBtn").hidden=list.length<=state.showLimit;
+  $("moreBtn").textContent="Aur Orders Dikhao ("+fmt(list.length-shown.length)+" baaki)";
+  $("orderList").querySelectorAll("[data-act]").forEach(function(b){
+    b.addEventListener("click",function(){
+      state.overrides[b.getAttribute("data-key")]=b.getAttribute("data-act");
+      renderAll();
+      toast(b.getAttribute("data-act")==="pakka"?"Order pakka kar diya, report update ho gayi.":"Order reject kar diya, report update ho gayi.");
+    });
+  });
+}
+
+/* ---------- Printable form ---------- */
+function renderForm(s){
+  var top=s.repeat.slice(0,10);
+  var rows=top.length?top.map(function(c,i){
+    return "<tr><td>"+(i+1)+"</td><td><b>"+esc(c.name)+"</b><br><span style='color:var(--muted);font-size:12px'>"+maskPhone(c.phone)+"</span></td>"+
+      "<td>"+esc(c.city||"City confirm nahi")+(c.country&&c.country!=="Pakistan"?"<br>"+esc(c.country):"")+"</td>"+
+      "<td>"+dstr(c.first)+"<br>se "+dstr(c.last)+"</td>"+
+      '<td class="num"><b>'+fmt(c.orders)+"</b></td></tr>";
+  }).join(""):'<tr><td colspan="5" style="text-align:center;color:var(--muted)">Abhi koi repeat customer nahi mila.</td></tr>';
+  $("printForm").innerHTML=
+    '<div class="fbrand">COUNTDROP</div>'+
+    "<h3>Top Repeat Customers</h3>"+
+    '<div class="fsub">'+(state.isSample?"SAMPLE DATA · ":"")+"Kul Pakka Orders: "+fmt(s.pakka.length)+
+      " · Unique Customers: "+fmt(s.customers.length)+
+      " · Repeat Customers: "+fmt(s.repeat.length)+"</div>"+
+    "<table><thead><tr><th>#</th><th>Customer (Naam + Number)</th><th>Sheher / Mulk</th><th>Pehla – Aakhri Order</th><th class='num'>Orders</th></tr></thead>"+
+    "<tbody>"+rows+"</tbody></table>"+
+    '<div class="disclaimer"><b>Note:</b> Customer ki pehchan mobile number se hai, naam order message se liya gaya hai (andaza ho sakta hai). '+
+    "Group chat se kisi ko pakka “Client of the Week / Month / Year” kehna durust nahi, kyun ke ek banda do number bhi use kar sakta hai aur ghar ke do banday ek number bhi. "+
+    "Ye form sirf ye batata hai ke kis number par sab se zyada orders aye. Numbers hifazat ke liye chhupay hue hain.</div>";
+}
+</script>
+<script>
+"use strict";
+/* ================= Sample data (asal format jaisa) ================= */
+function sampleChatText(){
+  /* [date M/D/YY, book+qeemat, naam, address+sheher, number] */
+  var rows=[
+    ["12/8/25","Seerat-un-Nabi Rs 1,850","Ahmed Raza","House 12, Street 4, Model Town, Lahore, Punjab","03001112223"],
+    ["12/15/25","Riyad-us-Saliheen Rs 1,450","Fatima Noor","Flat 5, Block B, North Nazimabad, Karachi, Sindh","03214445556"],
+    ["1/6/26","Seerat un Nabi","Ahmed Raza","House 12, Street 4, Model Town, Lahore","03001112223"],
+    ["1/12/26","Tafseer Ibn Kathir Rs 4,200","Bilal Hussain","Mohalla Islam Pura, Sargodha, Punjab","03457778889"],
+    ["1/19/26","Sahih Bukhari Rs 3,900","Ayesha Khan","Sector G-11, Street 22, Islamabad","03331002003"],
+    ["1/26/26","Seerat-un-Nabi (SAW) Rs 1,850","Usman Tariq","House 8, Satellite Town, Rawalpindi","03005556667"],
+    ["2/3/26","Riyad-us-Saliheen","Fatima Noor","Flat 5, Block B, North Nazimabad, Karachi","03214445556"],
+    ["2/10/26","Bahar-e-Shariat Rs 2,600","Maryam Aslam","House 31, Peoples Colony, Faisalabad, Punjab","03018889990"],
+    ["2/17/26","Kanzul Iman Rs 950","Ali Hamza","Chowk Bazaar, Gujranwala","03461231234"],
+    ["2/24/26","Seerat-un-Nabi Rs 1,850","Ahmed Raza","House 12, Street 4, Model Town, Lahore, Punjab","0300-1112223"],
+    ["3/3/26","Tafseer Ibn Kathir","Bilal Hussain","Mohalla Islam Pura, Sargodha","03457778889"],
+    ["3/10/26","Fatawa Alamgiri Rs 5,500","Hassan Sheikh","House 4, Cantt Area, Multan, Punjab","03027771112"],
+    ["3/17/26","Sahih Bukhari","Ayesha Khan","Sector G-11, Street 22, Islamabad","03331002003"],
+    ["3/24/26","Riyad-us-Saliheen Rs 1,450","Zainab Fatima","House 19, University Town, Peshawar, Khyber Pakhtunkhwa","03139998887"],
+    ["4/2/26","Seerat-un-Nabi Rs 1,900","Iqra Naz","House 7, Civil Lines, Sialkot, Punjab","03216665554"],
+    ["4/9/26","Bahar-e-Shariat","Maryam Aslam","House 31, Peoples Colony, Faisalabad","03018889990"],
+    ["4/16/26","Durr-e-Mukhtar Rs 3,300","Omar Farooq","House 22, Jinnah Town, Quetta, Balochistan","03337894561"],
+    ["4/23/26","Seerat-un-Nabi Rs 1,900","Ahmed Raza","House 12, Street 4, Model Town, لاہور","03001112223"],
+    ["5/5/26","Riyad-us-Saliheen Rs 1,500","Fatima Noor","Flat 5, Block B, North Nazimabad, Karachi, Sindh","03214445556"],
+    ["5/12/26","Kanzul Iman Rs 950","Ali Hamza","Chowk Bazaar, Gujranwala, Punjab","03461231234"],
+    ["5/19/26","Tafseer Ibn Kathir Rs 4,200","Noor Muhammad","Village Chak 47, Tehsil Bhalwal, Sargodha","03014443332"],
+    ["5/26/26","Sahih Bukhari Rs 3,900","Ayesha Khan","Sector G-11, Street 22, Islamabad","03331002003"],
+    ["6/2/26","Seerat-un-Nabi","Usman Tariq","House 8, Satellite Town, Rawalpindi, Punjab","03005556667"],
+    ["6/9/26","Fatawa Alamgiri","Hassan Sheikh","House 4, Cantt Area, Multan","03027771112"],
+    ["6/16/26","Riyad-us-Saliheen Rs 1,500","Zainab Fatima","House 19, University Town, Peshawar","03139998887"],
+    ["7/7/26","Bahar-e-Shariat Rs 2,700","Maryam Aslam","House 31, Peoples Colony, Faisalabad, Punjab","03018889990"],
+    ["7/14/26","Seerat-un-Nabi Rs 1,900","Ahmed Raza","House 12, Street 4, Model Town, Lahore","03001112223"],
+    ["7/21/26","Tafseer Ibn Kathir Rs 4,400","Bilal Hussain","Mohalla Islam Pura, Sargodha, Punjab","03457778889"],
+    ["8/4/26","Seerat-un-Nabi Rs 1,900","Khalid Mehmood","Deira, Dubai","+971501234567"],
+    ["8/11/26","Riyad-us-Saliheen","Fatima Noor","Flat 5, Block B, North Nazimabad, Karachi","03214445556"],
+    ["9/8/26","Sahih Bukhari Rs 4,100","Imran Shah","House 3, Latifabad, Hyderabad, Sindh","03003332221"],
+    ["9/15/26","Seerat-un-Nabi Rs 1,950","Iqra Naz","House 7, Civil Lines, Sialkot","03216665554"],
+    ["10/6/26","Kanzul Iman","Ali Hamza","Chowk Bazaar, Gujranwala","03461231234"],
+    ["10/13/26","Seerat-un-Nabi Rs 1,950","Ahmed Raza","House 12, Street 4, Model Town, Lahore, Punjab","03001112223"],
+    ["11/3/26","Riyad-us-Saliheen Rs 1,550","Sara Ahmed","House 14, Wapda Town, Lahore, Punjab","03229990001"],
+    ["11/10/26","Tafseer Ibn Kathir Rs 4,400","Bilal Hussain","Mohalla Islam Pura, Sargodha","03457778889"],
+    ["12/1/26","Seerat-un-Nabi Rs 1,950","Yusuf Ali","Whitechapel Road, London","+447911123456"],
+    ["12/8/26","Bahar-e-Shariat Rs 2,700","Maryam Aslam","House 31, Peoples Colony, Faisalabad","03018889990"],
+    ["12/15/26","Seerat-un-Nabi Rs 1,950","Ahmed Raza","House 12, Street 4, Model Town, Lahore","03001112223"],
+    ["12/22/26","Riyad-us-Saliheen Rs 1,550","Fatima Noor","Flat 5, Block B, North Nazimabad, Karachi, Sindh","03214445556"]
+  ];
+  var lines=["12/1/25, 9:00 AM - Orders: Assalamualaikum, aaj ke orders neeche hain"];
+  rows.forEach(function(r,i){
+    var time=(10+(i%8))+":"+(i%2?"15":"40")+" AM";
+    lines.push(r[0]+", "+time+" - Orders: "+r[1]+"\n"+r[2]+"\n"+r[3]+"\n"+r[4]);
+    if(i%3===0) lines.push(r[0]+", "+(11+(i%6))+":05 AM - Orders: Done");
+    if(i%7===4) lines.push(r[0]+", 6:30 PM - Orders: <Media omitted>");
+  });
+  /* Mumkin orders: number nahi, naam + address + sheher saaf */
+  lines.push("6/23/26, 12:10 PM - Orders: Seerat-un-Nabi Rs 1,900\nShazia Bibi\nHouse 9, Street 2, Gulberg, Lahore, Punjab");
+  lines.push("10/20/26, 12:20 PM - Orders: Kanzul Iman Rs 950\nRashid Minhas\nHouse 5, Model Colony, Karachi, Sindh");
+  /* Review: kuch nishaniyan, pakka nahi */
+  lines.push("8/18/26, 1:00 PM - Orders: Bhai book chahiye, address baad mein bhejta hun, delivery Lahore mein hogi");
+  lines.push("12/29/26, 9:00 AM - Orders: Shukria sab ka");
+  return lines.join("\n");
+}
+function loadSample(){
+  state.files=[{id:++fileSeq,name:"Sample Chat (SAMPLE)",detail:"Asal format jaisa sample — book, naam, address, number, Done",
+    status:"Tayyar",texts:[{name:"sample.txt",text:sampleChatText()}],vcfs:[]}];
+  state.isSample=true; state.overrides={}; state.showLimit=60;
+  recompute();
+}
+
+/* ================= File handling ================= */
+function fileSize(n){ return n>1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB"; }
+function readText(buf){
+  var utf8=new TextDecoder("utf-8").decode(buf);
+  var bad=(utf8.match(/\uFFFD/g)||[]).length;
+  if(bad>10){ try{ return new TextDecoder("windows-1252").decode(buf); }catch(e){} }
+  return utf8;
+}
+function handleFiles(fileArr){
+  var files=Array.prototype.slice.call(fileArr||[]);
+  if(!files.length) return;
+  if(state.isSample){ state.files=[]; state.isSample=false; state.overrides={}; }
+  var pending=files.length;
+  files.forEach(function(file){
+    var entry={id:++fileSeq,name:file.name,detail:fileSize(file.size),status:"Parh raha hai…",texts:[],vcfs:[]};
+    state.files.push(entry); renderFiles();
+    var done=function(){ if(--pending===0){ recompute(); toast("Files parh li gayi hain, report tayyar hai."); } };
+    file.arrayBuffer().then(function(buf){
+      var lower=file.name.toLowerCase();
+      if(lower.endsWith(".zip")){
+        if(typeof JSZip==="undefined") throw new Error("ZIP parhne wala hissa load nahi hua, internet check karke dobara try karo");
+        return JSZip.loadAsync(buf).then(function(zip){
+          var jobs=[], skipped=0;
+          zip.forEach(function(path,obj){
+            if(obj.dir) return;
+            var p=path.toLowerCase();
+            if(p.endsWith(".txt")) jobs.push(obj.async("arraybuffer").then(function(b){ entry.texts.push({name:path,text:readText(b)}); }));
+            else if(p.endsWith(".vcf")) jobs.push(obj.async("arraybuffer").then(function(b){ entry.vcfs.push(readText(b)); }));
+            else skipped++;
+          });
+          return Promise.all(jobs).then(function(){
+            entry.status="Tayyar";
+            entry.detail=fileSize(file.size)+" · ZIP mein "+entry.texts.length+" chat file(s)"+
+              (entry.vcfs.length?", "+entry.vcfs.length+" VCF":"")+(skipped?", "+skipped+" media/other chhor diye":"");
+          });
+        });
+      }
+      var text=readText(buf);
+      if(lower.endsWith(".vcf")){ entry.vcfs.push(text); entry.detail=fileSize(file.size)+" · Contacts (VCF)"; }
+      else { entry.texts.push({name:file.name,text:text}); entry.detail=fileSize(file.size)+" · Chat export (TXT)"; }
+      entry.status="Tayyar";
+    }).catch(function(err){
+      entry.error=true; entry.status="Ghalti";
+      entry.detail="Ye file parhi nahi ja saki: "+(err&&err.message?err.message:"unknown")+" — baaki files ka kaam nahi ruka.";
+    }).then(done);
+  });
+}
+
+/* ================= Download / Copy ================= */
+function downloadCSV(){
+  var s=stats();
+  if(!s.live.length){ toast("Pehle data daalo, phir report download hogi."); return; }
+  var head=["Date","Customer","Number (Masked)","Book","City","Province","Country","Amount","Qisam","Wajah"];
+  var rows=s.live.map(function(o){
+    return [isoDate(o.date),o.name,maskPhone(o.phone),o.book||"Book naam confirm nahi",
+      o.city||"City confirm nahi",o.province||"",o.country||"Confirm nahi",
+      o.amount||"Amount likha nahi mila",effCls(o),o.wajah.join("; ")];
+  });
+  var csv=[head].concat(rows).map(function(r){
+    return r.map(function(c){ return '"'+String(c).replace(/"/g,'""')+'"'; }).join(",");
+  }).join("\n");
+  var blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob); a.download="countdrop-report.csv";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+  toast("Report CSV download ho gayi hai.");
+}
+function summaryText(){
+  var s=stats();
+  var lines=["CountDrop Report"+(state.isSample?" (SAMPLE DATA)":""),
+    "Pakka Orders: "+s.pakka.length+" | Mumkin: "+s.mumkin.length+" | Review: "+s.review.length+" | Done: "+state.done,
+    "Unique Customers: "+s.customers.length+" | Repeat Customers (2+): "+s.repeat.length+
+      " (un ke orders: "+s.repeatOrders+") | Ek dafa wale: "+s.oneTime.length,
+    "", "Top Repeat Customers:"];
+  s.repeat.slice(0,10).forEach(function(c,i){
+    lines.push((i+1)+". "+c.name+" — "+c.orders+" orders — "+(c.city||"City confirm nahi")+" — "+maskPhone(c.phone));
+  });
+  lines.push("","Top Repeat Books:");
+  s.books.slice(0,10).forEach(function(b,i){ lines.push((i+1)+". "+b.title+" — "+b.orders+" orders ("+pct(b.orders,s.pakka.length)+"%)"); });
+  lines.push("","City Stats:");
+  s.cities.slice(0,10).forEach(function(c,i){ lines.push((i+1)+". "+(c.city||"City confirm nahi")+" — "+c.orders+" orders ("+pct(c.orders,s.pakka.length)+"%)"); });
+  lines.push("","Country Stats:");
+  s.countries.forEach(function(c){ lines.push("- "+(c.name||"Country confirm nahi")+" — "+c.orders+" orders ("+pct(c.orders,s.pakka.length)+"%)"); });
+  lines.push("","Note: Customer ki pehchan mobile number se hai, naam message se hai. Client of the Year ka pakka dawa nahi kiya ja sakta.");
+  return lines.join("\n");
+}
+function copySummary(){
+  var text=summaryText();
+  function fallback(){
+    var ta=document.createElement("textarea"); ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); toast("Summary copy ho gayi hai."); }
+    catch(e){ toast("Copy nahi ho saki, CSV download kar lo."); }
+    ta.remove();
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){toast("Summary copy ho gayi hai.");},fallback);
+  } else fallback();
+}
+
+/* ================= Events + Init ================= */
+$("pickBtn").addEventListener("click",function(){ $("fileInput").click(); });
+$("fileInput").addEventListener("change",function(e){ handleFiles(e.target.files); e.target.value=""; });
+var dz=$("dropzone");
+["dragenter","dragover"].forEach(function(ev){ dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.add("drag");}); });
+["dragleave","drop"].forEach(function(ev){ dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.remove("drag");}); });
+dz.addEventListener("drop",function(e){ handleFiles(e.dataTransfer.files); });
+$("sampleBtn").addEventListener("click",function(){ loadSample(); toast("Sample data load ho gaya hai — ye asal orders nahi hain."); });
+$("clearBtn").addEventListener("click",function(){
+  state.files=[]; state.isSample=false; state.overrides={}; state.showLimit=60;
+  $("orderSearch").value=""; $("orderFilter").value="all";
+  recompute(); toast("Data saaf ho gaya hai.");
+});
+$("csvBtn").addEventListener("click",downloadCSV);
+$("copyBtn").addEventListener("click",copySummary);
+$("orderSearch").addEventListener("input",function(){ state.showLimit=60; renderOrders(stats()); });
+$("orderFilter").addEventListener("change",function(){ state.showLimit=60; renderOrders(stats()); });
+$("moreBtn").addEventListener("click",function(){ state.showLimit+=60; renderOrders(stats()); });
+$("fromDate").addEventListener("change",function(){ renderRange(stats()); });
+$("toDate").addEventListener("change",function(){ renderRange(stats()); });
+$("fullRangeBtn").addEventListener("click",function(){
+  if(state.from&&state.to){ $("fromDate").value=isoDate(state.from); $("toDate").value=isoDate(state.to); renderRange(stats()); }
+});
+loadSample();
+</script>
+</body>
+</html>
