@@ -67,7 +67,8 @@ button{cursor:pointer}
 .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
 #printComplete table{border-collapse:collapse;width:100%;font-size:12px}
 #printComplete th{background:#0a2f22;color:var(--cream);text-align:left;padding:8px;border-bottom:2px solid var(--gold);white-space:nowrap}
-#printComplete td{padding:7px 8px;border-bottom:1px solid rgba(201,164,92,.18);vertical-align:top}
+#printComplete td{padding:7px 8px;border-bottom:1px solid rgba(201,164,92,.18);vertical-align:top;word-wrap:break-word;overflow-wrap:break-word}
+#printComplete th{word-wrap:break-word;overflow-wrap:break-word}
 #printComplete tr.winner-row td{background:rgba(201,164,92,.18);font-weight:800}
 .main{min-width:0}
 .view{display:none}
@@ -392,7 +393,7 @@ body.modal-open{position:fixed;left:0;right:0;width:100%}
           <p style="margin:14px 0 4px"><button class="btn" id="pickBtn2" type="button">Files Select Karo</button>
           <button class="btn ghost" id="sampleBtn" type="button">Sample Data Dekho</button></p>
         </div>
-        <p class="privacy">Files ki list, VCF contacts aur date format ki detail sidebar ke <b>Uploaded Files</b> mein hai. VCF sirf number ke saath naam jodne ke liye use hota hai.</p>
+        <p class="privacy">Files ki list, VCF contacts aur date format ki detail sidebar ke <b>Uploaded Files</b> mein hai. VCF (WhatsApp wala <b>item1.TEL;waid=</b> format bhi) number ke saath naam jodne ke liye use hota hai — contact ka naam customer ke saath jud jata hai.</p>
       </div>
       <div class="panel" style="margin-top:16px">
         <h3 style="font-size:19px;color:var(--gold2);margin-bottom:10px">Filter Wala Hisaab</h3>
@@ -403,7 +404,7 @@ body.modal-open{position:fixed;left:0;right:0;width:100%}
         <summary style="cursor:pointer;font-weight:800;color:var(--gold2);font-size:17px">Hisaab Kaise Hota Hai</summary>
         <div class="method" style="margin-top:14px">
           <div><h3 style="font-size:17px;color:var(--gold2);margin-bottom:8px">Customer ki pehchan</h3><p style="color:var(--muted);font-size:13.5px;line-height:1.7;margin:0">Group mein orders ek hi banda post karta hai, customer khud group mein nahi hota. Pehchan order message ke <b>mobile number</b> se hoti hai, naam message se liya jata hai. Ek banda do number use kare to do customer gine jayenge — is liye “Client of the Year” ka pakka dawa nahi kiya jata.</p></div>
-          <div><h3 style="font-size:17px;color:var(--gold2);margin-bottom:8px">Sheher aur mulk</h3><p style="color:var(--muted);font-size:13.5px;line-height:1.7;margin:0">Pakistan ke <b>tamam zille aur chhote sheher</b> list mein hain, spelling farq ke saath (Nanakana, bahwalnagar, Muzaffar Garh, Rwp). Address mein <b>District/Tehsil/City label</b> ke baad wala naam seedha area ban jata hai. Mulk <b>number code aur address</b> dono se pehchana jata hai, lekin book ke naam wala mulk country nahi banta. Sheher na mile to wajah saaf likhi ati hai.</p></div>
+          <div><h3 style="font-size:17px;color:var(--gold2);margin-bottom:8px">Sheher aur mulk</h3><p style="color:var(--muted);font-size:13.5px;line-height:1.7;margin:0">Pakistan ke <b>tamam zille aur chhote sheher</b> list mein hain, spelling farq ke saath (Nanakana, bahwalnagar, Muzaffar Garh, Rwp). Address mein <b>District/Tehsil/City label</b> ke baad wala naam seedha area ban jata hai. Mulk sirf <b>number code</b> se ya <b>address mein saaf likhe mulk</b> se gina jata hai — book ke naam ya address ke lafz (China Chowk, Qatar Chowk, UK Block) wala mulk country nahi banta. Sheher na mile to wajah saaf likhi ati hai.</p></div>
           <div><h3 style="font-size:17px;color:var(--gold2);margin-bottom:8px">Order, amount, dates</h3><p style="color:var(--muted);font-size:13.5px;line-height:1.7;margin:0">Har message number, naam, address, sheher, mulk, book aur amount par parakha jata hai. Photo wala message aur sirf charges poochhna order nahi gina jata. Qeemat sirf wahi judti hai jo likhi ho — warna <b>“Amount likha nahi mila”</b>. Date <b>M/D/YY</b> (mahina pehle) parhi jati hai.</p></div>
         </div>
       </details>
@@ -451,7 +452,7 @@ body.modal-open{position:fixed;left:0;right:0;width:100%}
         <span class="hint">Mulk number code aur address dono se — har mulk alag</span></div>
       <div class="panel">
         <div id="countryRows"></div>
-        <p class="note">Bahir ke number bhi pakka gine jate hain: <b>+973 Bahrain, +966 Saudi, +971 UAE, +974 Qatar, +965 Kuwait, +968 Oman, +44 UK, +1 USA/Canada, +61 Australia, +34 Spain</b> waghera — <b>+</b> ke saath hon, <b>00</b> se shuru hon, ya baghair + ke likhe hon. Address mein mulk likha ho (maslan Barcelona, Spain ya East Riffa, Bahrain) to mulk wahan se bhi pehchana jata hai. Lekin <b>book ke naam mein aya mulk country nahi banta</b> — maslan <i>Qatra Qatra Qulzum</i>, <i>Mahabharat</i> ya <i>Australia Awargi</i> sirf book ke naam hain, kyun ke mulk sirf address wali lines mein dhoonda jata hai.</p>
+        <p class="note">Bahir ke number bhi pakka gine jate hain: <b>+973 Bahrain, +966 Saudi, +971 UAE, +974 Qatar, +965 Kuwait, +968 Oman, +44 UK, +1 USA/Canada, +61 Australia, +34 Spain</b> waghera — <b>+</b> ke saath hon, <b>00</b> se shuru hon, ya baghair + ke likhe hon. Address mein mulk <b>saaf likha</b> ho (maslan Barcelona, <b>Spain</b> ya East Riffa, <b>Bahrain</b> — alag hisse mein akela, Country label ke baad, ya address ke aakhir mein) to mulk wahan se gina jata hai. <b>Book ke naam wala mulk kabhi country nahi banta</b> — Yemen, China, Syria, Russia, Qatar ya UK book ke naam ya address ke lafz (China Chowk, Qatar Chowk, UK Block) mein hon to wo mulk nahi gine jate. Number ka code pehchana na jaye to nakli “Code +000” entry nahi banti, mulk confirm nahi rehta.</p>
       </div>
     </section>
 
@@ -501,7 +502,7 @@ body.modal-open{position:fixed;left:0;right:0;width:100%}
           <p class="note">Manual orders aur status is page mein rehte hain; hamesha ke liye <b>Corrections Backup</b> download karke rakho, dobara import ho jayega.</p>
         </details>
         <div id="orderList"></div>
-        <p class="note"><b>Pakka</b> = message mein customer ka mobile number hai, Pakistan ka ho ya bahir ke mulk ka. <b>Mumkin</b> = number nahi, lekin naam + address + sheher saaf hai. <b>Review Chahiye</b> = kuch nishaniyan hain, pakka nahi kaha ja sakta. Sirf delivery charges ya qeemat poochhna order nahi gina jata. Mumkin / Review order ko tum khud Pakka ya Reject kar sakte ho. <b>Done</b> wale messages confirmed alag gine jate hain.</p>
+        <p class="note"><b>Pakka</b> = message mein customer ka mobile number hai — khaas tor par number ke saath address ya sheher ho to wo har surat pakka hai. Number har format mein pehchana jata hai: 03xx, +92, 0092, +0092, spaces/dashes ke saath, amount ya postal code ke saath likha ho tab bhi. <b>Mumkin</b> = number nahi, lekin naam + address/book saaf hai. <b>Review Chahiye</b> = kuch nishaniyan hain, pakka nahi kaha ja sakta. Sirf delivery charges ya qeemat poochhna order nahi gina jata. Mumkin / Review order ko tum khud Pakka ya Reject kar sakte ho. <b>Done</b> wale messages confirmed alag gine jate hain.</p>
       </div>
     </section>
 
@@ -734,13 +735,13 @@ var COUNTRY_NAMES = ("Pakistan|پاکستان;Bahrain|بحرین;Saudi Arabia|س
  .split(";").map(function(x){ var a=x.split("|"); return [a[0],a[1]||""]; });
 var COUNTRY_ALIASES = {"ksa":"Saudi Arabia","saudi":"Saudi Arabia","uae":"UAE","emirates":"UAE","united arab emirates":"UAE",
 "uk":"United Kingdom","britain":"United Kingdom","england":"United Kingdom","scotland":"United Kingdom","wales":"United Kingdom",
-"usa":"USA","us":"USA","united states":"USA","united states of america":"USA","america":"USA","espana":"Spain",
+"usa":"USA","united states":"USA","united states of america":"USA","america":"USA","espana":"Spain",
 "deutschland":"Germany","italia":"Italy","holland":"Netherlands","korea":"South Korea","turkiye":"Turkey",
 "state of qatar":"Qatar","state of kuwait":"Kuwait","sultanate of oman":"Oman","kingdom of bahrain":"Bahrain",
 "kingdom of saudi arabia":"Saudi Arabia"};
 var PROVINCES=[["Punjab","پنجاب"],["Sindh","سندھ"],["Khyber Pakhtunkhwa","خیبر پختونخوا"],["KPK","Khyber Pakhtunkhwa"],["Balochistan","بلوچستان"],["Azad Kashmir","آزاد کشمیر"],["Gilgit-Baltistan","گلگت بلتستان"],["Islamabad Capital Territory","Islamabad Capital Territory"]];
 var COUNTRY_CODES={"92":"Pakistan","91":"India","971":"UAE","966":"Saudi Arabia","44":"United Kingdom","1":"USA / Canada","61":"Australia","974":"Qatar","965":"Kuwait","968":"Oman","973":"Bahrain","880":"Bangladesh","94":"Sri Lanka","977":"Nepal","93":"Afghanistan","98":"Iran","90":"Turkey","60":"Malaysia","65":"Singapore","49":"Germany","33":"France","39":"Italy","34":"Spain","86":"China","81":"Japan","82":"South Korea","234":"Nigeria","27":"South Africa","353":"Ireland","31":"Netherlands","32":"Belgium","41":"Switzerland","43":"Austria","46":"Sweden","47":"Norway","45":"Denmark","358":"Finland","48":"Poland","7":"Russia / Kazakhstan","62":"Indonesia","63":"Philippines","66":"Thailand","84":"Vietnam","20":"Egypt","212":"Morocco","213":"Algeria","964":"Iraq","962":"Jordan","961":"Lebanon","963":"Syria","967":"Yemen","254":"Kenya","255":"Tanzania","256":"Uganda","233":"Ghana","64":"New Zealand",
-"351":"Portugal","30":"Greece","36":"Hungary","40":"Romania","380":"Ukraine","375":"Belarus","998":"Uzbekistan","994":"Azerbaijan","995":"Georgia","374":"Armenia","992":"Tajikistan","993":"Turkmenistan","996":"Kyrgyzstan","975":"Bhutan","960":"Maldives","673":"Brunei","855":"Cambodia","856":"Laos","95":"Myanmar","976":"Mongolia","852":"Hong Kong","886":"Taiwan","55":"Brazil","52":"Mexico","54":"Argentina","56":"Chile","57":"Colombia","51":"Peru","58":"Venezuela","593":"Ecuador","591":"Bolivia","598":"Uruguay","595":"Paraguay","502":"Guatemala","506":"Costa Rica","507":"Panama","876":"Jamaica","868":"Trinidad and Tobago","501":"Belize","503":"El Salvador","504":"Honduras","505":"Nicaragua","53":"Cuba","509":"Haiti",
+"351":"Portugal","30":"Greece","36":"Hungary","40":"Romania","380":"Ukraine","375":"Belarus","998":"Uzbekistan","994":"Azerbaijan","995":"Georgia","374":"Armenia","992":"Tajikistan","993":"Turkmenistan","996":"Kyrgyzstan","970":"Palestine","975":"Bhutan","960":"Maldives","673":"Brunei","855":"Cambodia","856":"Laos","95":"Myanmar","976":"Mongolia","852":"Hong Kong","886":"Taiwan","55":"Brazil","52":"Mexico","54":"Argentina","56":"Chile","57":"Colombia","51":"Peru","58":"Venezuela","593":"Ecuador","591":"Bolivia","598":"Uruguay","595":"Paraguay","502":"Guatemala","506":"Costa Rica","507":"Panama","876":"Jamaica","868":"Trinidad and Tobago","501":"Belize","503":"El Salvador","504":"Honduras","505":"Nicaragua","53":"Cuba","509":"Haiti",
 "216":"Tunisia","218":"Libya","249":"Sudan","251":"Ethiopia","252":"Somalia","258":"Mozambique","260":"Zambia","263":"Zimbabwe","264":"Namibia","267":"Botswana","261":"Madagascar","244":"Angola","243":"DR Congo","237":"Cameroon","225":"Ivory Coast","227":"Niger","228":"Togo","229":"Benin","226":"Burkina Faso","223":"Mali","221":"Senegal","220":"Gambia","224":"Guinea","231":"Liberia","232":"Sierra Leone",
 "350":"Gibraltar","352":"Luxembourg","354":"Iceland","355":"Albania","356":"Malta","357":"Cyprus","359":"Bulgaria","370":"Lithuania","371":"Latvia","372":"Estonia","373":"Moldova","382":"Montenegro","385":"Croatia","386":"Slovenia","387":"Bosnia","389":"North Macedonia","420":"Czechia","421":"Slovakia","381":"Serbia","850":"North Korea","675":"Papua New Guinea","679":"Fiji"};
 /* Baghair + ke likha bahir ka number: code -> [national lambai, pehla digit] (sirf mobile jaisa number pakka) */
@@ -753,11 +754,20 @@ var BARE_INTL={"973":[[8],"136"],"966":[[9],"5"],"971":[[9],"5"],"974":[[8],"356
 "27":[[9],"678"],"91":[[10],"6789"],"880":[[10],"1"],"94":[[9],"7"],"977":[[10],"9"],"93":[[9],"7"],
 "60":[[9,10],"1"],"65":[[8],"89"],"62":[[9,10,11,12],"8"],"63":[[10],"9"],"66":[[9],"689"],"84":[[9],"35789"],
 "86":[[11],"1"],"81":[[10],"789"],"82":[[10],"1"],"852":[[8],"569"],"886":[[9],"9"],"64":[[9],"2"],
-"55":[[11],"123456789"],"52":[[10],"123456789"],"56":[[9],"9"],"57":[[10],"3"],"51":[[9],"9"],"1":[[10],"23456789"]};
+"55":[[11],"123456789"],"52":[[10],"123456789"],"56":[[9],"9"],"57":[[10],"3"],"51":[[9],"9"],"1":[[10],"23456789"],
+"7":[[10],"9"],"380":[[9],"5679"],"998":[[9],"9"],"994":[[9],"5"],"995":[[9],"5"],"375":[[9],"24"],"970":[[9],"5"],
+"420":[[9],"67"],"421":[[9],"9"],"385":[[9],"9"],"381":[[9],"6"],"359":[[9],"8"],"370":[[8],"6"],"371":[[8],"2"],
+"372":[[7,8],"5"],"386":[[8],"4"],"387":[[8],"6"],"389":[[8],"7"],"355":[[9],"6"],"356":[[8],"79"],"357":[[8],"9"],
+"352":[[9],"6"],"354":[[7],"678"],"382":[[8],"6"]};
 /* Address ke mulk ke hisaab se local number (baghair code) ki lambai */
 var LOCAL_LEN={"Bahrain":[8],"Saudi Arabia":[9],"UAE":[9],"Qatar":[8],"Kuwait":[8],"Oman":[8],"Spain":[9],
 "United Kingdom":[10],"Canada":[10],"USA":[10],"Australia":[9],"Germany":[10,11],"France":[9],"Italy":[9,10],
-"Netherlands":[9],"Ireland":[9],"Malaysia":[9,10],"Singapore":[8],"India":[10],"Bangladesh":[10],"Turkey":[10]};
+"Netherlands":[9],"Ireland":[9],"Malaysia":[9,10],"Singapore":[8],"India":[10],"Bangladesh":[10],"Turkey":[10],
+"Yemen":[9],"Syria":[9],"Russia":[10],"China":[11],"Japan":[10],"South Korea":[10],"Indonesia":[9,10,11,12],
+"Philippines":[10],"Thailand":[9],"Vietnam":[9],"Egypt":[10],"Morocco":[9],"Algeria":[9],"Iraq":[10],"Jordan":[9],
+"Lebanon":[8],"Kenya":[9],"Tanzania":[9],"Uganda":[9],"Ghana":[9],"South Africa":[9],"New Zealand":[9],
+"Portugal":[9],"Greece":[10],"Poland":[9],"Belgium":[9],"Switzerland":[9],"Austria":[10],"Sweden":[9],
+"Norway":[8],"Denmark":[8],"Finland":[9],"Sri Lanka":[9],"Nepal":[10],"Afghanistan":[9],"Iran":[10],"Palestine":[9]};
 var COUNTRY_TO_CODE={}; Object.keys(COUNTRY_CODES).forEach(function(c){ if(!COUNTRY_TO_CODE[COUNTRY_CODES[c]]) COUNTRY_TO_CODE[COUNTRY_CODES[c]]=c; });
 COUNTRY_TO_CODE["USA"]="1"; COUNTRY_TO_CODE["Canada"]="1";
 
@@ -775,41 +785,92 @@ function codeOf(digits){
   }
   return null;
 }
+var BARE_CODES=Object.keys(BARE_INTL).sort(function(a,b){return b.length-a.length;});
+function validatePhoneDigits(digits, plus, labeled){
+  if(!digits) return null;
+  /* Pakistan mobile har format mein: 03xx, 3xx (10 digit), 923xx, 9203xx */
+  if(digits.length===11 && digits.indexOf("03")===0) return {norm:digits,country:"Pakistan"};
+  if(digits.length===10 && digits.charAt(0)==="3") return {norm:"0"+digits,country:"Pakistan"};
+  if(digits.length===12 && digits.indexOf("923")===0) return {norm:"0"+digits.slice(2),country:"Pakistan"};
+  if(digits.length===13 && digits.indexOf("9203")===0) return {norm:"0"+digits.slice(3),country:"Pakistan"};
+  if(plus || digits.indexOf("00")===0){
+    /* +0092... / 0092... / +00 973... — shuru ke zero international prefix hain,
+       mulk ka code nahi. Pehle wo hatao, warna "Code +000" jaisi ghalat entry banti hai. */
+    var intl=plus?digits.replace(/^0+/,""):digits.slice(2).replace(/^0+/,"");
+    if(intl.length>=8 && intl.length<=15){
+      if(intl.length===12 && intl.indexOf("923")===0) return {norm:"0"+intl.slice(2),country:"Pakistan"};
+      if(intl.length===13 && intl.indexOf("9203")===0) return {norm:"0"+intl.slice(3),country:"Pakistan"};
+      var code=codeOf(intl);
+      if(code && intl.length-code.length>=6){
+        var national=intl.slice(code.length);
+        /* +44 (0)7911... jaisa trunk zero mulk ke number ka hissa nahi (Italy waghera ke ilawa) */
+        if(national.charAt(0)==="0" && national.length>=8 && !/^(39|378|225|242)$/.test(code))
+          intl=code+national.slice(1);
+        return {norm:"+"+intl,country:COUNTRY_CODES[code]};
+      }
+      /* Code pehchana nahi gaya: number pakka hai lekin mulk confirm nahi —
+         "Code +999" jaisi nakli country list mein nahi ayegi */
+      if(!code) return {norm:"+"+intl,country:null};
+    }
+    return null;
+  }
+  /* Baghair + ke bahir ka number: 9733xxxxxxx, 9665xxxxxxxx, 4479... waghera —
+     sirf wohi lambai + pehla digit jo us mulk ke mobile jaisa ho */
+  for(var ci=0;ci<BARE_CODES.length;ci++){
+    var c=BARE_CODES[ci];
+    if(digits.indexOf(c)===0){
+      var nat=digits.slice(c.length), rule=BARE_INTL[c];
+      if(nat.charAt(0)==="0" && rule[0].indexOf(nat.length-1)>-1) nat=nat.slice(1);
+      if(rule[0].indexOf(nat.length)>-1 && rule[1].indexOf(nat.charAt(0))>-1)
+        return {norm:"+"+c+nat,country:COUNTRY_CODES[c]};
+    }
+  }
+  /* Pakistan landline sirf label ke saath ya akeli line mein — warna account/postal code ban sakta hai */
+  if(labeled && digits.length>=10 && digits.length<=11 && digits.charAt(0)==="0" && digits.charAt(1)!=="0")
+    return {norm:digits,country:"Pakistan"};
+  return null;
+}
 function extractPhones(text){
   var out=[], seen={}, m;
-  var re=/\+?\d[\d\s().-]{7,}\d/g;
-  var src=normalizeDigits(text);
-  while((m=re.exec(src))!==null){
-    var raw=m[0].trim(), digits=raw.replace(/\D/g,""), plus=raw.charAt(0)==="+";
-    var norm=null, country=null;
-    if(digits.length===11 && digits.indexOf("03")===0){ norm=digits; country="Pakistan"; }
-    else if(digits.length===10 && digits.charAt(0)==="3"){ norm="0"+digits; country="Pakistan"; }
-    else if(digits.length===12 && digits.indexOf("923")===0){ norm="0"+digits.slice(2); country="Pakistan"; }
-    else if(plus || digits.indexOf("00")===0){
-      /* +973... / 00973... / +966... / +44... — explicit international, har mulk pakka */
-      var intl=plus?digits:digits.slice(2);
-      if(intl.length>=8 && intl.length<=15){
-        var code=codeOf(intl);
-        if(code){
-          country=COUNTRY_CODES[code];
-          norm=(country==="Pakistan" && intl.length===12 && intl.indexOf("923")===0) ? "0"+intl.slice(2) : "+"+intl;
-        } else { norm="+"+intl; country="Code +"+intl.slice(0,3); }
+  var src=normalizeDigits(text)
+    .replace(/[\u200B-\u200F\uFEFF]/g,"")
+    .replace(/\(0\)/g," ")
+    .replace(/(03\d{2})[ \t]*\n[ \t]*(\d{7})\b/g,"$1$2");
+  /* Letter O ko zero sirf digiton ke darmiyan (03oo1112223 jaisi typing ghalti) */
+  src=src.replace(/(\d)([Oo]+)(?=\d)/g,function(m,d,os){
+    var zeros=""; for(var oi=0;oi<os.length;oi++) zeros+="0";
+    return d+zeros;
+  });
+  /* Digit groups alag alag parho. Newline separator NAHI hai: address ki aakhri
+     line "Street 2" ke baad agli line ka mobile us se jud kar kharab ho jata tha,
+     aur "Rs 1850 0300..." / "0300... 0321..." / "54000 0300..." mein bhi number
+     amount/postal/doosre number se merge ho kar miss ho jata tha. Is liye har
+     run ke andar groups ke hisse (subsequence) alag alag validate karo. */
+  var runRe=/\+?\d+(?:[ \t().\/-]+\d+)*/g;
+  while((m=runRe.exec(src))!==null){
+    var raw=m[0], plus=raw.charAt(0)==="+";
+    var groups=raw.replace(/^\+/,"").split(/[ \t().\/-]+/).filter(Boolean);
+    if(!groups.length) continue;
+    var before=src.slice(Math.max(0,m.index-28),m.index);
+    var lineStart=src.lastIndexOf("\n",m.index-1)+1;
+    var lineEnd=src.indexOf("\n",m.index); if(lineEnd<0) lineEnd=src.length;
+    var line=src.slice(lineStart,lineEnd).trim();
+    var labeled=/(phone|mobile|mob|contact|number|whatsapp|tel|call|فون|موبائل|نمبر)[^\d\n]{0,14}$/i.test(before) ||
+                /^[+(\d][\d\s().\/-]*$/.test(line);
+    var i=0;
+    while(i<groups.length){
+      var found=null, foundEnd=-1;
+      for(var j=groups.length-1;j>=i;j--){
+        var digits=groups.slice(i,j+1).join("");
+        if(digits.length<7 || digits.length>17) continue;
+        var v=validatePhoneDigits(digits, plus&&i===0, labeled);
+        if(v){ found=v; foundEnd=j; break; }
       }
+      if(found){
+        if(!seen[found.norm]){ seen[found.norm]=1; out.push(found); }
+        i=foundEnd+1;
+      } else i++;
     }
-    else {
-      /* Baghair + ke: 9733xxxxxxx (Bahrain), 9665xxxxxxxx (Saudi), 4479... waghera —
-         sirf wohi lambai + pehla digit jo us mulk ke mobile jaisa ho, taake
-         CNIC / account / amount ghalti se number na ban jaye */
-      for(var c in BARE_INTL){
-        if(digits.indexOf(c)===0){
-          var nat=digits.slice(c.length), rule=BARE_INTL[c];
-          if(rule[0].indexOf(nat.length)>-1 && rule[1].indexOf(nat.charAt(0))>-1){
-            norm="+"+digits; country=COUNTRY_CODES[c]; break;
-          }
-        }
-      }
-    }
-    if(norm && !seen[norm]){ seen[norm]=1; out.push({norm:norm,country:country}); }
   }
   return out;
 }
@@ -824,7 +885,15 @@ function maskPhone(norm){
 }
 function normPhoneKey(raw){
   var p=extractPhones(String(raw||""));
-  return p.length?p[0].norm:null;
+  if(p.length) return p[0].norm;
+  /* VCF ka waid=34600111222 jaisa number: + nahi hai lekin poora country code ke saath hai */
+  var digits=normalizeDigits(raw).replace(/\D/g,"").replace(/^0+(?=\d)/,"");
+  if(digits.length>=10 && digits.length<=15){
+    if(digits.length===12 && digits.indexOf("923")===0) return "0"+digits.slice(2);
+    var code=codeOf(digits);
+    if(code && digits.length-code.length>=7) return "+"+digits;
+  }
+  return null;
 }
 
 /* ---------- City / Province / Area / Country ----------
@@ -872,23 +941,123 @@ function urduMatches(text, list){
   });
   return hits;
 }
-function latestHit(hits){
-  if(!hits.length) return null;
-  hits.sort(function(a,b){ return ((b.end||0)-(a.end||0)) || (b.words-a.words) || (b.len-a.len) || (b.at-a.at); });
-  return hits[0];
+function sortedHits(hits){
+  return hits.slice().sort(function(a,b){ return ((b.end||0)-(a.end||0)) || (b.words-a.words) || (b.len-a.len) || (b.at-a.at); });
 }
-function findCityMatch(text){
-  var hit=latestHit(tokenMatches(text,CITY_MAP).concat(
+function latestHit(hits){
+  var s=sortedHits(hits);
+  return s.length?s[0]:null;
+}
+/* Address ke hisse (comma/newline se alag). Mulk/sheher tabhi pakka jab wo
+   hisse mein saaf likha ho — "China Chowk", "Qatar Chowk", "UK Block",
+   "London Town" jaisay address/book ke lafz mulk ya sheher nahi bante. */
+function placeSegments(text){
+  return String(text||"").split(/[,\n;|]+/).map(function(x){return x.trim();}).filter(Boolean);
+}
+function cleanSegment(seg){
+  return String(seg||"").replace(/[*_~`]/g,"").replace(/^[\s\-–—:]+/,"").replace(/[\s\-–—:.]+$/,"").trim();
+}
+var PLACE_STOP=/^(town|chowk|road|street|block|scheme|colony|market|plaza|office|airways|hospital|school|college|university|center|centre|mall|bazar|masjid|station|complex|building|club|stadium|park|garden|library|bank|post|phase|sector|society|housing)$/i;
+function isClearPlaceSegment(text, place){
+  var p=place.toLowerCase(), ps=squash(place);
+  return placeSegments(text).some(function(segRaw){
+    var seg=cleanSegment(segRaw), low=seg.toLowerCase();
+    if(squash(seg)===ps) return true;
+    if(low.indexOf(p+" ")===0){
+      var rest=seg.slice(place.length).trim(), restWords=rest.split(/\s+/);
+      if(PLACE_STOP.test(restWords[0])) return false;
+      if(/\d/.test(rest) && restWords.length<=2) return true;
+      if(COUNTRY_MAP[squash(rest)]) return true;
+      if(restWords.length<=2) return true;
+      return false;
+    }
+    if(low.slice(-(p.length+1))===" "+p){
+      var before=seg.slice(0,seg.length-place.length).trim();
+      if(before && before.split(/\s+/).length<=3) return true;
+    }
+    return false;
+  });
+}
+function findCityMatch(text, opts){
+  opts=opts||{};
+  var hits=sortedHits(tokenMatches(text,CITY_MAP).concat(
     urduMatches(text,CITY_URDU).map(function(h){ return {value:{city:h.value,country:"Pakistan"},at:h.at,len:h.len,words:1}; })));
-  return hit?{city:hit.value.city,country:hit.value.country,at:hit.at}:null;
+  for(var i=0;i<hits.length;i++){
+    var hit=hits[i];
+    if(hit.value.country==="Pakistan") return {city:hit.value.city,country:hit.value.country,at:hit.at};
+    /* Bahir ka sheher tabhi jab address mein saaf hisse ki surat likha ho,
+       ya number code / saaf likha mulk usi ki tasdeeq kare */
+    if(opts.phoneCountry===hit.value.country || opts.clearCountry===hit.value.country ||
+       isClearPlaceSegment(text,hit.value.city))
+      return {city:hit.value.city,country:hit.value.country,at:hit.at};
+  }
+  return null;
 }
 function findCity(text){
   var m=findCityMatch(String(text||""));
   return m?m.city:null;
 }
+function countryFromSegmentValue(value){
+  var v=cleanSegment(value);
+  if(!v) return null;
+  if(COUNTRY_MAP[squash(v)]) return COUNTRY_MAP[squash(v)];
+  for(var i=0;i<COUNTRY_URDU.length;i++) if(v===COUNTRY_URDU[i][0]) return COUNTRY_URDU[i][1];
+  var words=v.split(/\s+/);
+  for(var n=words.length-1;n>=1;n--){
+    var head=words.slice(0,n).join(" "), rest=words.slice(n).join(" ");
+    if(COUNTRY_MAP[squash(head)] &&
+       (/^\(/.test(rest) || (/\d/.test(rest) && rest.split(/\s+/).length<=2)))
+      return COUNTRY_MAP[squash(head)];
+  }
+  return null;
+}
+var COUNTRY_END_TERMS=[];
+COUNTRY_NAMES.forEach(function(c){ COUNTRY_END_TERMS.push([c[0].toLowerCase(),c[0]]); if(c[1]) COUNTRY_END_TERMS.push([c[1],c[0]]); });
+Object.keys(COUNTRY_ALIASES).forEach(function(a){ COUNTRY_END_TERMS.push([a,COUNTRY_ALIASES[a]]); });
+COUNTRY_END_TERMS.sort(function(a,b){return b[0].length-a[0].length;});
+function countryAtEnd(seg){
+  var low=seg.toLowerCase();
+  for(var i=0;i<COUNTRY_END_TERMS.length;i++){
+    var term=COUNTRY_END_TERMS[i][0];
+    if(low.length>term.length && low.slice(-(term.length+1))===" "+term)
+      return {country:COUNTRY_END_TERMS[i][1],term:seg.slice(seg.length-term.length)};
+    if(seg.length>term.length && seg.slice(-(term.length+1))===" "+term)
+      return {country:COUNTRY_END_TERMS[i][1],term:term};
+  }
+  return null;
+}
+/* Mulk sirf tab jab address mein saaf likha ho: Country/Mulk label ke baad,
+   comma se alag hisse mein akela (maslan "Barcelona, Spain"), ya address ke
+   aakhir mein sheher/address ke saath (maslan "Barcelona Spain").
+   Book ke naam ya address ke lafz wala mulk (Yemen, China, Qatar Chowk, UK Block)
+   kabhi country nahi banta. */
 function findCountryMatch(text){
-  var hit=latestHit(tokenMatches(text,COUNTRY_MAP).concat(urduMatches(text,COUNTRY_URDU)));
-  return hit?{country:hit.value,at:hit.at}:null;
+  var src=String(text||"");
+  var lm=src.match(/(?:country|mulk|ملک)\s*[:\-–—=]\s*([^\n,;|]+)/i);
+  if(lm){
+    var lc=countryFromSegmentValue(lm[1]);
+    if(!lc){
+      var firstWords=cleanSegment(lm[1]).split(/\s+/);
+      for(var n=firstWords.length;n>=1 && !lc;n--) lc=COUNTRY_MAP[squash(firstWords.slice(0,n).join(" "))]||null;
+    }
+    if(lc) return {country:lc,at:lm.index,clear:true};
+  }
+  var segs=placeSegments(src), found=null;
+  segs.forEach(function(segRaw,idx){
+    var seg=cleanSegment(segRaw);
+    var c=countryFromSegmentValue(seg);
+    if(c){ found={country:c,at:src.indexOf(segRaw),clear:true}; return; }
+    var endC=countryAtEnd(seg);
+    if(endC){
+      var before=seg.slice(0,seg.length-endC.term.length).trim();
+      var beforeCity=findCityMatch(before,{clearCountry:endC.country});
+      if(beforeCity && beforeCity.country===endC.country)
+        found={country:endC.country,at:src.indexOf(segRaw),clear:true};
+      else if(idx===segs.length-1 && ADDRESS_WORDS.test(before))
+        found={country:endC.country,at:src.indexOf(segRaw),clear:true};
+    }
+  });
+  return found;
 }
 function canonicalPlace(raw){
   if(!raw) return null;
@@ -997,30 +1166,86 @@ function extractAmount(text){
 var ADDRESS_WORDS=/\b(house|street|st\.|road|rd\.|block|phase|town|colony|mohalla|near|opposite|plaza|market|chowk|gali|bazar|village|tehsil|district|post office|p\/o|sector|avenue|lane|floor|shop|office|masjid|school|college|hospital|station|bridge|pull|adda|chak|dera|kot|wala|wali)\b/i;
 var GREETING=/^(assalam|salam|aoa|hello|hi\b|bhai|janab|dear|order|new order|done|ok|shukria|thanks|jazak)/i;
 function cleanLine(l){ return l.replace(/^[\s\-•*#>]+/,"").trim(); }
-function extractName(lines, phoneNorm, contacts){
-  if(phoneNorm && contacts[phoneNorm]) return {name:contacts[phoneNorm], source:"VCF contact se"};
-  for(var i=0;i<lines.length;i++){
-    var m=lines[i].match(/^(?:name|customer|client|naam)\s*[:\-]\s*(.+)$/i);
-    if(m && m[1].trim().length>=2) return {name:m[1].trim().slice(0,40), source:"Message mein likha hai"};
+function stripMd(s){ return String(s||"").replace(/[*_~`]/g,"").trim(); }
+/* Label colon/dash ke saath bhi ho sakta hai aur baghair bhi:
+   "Name: Summia", "Name - Summia", "Name Summia", "*Name:* Summia", "Naam Summia".
+   Label naam ka hissa kabhi nahi bane ga. */
+var NAME_LABEL_RE=/^(?:(?:customer\s+name|client\s+name|receiver(?:'s)?\s+name|recipient\s+name|customer|client|receiver|recipient|name|naam)\b|نام|کسٹمر(?:\s+کا)?\s+نام|وصول\s*کنندہ)\s*(?:[:\-–—=]\s*)?(.+)$/i;
+var BOOK_LABEL_RE=/^(?:(?:book(?:\s+name|\s+title)?|title|kitab(?:\s+ka\s+naam)?)\b|کتاب(?:\s+کا\s+نام)?)\s*(?:[:\-–—=]\s*)?(.+)$/i;
+var OTHER_LABEL_RE=/^(?:(?:address|pata|location|mobile|phone|contact|number|whatsapp|tel|call|city|district|tehsil|country|mulk|amount|price|qeemat|delivery)\b|پتہ|شہر|ضلع|تحصیل|ملک|فون|موبائل|نمبر)\s*(?:[:\-–—=]\s*)?.*$/i;
+function labelValue(line, re){
+  var l=stripMd(cleanLine(line));
+  var m=l.match(re);
+  if(!m) return null;
+  var head=l.slice(0,l.length-m[1].length);
+  var hasSep=/[:\-–—=]/.test(head);
+  var val=m[1].trim();
+  if(!hasSep && val.split(/\s+/).length>5) return null;
+  return val;
+}
+function cleanCustomerName(raw){
+  if(!raw) return null;
+  var v=stripMd(String(raw)).replace(/^[\s\-•*#>]+/,"").trim();
+  for(var i=0;i<3;i++){
+    var lv=labelValue(v,NAME_LABEL_RE);
+    if(lv===null || lv===v) break;
+    v=lv;
   }
-  /* Pehli line aam tor par book hoti hai, is liye naam doosri line se dhoondo */
-  for(var j=1;j<lines.length;j++){
-    var l=cleanLine(lines[j]);
-    if(!l || /\d/.test(l) || ADDRESS_WORDS.test(l) || GREETING.test(l)) continue;
-    if(findCity(l) && l.split(/\s+/).length<=2) continue;
-    var words=l.split(/\s+/);
-    if(words.length>=1 && words.length<=4 && /^[A-Za-z\u0600-\u06FF.' ]+$/.test(l) && l.length>=3){
-      return {name:l.slice(0,40), source:"Message se andaza"};
+  var phoneWord=v.match(/\s+(?:mobile|phone|contact|number|whatsapp)\b/i);
+  if(phoneWord && /\d/.test(v.slice(phoneWord.index))) v=v.slice(0,phoneWord.index);
+  v=v.replace(/\+?\d[\d\s().\/-]{6,}\d/g,"").trim();
+  v=v.split(",")[0].trim();
+  v=v.replace(/[\s\-–—,;:]+$/,"").trim();
+  if(v.length<2) return null;
+  if(/^(name|naam|customer|client|receiver|recipient|order|book|نام)$/i.test(v)) return null;
+  if(/\d/.test(v)) return null;
+  if(/\b(delivery|chahiye|bhej|address|house|street|charges?|price|qeemat)\b/i.test(v)) return null;
+  if(/\border\s+(hai|kar|dein|den|karna)\b/i.test(v)) return null;
+  return v.slice(0,45);
+}
+function isNameLike(v){
+  if(!v) return false;
+  var words=v.split(/\s+/);
+  return words.length>=1 && words.length<=4 && v.length>=3 &&
+         /^[A-Za-zÀ-ÖØ-öø-ÿ\u0600-\u06FF.' -]+$/.test(v) &&
+         !ADDRESS_WORDS.test(v) && !GREETING.test(v);
+}
+function extractName(lines, phonesOrNorm, contacts, book){
+  var phones=Array.isArray(phonesOrNorm)?phonesOrNorm:(phonesOrNorm?[{norm:phonesOrNorm}]:[]);
+  /* VCF contact ka naam sab se pakka — kisi bhi number se match ho jaye */
+  for(var pi=0;pi<phones.length;pi++){
+    var cn=phones[pi] && contacts[phones[pi].norm] ? cleanCustomerName(contacts[phones[pi].norm]) : null;
+    if(cn) return {name:cn, source:"VCF contact se"};
+  }
+  for(var i=0;i<lines.length;i++){
+    var lv=labelValue(lines[i],NAME_LABEL_RE);
+    if(lv!==null){
+      var cleaned=cleanCustomerName(lv);
+      if(cleaned && isNameLike(cleaned)) return {name:cleaned, source:"Message mein likha hai"};
     }
   }
-  /* Ek hi line wala message: comma se pehla hissa naam ho sakta hai */
+  var bookSquash=book?squash(book):"";
+  for(var j=0;j<lines.length;j++){
+    var l=stripMd(cleanLine(lines[j]));
+    if(!l || /\d/.test(l) || ADDRESS_WORDS.test(l) || GREETING.test(l)) continue;
+    if(bookSquash && squash(l).indexOf(bookSquash)>-1) continue;
+    if(labelValue(l,BOOK_LABEL_RE)!==null || OTHER_LABEL_RE.test(l)) continue;
+    if(findCity(l) && l.split(/\s+/).length<=2) continue;
+    if(findCountryMatch(l) && l.split(/\s+/).length<=3) continue;
+    var cand=cleanCustomerName(l);
+    if(cand && isNameLike(cand)) return {name:cand, source:"Message se andaza"};
+  }
+  /* Ek hi line wala message: comma ke hisso mein naam dhoondo (book/sheher/mulk chhor kar) */
   if(lines.length===1){
     var parts=lines[0].split(",");
     for(var k=0;k<parts.length;k++){
-      var p=cleanLine(parts[k]);
-      if(p && !/\d/.test(p) && !ADDRESS_WORDS.test(p) && !GREETING.test(p) && !/\b(book|kitab|order|delivery|chahiye)\b/i.test(p) && p.split(/\s+/).length>=2 && p.split(/\s+/).length<=3 && !findCity(p)){
-        return {name:p.slice(0,40), source:"Message se andaza"};
-      }
+      var part=stripMd(cleanLine(parts[k]));
+      if(!part || /\d/.test(part) || ADDRESS_WORDS.test(part) || GREETING.test(part)) continue;
+      if(bookSquash && squash(part).indexOf(bookSquash)>-1) continue;
+      if(findCity(part) || findCountryMatch(part)) continue;
+      var pc=cleanCustomerName(part);
+      if(pc && isNameLike(pc) && pc.split(/\s+/).length<=3)
+        return {name:pc, source:"Message se andaza"};
     }
   }
   return {name:"Naam nahi mila", source:"Message mein naam saaf nahi"};
@@ -1033,15 +1258,20 @@ function bookGroupKey(book){
 function bookDisplayTitle(book){
   return state.bookCorrections[bookKey(book)]||book;
 }
-function extractBook(lines){
-  if(!lines.length) return null;
-  var first=cleanLine(lines[0]);
+function cleanBookTitle(raw){
+  var first=stripMd(cleanLine(String(raw||"")));
+  first=first.replace(/^(?:new\s+order|order)\s*[:\-–—]\s*/i,"");
+  var lv=labelValue(first,BOOK_LABEL_RE);
+  if(lv!==null) first=lv;
+  if(!first || GREETING.test(first)) return null;
   if(/\?\s*$/.test(first) || /^(kya|kitne|kitna|kab|kaise|charges?|price|qeemat)\b/i.test(first)) return null;
-  first=first.replace(/^(?:book|title|kitab)\s*[:\-]\s*/i,"");
-  if(!first || GREETING.test(first) || extractPhones(first).length) return null;
-  if(ADDRESS_WORDS.test(first) && !/(rs\.?|pkr|\/-)/i.test(first)) return null;
-  if(findCity(first) && first.split(/\s+/).length<=2) return null;
+  /* Apni book list: title line mein mile to wohi asal naam */
+  for(var ci=0;ci<state.customBooks.length;ci++){
+    var ct=state.customBooks[ci];
+    if(ct && squash(first).indexOf(squash(ct))>-1) return ct;
+  }
   var book=first
+    .replace(/\+?\d[\d\s().\/-]{8,}\d/g,"")
     .replace(/(?:Rs\.?|PKR|Rupees?)\s*[0-9][0-9,]*/ig,"")
     .replace(/[0-9][0-9,]*\s*(?:\/-|Rs\.?|PKR)/ig,"")
     .replace(/\b(?:delivery|dc|charges?|free delivery|cod|cash on delivery)\b[^,)]*/ig,"")
@@ -1050,13 +1280,49 @@ function extractBook(lines){
     .replace(/^[\d]+[.)]\s*/,"")
     .replace(/[\s\-–—,;:]+$/,"").trim();
   if(book.length<3 || /^\d+$/.test(book)) return null;
-  /* Apni book list: title pehli line mein mile to wohi asal naam */
-  for(var ci=0;ci<state.customBooks.length;ci++){
-    var ct=state.customBooks[ci];
-    if(ct&&squash(first).indexOf(squash(ct))>-1) return ct;
-  }
-  if(lines.length===1 && book.split(/\s+/).length>8) return null;
   return book.slice(0,70);
+}
+function extractBook(lines){
+  if(!lines.length) return null;
+  /* Ek hi line: "Russia ka Safar, Summia, Chak 47, 0300..." — pehla hissa book,
+     baad mein naam wala hissa ho tabhi (warna pehla hissa naam ho sakta hai) */
+  if(lines.length===1 && lines[0].indexOf(",")>-1){
+    var segs=lines[0].split(",").map(function(x){return stripMd(cleanLine(x));}).filter(Boolean);
+    if(segs.length>=3 && segs[0].split(/\s+/).length>=2 &&
+       !ADDRESS_WORDS.test(segs[0]) && labelValue(segs[0],NAME_LABEL_RE)===null){
+      var laterName=segs.slice(1).some(function(seg){
+        return !/\d/.test(seg) && !ADDRESS_WORDS.test(seg) && !findCity(seg) &&
+               isNameLike(cleanCustomerName(seg));
+      });
+      if(laterName){
+        var segBook=cleanBookTitle(segs[0]);
+        if(segBook) return segBook;
+      }
+    }
+  }
+  /* Book label wali line kahin bhi ho, wohi book hai */
+  for(var i=0;i<lines.length;i++){
+    var lv=labelValue(lines[i],BOOK_LABEL_RE);
+    if(lv!==null){
+      var labeled=cleanBookTitle(lv);
+      if(labeled) return labeled;
+    }
+  }
+  for(var j=0;j<lines.length;j++){
+    var l=stripMd(cleanLine(lines[j])).replace(/^(?:new\s+order|order)\s*[:\-–—]\s*/i,"");
+    if(!l || GREETING.test(l)) continue;
+    if(labelValue(l,NAME_LABEL_RE)!==null && cleanCustomerName(labelValue(l,NAME_LABEL_RE))) continue;
+    if(OTHER_LABEL_RE.test(l)) continue;
+    if(extractPhones(l).length && !/[A-Za-z\u0600-\u06FF]{3,}/.test(l.replace(/\+?\d[\d\s().\/-]{6,}\d/g,""))) continue;
+    if(ADDRESS_WORDS.test(l) && !/(rs\.?|pkr|\/-)/i.test(l)) continue;
+    if(findCity(l) && l.split(/\s+/).length<=2) continue;
+    var book=cleanBookTitle(l);
+    if(book){
+      if(lines.length===1 && book.split(/\s+/).length>8) return null;
+      return book;
+    }
+  }
+  return null;
 }
 var BOOK_ALIASES={"پیرکامل":"peerekamil","الرحیقالمختوم":"alraheequlmakhtoom",
 "جنتکیتلاش":"jannatkitalash","خداکیبستی":"khudakibasti","راجہگدھ":"rajagidh",
@@ -1119,20 +1385,95 @@ function parseChat(text,formatChoice){
   return msgs;
 }
 
-/* ---------- VCF parse ---------- */
-function parseVCF(text, contacts){
-  var count=0, blocks=String(text||"").split(/BEGIN:VCARD/i).slice(1);
-  blocks.forEach(function(b){
-    var fn=(b.match(/^FN[^:]*:(.+)$/im)||[])[1];
-    var n=(b.match(/^N[^:]*:(.+)$/im)||[])[1];
-    var tel=(b.match(/^TEL[^:]*:(.+)$/im)||[])[1];
-    var name=fn?fn.trim():(n?n.split(";").filter(Boolean).reverse().join(" ").trim():null);
-    if(name && tel){
-      var key=normPhoneKey(tel.trim());
-      if(key){ contacts[key]=name.slice(0,40); count++; }
+/* ---------- VCF parse ----------
+   WhatsApp contact is surat mein ata hai:
+     item1.TEL;waid=923001112223:+92 300 1112223
+   Yani property se pehle "item1." group prefix aur waid parameter hota hai —
+   sirf "^TEL" dhoondne se 0 contacts import hote thay. Ab grouped property,
+   waid, TYPE/CHARSET/ENCODING parameters, quoted-printable naam, folded lines,
+   ek card mein kai number, aur tel: URI sab parhe jate hain. */
+function decodeVcfValue(value, params){
+  var v=String(value||"").trim();
+  if(/quoted-printable/i.test((params&&params.ENCODING)||"") || /(?:=[0-9A-Fa-f]{2}){2,}/.test(v)){
+    var bytes=[], raw=v.replace(/=\r?\n/g,"");
+    for(var i=0;i<raw.length;i++){
+      if(raw[i]==="=" && /^[0-9A-Fa-f]{2}$/.test(raw.substr(i+1,2))){
+        bytes.push(parseInt(raw.substr(i+1,2),16)); i+=2;
+      } else {
+        var code=raw.charCodeAt(i);
+        if(code<128) bytes.push(code);
+        else { var enc=new TextEncoder().encode(raw[i]); for(var e=0;e<enc.length;e++) bytes.push(enc[e]); }
+      }
     }
+    try{ v=new TextDecoder(((params&&params.CHARSET)||"utf-8").toLowerCase()).decode(new Uint8Array(bytes)); }
+    catch(err){ try{ v=new TextDecoder("utf-8").decode(new Uint8Array(bytes)); }catch(err2){} }
+  }
+  return v.replace(/\\n/gi," ").replace(/\\,/g,",").replace(/\\;/g,";").replace(/\\\\/g,"\\").trim();
+}
+function parseVCF(text, contacts){
+  var count=0;
+  var unfolded=String(text||"").replace(/\r\n?/g,"\n").replace(/\n[ \t]/g,"");
+  var blocks=unfolded.split(/BEGIN:VCARD/i).slice(1);
+  if(!blocks.length && /(^|\n)(item\d+\.)?(FN|TEL)[;:]/i.test(unfolded)) blocks=[unfolded];
+  blocks.forEach(function(b){
+    var fn=null, n=null, org=null, tels=[];
+    b.split("\n").forEach(function(line){
+      var m=line.match(/^([^;:]+)((?:;[^:]*)*):([\s\S]*)$/);
+      if(!m) return;
+      var prop=m[1].trim().split(".").pop().toUpperCase();
+      var params={};
+      m[2].split(";").filter(Boolean).forEach(function(part){
+        var eq=part.indexOf("=");
+        if(eq>-1) params[part.slice(0,eq).trim().toUpperCase()]=part.slice(eq+1).trim();
+        else params.TYPE=(params.TYPE?params.TYPE+",":"")+part.trim();
+      });
+      var value=decodeVcfValue(m[3],params);
+      if(prop==="FN" && value) fn=value;
+      else if(prop==="N" && value) n=value;
+      else if((prop==="ORG" || prop==="X-WA-BIZ-NAME") && value && !org) org=value.split(";")[0];
+      else if(prop==="TEL") tels.push({value:value,waid:params.WAID||null});
+    });
+    var name=fn;
+    if(!name && n){
+      var parts=n.split(";").map(function(x){return x.trim();});
+      /* N: Family;Given;Additional;Prefix;Suffix */
+      name=[parts[1],parts[2],parts[0]].filter(Boolean).join(" ").trim()||null;
+    }
+    if(!name) name=org;
+    name=cleanCustomerName(name)||(name?name.slice(0,45):null);
+    if(!name || !tels.length) return;
+    var mapped=false;
+    tels.forEach(function(t){
+      var raw=String(t.value||"").replace(/^tel:/i,"").split(";")[0];
+      var key=normPhoneKey(raw) || (t.waid?normPhoneKey(t.waid):null);
+      if(key){ contacts[key]=name; mapped=true; }
+    });
+    if(mapped) count++;
   });
   return count;
+}
+
+function addressTextFromLines(lines, book){
+  var bookSquash=book?squash(book):"";
+  var out=[];
+  lines.forEach(function(line){
+    var l=stripMd(cleanLine(line));
+    if(labelValue(l,BOOK_LABEL_RE)!==null) return;
+    var nv=labelValue(l,NAME_LABEL_RE);
+    if(nv!==null && cleanCustomerName(nv)) return;
+    if(/^(mobile|phone|contact|number|whatsapp|tel|call)\b/i.test(l)) return;
+    if(bookSquash && squash(l).indexOf(bookSquash)>-1){
+      var idx=l.toLowerCase().indexOf(String(book).toLowerCase());
+      if(idx>-1){
+        var rest=(l.slice(0,idx)+" "+l.slice(idx+String(book).length))
+          .replace(/^[\s,;:\-–—]+/,"").replace(/[\s,;:\-–—]+$/,"").trim();
+        if(rest) out.push(rest);
+      }
+      return;
+    }
+    out.push(line);
+  });
+  return out.join("\n");
 }
 
 /* ---------- Order detection (context-based scoring) ---------- */
@@ -1148,14 +1489,16 @@ function analyzeMessages(msgs, contacts){
     if(/^(messages and calls are end-to-end encrypted|.*created group.*|.*added you.*|.*changed the subject.*|.*security code changed.*)$/i.test(text)){ ignored++; return; }
 
     var lines=text.split("\n").map(function(l){return l.trim();}).filter(Boolean);
-    /* Book wali pehli line address nahi hai — sheher/mulk sirf address wali lines se,
-       taake "Australia Awargi" ya "Mahabharat" jaisi book country na ban jaye */
-    var addrText=lines.length>1?lines.slice(1).join("\n"):text;
-    var labelInfo=parsePlaceLabels(addrText);
-    var cityMatch=findCityMatch(addrText);
-    var countryMatch=findCountryMatch(addrText);
     var phones=extractPhones(text);
     var phoneCountry=phones.length?phones[0].country:null;
+    var book=extractBook(lines);
+    /* Sheher/mulk sirf address wali lines se: book wali line (pehli ho ya
+       "Book:" label wali kahin bhi) aur naam/mobile label wali lines hata do,
+       taake book ke naam wala mulk (Yemen, China, Syria, Russia, Qatar, UK)
+       kabhi country na ban jaye. */
+    var addrText=addressTextFromLines(lines,book);
+    var labelInfo=parsePlaceLabels(addrText);
+    var countryMatch=findCountryMatch(addrText);
     /* Address mein mulk likha hai lekin number local hai (maslan Spain ka 612...):
        mulk ke hisaab se code jod kar pakka gino, lekin sirf alag line / label wala number */
     if(!phones.length && countryMatch && countryMatch.country!=="Pakistan" && LOCAL_LEN[countryMatch.country]){
@@ -1168,21 +1511,37 @@ function analyzeMessages(msgs, contacts){
       }
       if(lm){
         var ld=normalizeDigits(lm[1]).replace(/\D/g,"");
+        /* UK ka 07911..., Saudi ka 05... — shuru ka 0 trunk hai, code ke saath nahi jata */
+        if(ld.charAt(0)==="0" && LOCAL_LEN[countryMatch.country].indexOf(ld.length-1)>-1) ld=ld.slice(1);
         if(LOCAL_LEN[countryMatch.country].indexOf(ld.length)>-1 && COUNTRY_TO_CODE[countryMatch.country]){
           phones=[{norm:"+"+COUNTRY_TO_CODE[countryMatch.country]+ld,country:countryMatch.country,local:true}];
           phoneCountry=countryMatch.country;
         }
       }
     }
+    /* Akeli line wala 07911... / 05... pehle landline lag sakta hai; address mein
+       saaf mulk (UK/Saudi waghera) likha ho to wohi mulk ka local number hai */
+    if(phones.length===1 && countryMatch && countryMatch.country!=="Pakistan" &&
+       LOCAL_LEN[countryMatch.country] && /^0[124-9]/.test(phones[0].norm)){
+      var localDigits=phones[0].norm.replace(/\D/g,"").slice(1);
+      if(LOCAL_LEN[countryMatch.country].indexOf(localDigits.length)>-1 &&
+         COUNTRY_TO_CODE[countryMatch.country]){
+        phones=[{norm:"+"+COUNTRY_TO_CODE[countryMatch.country]+localDigits,
+                 country:countryMatch.country,local:true}];
+        phoneCountry=countryMatch.country;
+      }
+    }
     var isDone=/^done\b/i.test(text)||/\border\s+(done|confirmed)\b/i.test(text)||/^confirmed\b/i.test(text);
     if(isDone && !phones.length && lines.length<=2){ doneCount++; return; }
 
-    var province=findProvince(text);
+    var province=findProvince(addrText);
     var amount=extractAmount(text);
-    var book=extractBook(lines);
-    var nameInfo=extractName(lines, phones.length?phones[0].norm:null, contacts);
-    var hasAddress=ADDRESS_WORDS.test(text)||
-      /\b(calle|carrer|avenida|avenue|lane|drive|boulevard|strasse|straße|rue|postcode|zip code|apartment|flat|building)\b/i.test(text);
+    var nameInfo=extractName(lines, phones, contacts, book);
+    var cityMatch=findCityMatch(addrText,{phoneCountry:phoneCountry,
+      clearCountry:countryMatch?countryMatch.country:null});
+    var hasAddress=ADDRESS_WORDS.test(addrText)||
+      /\b(address|pata|location)\s*[:\-]/i.test(text)||/پتہ/.test(text)||
+      /\b(calle|carrer|avenida|avenue|lane|drive|boulevard|strasse|straße|rue|postcode|zip code|apartment|flat|building)\b/i.test(addrText);
     var orderWords=/\b(order|book|kitab|delivery|cod|parcel|copies|copy chahiye|bhej dein|bhej den|send kar)\b/i.test(text);
 
     /* Sirf poochhna order nahi: "Canada delivery charges kitne honge?" count nahi hoga */
@@ -1203,11 +1562,9 @@ function analyzeMessages(msgs, contacts){
       city="Bahrain (Swat)"; citySource="address se";
       if(countryMatch && countryMatch.country==="Bahrain") countryMatch=null;
     }
-    /* "China Chowk, Rawalpindi" mein China area ka naam hai, mulk nahi */
-    if(countryMatch && countryMatch.country!=="Pakistan" && cityMatch && cityMatch.country==="Pakistan" &&
-       cityMatch.at>countryMatch.at && phoneCountry!==countryMatch.country){
-      countryMatch=null;
-    }
+    /* "China Chowk" / "Qatar Chowk" / "UK Block" jaisay address ke lafz mulk nahi —
+       findCountryMatch sirf saaf likha mulk (label, alag hisse mein akela, ya
+       address ke aakhir mein sheher ke saath) qabool karta hai. */
     var area=null;
     if(labelInfo.tehsil){
       var teh=canonicalPlace(labelInfo.tehsil)||titlePlace(labelInfo.tehsil);
@@ -1216,25 +1573,33 @@ function analyzeMessages(msgs, contacts){
     if(!area) area=findLocalArea(text);
     var cityReason=city?null:cityUnknownReason(addrText,labelInfo,hasAddress,nameInfo.name);
 
-    /* Mulk: address mein likha mulk sab se pehle (delivery wahan gayi), phir sheher se,
-       phir number code se. Book ke naam wala mulk kabhi nahi, kyun ke pehli line address nahi. */
+    /* Mulk sirf teen pakki bunyaadon par: address mein saaf likha mulk,
+       address mein saaf likha sheher (Pakistan ka zila ya bahir ka sheher
+       alag hisse mein), ya mobile number ka country code.
+       Book ke naam ya address ke lafz wala mulk kabhi nahi. */
     var country=null, countrySource=null;
-    if(countryMatch){ country=countryMatch.country; countrySource="address mein mulk likha hai"; }
+    var labelCityCountry=labelCity&&CITY_MAP[squash(labelCity)]?CITY_MAP[squash(labelCity)].country:null;
+    if(countryMatch){ country=countryMatch.country; countrySource="address mein mulk saaf likha hai"; }
     else if(cityMatch && cityMatch.country && city===cityMatch.city){
       country=cityMatch.country; countrySource="sheher se ("+city+")";
     }
-    else if(phoneCountry){ country=phoneCountry; countrySource="number code se"; }
+    else if(labelCityCountry && city===labelCity){
+      country=labelCityCountry; countrySource="sheher se ("+city+")";
+    }
     else if(city && PAK_CITY_SET[city]){ country="Pakistan"; countrySource="sheher se ("+city+")"; }
+    else if(phoneCountry){ country=phoneCountry; countrySource="number code se"; }
     else if(city && citySource && citySource.indexOf("label")>-1){ country="Pakistan"; countrySource="District/Tehsil label se"; }
 
     var wajah=[], score=0;
-    if(phones.length){ score+=50; wajah.push(phones[0].local?"Bahir ka local number, mulk address se":"Mobile number hai"+(phoneCountry&&phoneCountry!=="Pakistan"?" ("+phoneCountry+" ka code)":"")); }
+    if(phones.length){ score+=50; wajah.push(phones[0].local?"Bahir ka local number, mulk address se":
+      "Mobile number hai"+(phoneCountry&&phoneCountry!=="Pakistan"?" ("+phoneCountry+" ka code)":"")+
+      ((hasAddress||city)?" + address/sheher — pakka order":"")); }
     if(city){ score+=15; wajah.push("Sheher: "+city+(citySource?" ("+citySource+")":"")); }
     else wajah.push("City confirm nahi — "+cityReason);
     if(country){ score+=5; wajah.push("Mulk: "+country+" ("+countrySource+")"); }
     if(hasAddress){ score+=15; wajah.push("Address ki nishani hai"); }
     if(nameInfo.name!=="Naam nahi mila"){ score+=10; wajah.push("Customer ka naam mila"); }
-    if(book){ score+=10; wajah.push("Book ka naam pehli line mein"); }
+    if(book){ score+=10; wajah.push("Book ka naam mila"); }
     if(amount){ score+=10; wajah.push("Amount likha hai"); }
     if(orderWords){ score+=5; wajah.push("Order wale alfaaz"); }
     if(isDone){ wajah.push("Done / Confirmed bhi likha hai"); }
@@ -1243,8 +1608,13 @@ function analyzeMessages(msgs, contacts){
     if(isCancelled) wajah.push("Cancelled / Return likha hai — ginti se alag");
     var cls=null;
     if(isCancelled && (phones.length||hasAddress||city)) cls="cancelled";
+    /* Pakka ka asool: jis message mein mobile number ho — khaas tor par
+       number ke saath address ya sheher ho to wo har surat pakka hai,
+       mumkin/review mein nahi jaye ga. */
     else if(phones.length) cls="pakka";
-    else if(city && (hasAddress||countryMatch) && (nameInfo.name!=="Naam nahi mila"||book) && score>=35) cls="mumkin";
+    else if(((city && (hasAddress||countryMatch)) || (hasAddress && nameInfo.name!=="Naam nahi mila" && book) ||
+             (city && nameInfo.name!=="Naam nahi mila" && book)) &&
+            (nameInfo.name!=="Naam nahi mila"||book) && score>=35) cls="mumkin";
     else if(score>=20 && (hasAddress||city||orderWords)) cls="review";
     if(!cls){ ignored++; return; }
 
@@ -1364,7 +1734,7 @@ function applyCorrection(o){
   if(!c) return o;
   var copy={}; for(var k in o) copy[k]=o[k];
   copy._key=key;
-  if(c.name) copy.name=c.name;
+  if(c.name) copy.name=cleanCustomerName(c.name)||c.name;
   if(c.book) copy.book=c.book;
   if(c.city){ copy.city=c.city; copy.citySource="user correction"; copy.cityReason=null; }
   if(c.country){ copy.country=c.country; copy.countrySource="user correction"; }
@@ -1391,7 +1761,7 @@ function stats(){
     .map(function(g){
       var items=g.items.slice().sort(function(a,b){return a.date-b.date;});
       return { phone:g.key, orders:items.length, items:items,
-        name:mostCommon(items.map(function(o){return o.name!=="Naam nahi mila"?o.name:null;}))||"Naam nahi mila",
+        name:cleanCustomerName(mostCommon(items.map(function(o){return o.name!=="Naam nahi mila"?o.name:null;})))||"Naam nahi mila",
         city:mostCommon(items.map(function(o){return o.city;})),
         cityReason:mostCommon(items.map(function(o){return o.cityReason;})),
         country:items[0].country,
@@ -2163,10 +2533,23 @@ function loadSample(){
 /* ================= File handling ================= */
 function fileSize(n){ return n>1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB"; }
 function readText(buf){
+  var bytes=new Uint8Array(buf);
+  /* UTF-16 wali chat/VCF file (kuch phones se aisi export hoti hai) */
+  if(bytes.length>=2 && bytes[0]===0xFF && bytes[1]===0xFE)
+    return new TextDecoder("utf-16le").decode(buf);
+  if(bytes.length>=2 && bytes[0]===0xFE && bytes[1]===0xFF)
+    return new TextDecoder("utf-16be").decode(buf);
   var utf8=new TextDecoder("utf-8").decode(buf);
+  var nulls=(utf8.match(/\u0000/g)||[]).length;
+  if(nulls>20){
+    try{ return new TextDecoder("utf-16le").decode(buf); }catch(e){}
+  }
   var bad=(utf8.match(/\uFFFD/g)||[]).length;
   if(bad>10){ try{ return new TextDecoder("windows-1252").decode(buf); }catch(e){} }
-  return utf8;
+  return utf8.replace(/^\uFEFF/,"");
+}
+function isVcfText(text){
+  return /BEGIN:VCARD/i.test(String(text||"").slice(0,2000));
 }
 function handleFiles(fileArr){
   var files=Array.prototype.slice.call(fileArr||[]);
@@ -2186,8 +2569,11 @@ function handleFiles(fileArr){
           zip.forEach(function(path,obj){
             if(obj.dir) return;
             var p=path.toLowerCase();
-            if(p.endsWith(".txt")) jobs.push(obj.async("arraybuffer").then(function(b){ entry.texts.push({name:path,text:readText(b)}); }));
-            else if(p.endsWith(".vcf")) jobs.push(obj.async("arraybuffer").then(function(b){ entry.vcfs.push(readText(b)); }));
+            if(p.endsWith(".txt")||p.endsWith(".vcf")) jobs.push(obj.async("arraybuffer").then(function(b){
+              var t=readText(b);
+              if(p.endsWith(".vcf")||isVcfText(t)) entry.vcfs.push(t);
+              else entry.texts.push({name:path,text:t});
+            }));
             else skipped++;
           });
           return Promise.all(jobs).then(function(){
@@ -2198,7 +2584,7 @@ function handleFiles(fileArr){
         });
       }
       var text=readText(buf);
-      if(lower.endsWith(".vcf")){ entry.vcfs.push(text); entry.detail=fileSize(file.size)+" · Contacts (VCF)"; }
+      if(lower.endsWith(".vcf")||isVcfText(text)){ entry.vcfs.push(text); entry.detail=fileSize(file.size)+" · Contacts (VCF)"; }
       else { entry.texts.push({name:file.name,text:text}); entry.detail=fileSize(file.size)+" · Chat export (TXT)"; }
       entry.status="Tayyar";
     }).catch(function(err){
@@ -2363,22 +2749,22 @@ function excelSheets(s,mode){
     var blocks=[{heading:"★ TOP 10 — "+name,header:header,rows:rows.slice(0,10),top:true}];
     if(full) blocks.push({heading:"FULL LIST — "+name+" ("+fmt(rows.length)+")",header:header,rows:rows});
     if(extra) blocks=blocks.concat(extra);
-    return {name:name,widths:widths,blocks:blocks,landscape:!!landscape};
+    return {name:name,widths:widths,blocks:blocks,landscape:!!landscape,freezeCols:2};
   }
   var tc=s.customers[0], tb=s.books[0];
   var tcity=s.cities.filter(function(c){return c.city;})[0];
   var tcountry=s.countries.filter(function(c){return c.name;})[0];
   var unknown=s.cities.filter(function(c){return !c.city;})[0];
   var dates=s.live.map(function(o){return o.date.getTime();});
-  var summary={name:"Summary",widths:[38,30,16,16],landscape:false,blocks:[
+  var summary={name:"Summary",widths:[26,22,13,11],landscape:false,freezeCols:0,zoom:95,blocks:[
     {heading:"KUL HISAAB",header:["Cheez","Tadaad / Detail"],rows:[
-      ["Report",(state.isSample?"SAMPLE DATA — ":"")+"CountDrop Complete Summary ("+(full?"Full List":"Sirf Top 10")+")"],
+      ["Report",(state.isSample?"SAMPLE DATA — ":"")+"Complete Summary ("+(full?"Full List":"Sirf Top 10")+")"],
       ["Chat ki date range",s.live.length?dstr(new Date(Math.min.apply(null,dates)))+" se "+dstr(new Date(Math.max.apply(null,dates)))+" tak":"—"],
       ["Kul Orders",s.live.length],["Pakka Orders",s.pakka.length],
       ["Mumkin Orders",s.mumkin.length],["Review Chahiye",s.review.length],
-      ["Done Confirmed",state.done],["Cancelled / Return (ginti se alag)",s.cancelled.length],
-      ["Check karne hain (mumkin + review)",s.mumkin.length+s.review.length],["Unique Customers",s.customers.length],
-      ["Top Customers (2 ya zyada orders)",s.repeat.length],
+      ["Done Confirmed",state.done],["Cancelled / Return",s.cancelled.length],
+      ["Check karne hain",s.mumkin.length+s.review.length],["Unique Customers",s.customers.length],
+      ["Top Customers (2+ orders)",s.repeat.length],
       ["Top Customers ke kul orders",s.repeatOrders],
       ["Ek dafa order karne wale",s.oneTime.length],
       ["Alag Books",s.books.length],
@@ -2387,7 +2773,7 @@ function excelSheets(s,mode){
       ["City confirm nahi ki wajah",unknown&&unknown.reasons&&unknown.reasons.length?
         unknown.reasons.map(function(r){return r.count+" mein "+r.reason;}).join("; "):"—"],
       ["Mulk (Countries)",s.countries.filter(function(c){return c.name;}).length],
-      ["Amount mila (orders)",s.amountFound],["Amount kul (Rs, sirf jahan likha tha)",s.amountTotal],
+      ["Amount mila (orders)",s.amountFound],["Amount kul (Rs)",s.amountTotal],
       ["Amount likha nahi mila (orders)",s.amountMissing],
       ["Kul messages parhe",state.totalMessages],
       ["Duplicate hataye",state.duplicates],["Media messages",state.media],
@@ -2408,7 +2794,7 @@ function excelSheets(s,mode){
     {heading:"NOTE",header:["Note"],merge:true,rows:[
       ["Customer ki pehchan mobile number se hai, naam order message se liya gaya hai (andaza ho sakta hai). Client of the Year ka pakka dawa nahi kiya ja sakta."],
       ["Sheher District/Tehsil/City label aur tamam zilon ki list se pehchana gaya hai. City confirm nahi ke saath wajah di gayi hai — andaza pakka nahi banaya gaya."],
-      ["Mulk number code aur address dono se pehchana gaya hai. Book ke naam mein aya mulk country nahi banaya gaya."],
+      ["Mulk sirf number code se ya address mein saaf likhe mulk se gina gaya hai. Book ke naam ya address ke lafz (China Chowk, Qatar Chowk, UK Block) wala mulk country nahi banaya gaya."],
       ["Amount sirf wahi joda gaya hai jo order mein likha tha. Jahan nahi likha, wahan saaf likha hai ke amount likha nahi mila."],
       ["Numbers hifazat ke liye masked hain."]
     ]}
@@ -2440,7 +2826,7 @@ function excelSheets(s,mode){
     return rows;
   }
   var historyHeader=["Customer #","Customer","Number (Masked)","Order Date","Book","City","Country","Amount (Rs)","Qisam","Kyun Gina (Wajah)"];
-  var history={name:"Customer History",widths:[11,26,17,20,34,18,15,17,10,52],landscape:true,blocks:[
+  var history={name:"Customer History",widths:[10,22,15,17,30,16,13,15,10,38],landscape:true,freezeCols:2,blocks:[
     {heading:"★ TOP 10 CUSTOMERS KI POORI HISTORY",header:historyHeader,
      rows:historyRows(s.customers.slice(0,10)),top:true}
   ]};
@@ -2451,7 +2837,7 @@ function excelSheets(s,mode){
       c.customers,c.byNumber||0,c.byAddress||0,c.byCity||0];
   });
   var periodHeader=["Period","Kul Orders","Pakka","Mumkin","Review","Unique Customers","Amount (Rs, likha hua)","Amount Wale Orders","Percent (Pakka)"];
-  var periodWidths=[30,13,10,10,10,17,21,18,14];
+  var periodWidths=[26,11,9,9,9,15,17,15,12];
   var orderRows=s.live.map(function(o){
     return [dateTimeStr(o.date),o.name,maskPhone(o.phone),o.book||"Book naam confirm nahi",
       o.city||"City confirm nahi",o.city?(o.citySource||"address se"):(o.cityReason||"sheher likha hi nahi tha"),
@@ -2467,27 +2853,27 @@ function excelSheets(s,mode){
       rows:(full?s.areas:s.areas.slice(0,10)).map(function(a,i){
         return [i+1,a.name,a.city||"",a.orders,frac(a.orders,total)];})}];
   return [summary,
-    listSheet("Top Customers",[6,28,17,20,34,16,10,10,12,16,16],
+    listSheet("Top Customers",[5,22,15,16,26,14,10,10,11,13,13],
       ["#","Customer","Number (Masked)","City","City Confirm Nahi Ki Wajah","Country","Orders","Percent","Alag Books","Pehla Order","Aakhri Order"],
       customerRows,null,true),
-    listSheet("Top City",[6,24,10,10,12,18,24,13,54],
+    listSheet("Top City",[5,20,10,10,11,14,18,12,34],
       ["#","City","Orders","Percent","Customers","Top Customers (2+)","Province","Label Se Orders","City Confirm Nahi Ki Wajah"],
       cityRows,provinceExtra,true),
-    listSheet("Top Books",[6,46,10,10,12,20,42,16],
+    listSheet("Top Books",[5,34,10,10,11,14,30,13],
       ["#","Book","Orders","Percent","Customers","Dobara Mangwane Wale","Popularity Trend","Aakhri Order"],
-      bookRows,null,false),
+      bookRows,null,true),
     history,
-    listSheet("Country",[6,26,10,10,12,16,14,14],
+    listSheet("Country",[5,20,10,10,11,13,11,11],
       ["#","Country","Orders","Percent","Customers","Number Code Se","Address Se","Sheher Se"],
       countryRows,null,false),
     listSheet("Daily",periodWidths,periodHeader,periodDetailRows(s.active,"daily"),null,true),
     listSheet("Weekly",periodWidths,periodHeader,periodDetailRows(s.active,"weekly"),null,true),
     listSheet("Monthly",periodWidths,periodHeader,periodDetailRows(s.active,"monthly"),null,true),
     listSheet("Yearly",periodWidths,periodHeader,periodDetailRows(s.active,"yearly"),null,true),
-    listSheet("Co-purchased Books",[6,70,12,12],
+    listSheet("Co-purchased Books",[5,52,10,10],
       ["#","Saath Order Hone Wali Books","Dafa","Percent"],
       coPurchasedPairs(s).map(function(pr,i){return [i+1,pr.pair,pr.count,frac(pr.count,total)];}),null,false),
-    listSheet("Courier Sheet",[6,28,20,58,20,16,40,14,13,20],
+    listSheet("Courier Sheet",[5,22,17,42,16,13,30,13,11,16],
       ["#","Customer Naam","Phone Number (Text)","Address","City","Country","Books","Amount (Rs)","Status","Order Date"],
       s.pakka.map(function(o,i){
         var addr=o.text.split("\n").slice(1).filter(function(l){
@@ -2497,15 +2883,15 @@ function excelSheets(s,mode){
           o.book||"Book naam confirm nahi",o.amount||"Amount likha nahi mila",
           state.statuses[orderKey(o)]||"Pending",dateTimeStr(o.date)];
       }),null,true),
-    listSheet("Orders",[20,26,17,36,20,36,22,16,16,30,15,18,11,13,24,18,58],
+    listSheet("Orders",[17,22,15,30,16,26,18,14,13,22,13,15,10,11,18,14,38],
       ["Date","Customer","Number (Masked)","Book","City","City Source / Wajah","Area","Province","Country","Country Source","Number Country","Amount (Rs)","Qisam","Status","Naam Source","Bhejne Wala","Kyun Gina (Wajah)"],
       orderRows,null,true)
   ];
 }
 function sheetSubtitle(mode){
-  return "CountDrop Complete Summary — "+(mode==="full"?"Full List, har minor detail ke saath":"Sirf Top 10")+
+  return "Complete Summary — "+(mode==="full"?"Full List":"Sirf Top 10")+
     (state.isSample?" · SAMPLE DATA":"")+
-    " · Report date: "+dateTimeStr(new Date())+
+    " · "+dstr(new Date())+
     (state.globalQuery||state.globalFrom||state.globalTo?" · Filter laga hai":"");
 }
 function downloadExcel(mode){
@@ -2521,35 +2907,65 @@ function downloadExcel(mode){
     }).catch(function(){ downloadExcelXML(sheets,mode,base); });
   } else downloadExcelXML(sheets,mode,base);
 }
+function excelTextLines(text,width){
+  if(text===null||text===undefined||text==="") return 1;
+  var per=Math.max(4,Math.floor((width||14)*1.02)), lines=0;
+  String(text).split("\n").forEach(function(part){
+    lines+=Math.max(1,Math.ceil(part.length/per));
+  });
+  return lines;
+}
+function excelRowHeight(row,widths,merge,winner){
+  if(merge){
+    var totalW=widths.reduce(function(a,b){return a+b;},0);
+    return Math.min(78,Math.max(24,excelTextLines(row[0],totalW)*15+7));
+  }
+  var lines=1;
+  row.forEach(function(v,ci){
+    if(typeof v==="string") lines=Math.max(lines,excelTextLines(v,widths[ci]||14));
+  });
+  return Math.min(84,Math.max(winner?27:20,lines*15+6));
+}
+function excelColLetter(n){
+  var out="";
+  while(n>0){ var rem=(n-1)%26; out=String.fromCharCode(65+rem)+out; n=Math.floor((n-1)/26); }
+  return out;
+}
+function excelSheetZoom(sh){
+  if(sh.zoom) return sh.zoom;
+  var total=sh.widths.reduce(function(a,b){return a+b;},0);
+  return total<=78?95:(total<=112?85:70);
+}
 function buildExcelJS(sheets,mode){
   var wb=new ExcelJS.Workbook();
   wb.creator="CountDrop"; wb.title="CountDrop Complete Summary";
-  var DARK="06231A",GREEN="0A2F22",GOLD="C9A45C",CREAM="F4ECD9",LIGHT="FFF8E7",ALT="F4ECD9",WIN="FFE9B8";
+  var DARK="06231A",GREEN="0A2F22",GOLD="C9A45C",CREAM="F4ECD9",ALT="F4ECD9",WIN="FFE9B8";
   sheets.forEach(function(sh,si){
     var ws=wb.addWorksheet(sh.name,{
       properties:{tabColor:si<4?GOLD:GREEN},
       pageSetup:{orientation:sh.landscape?"landscape":"portrait",paperSize:9,
-        fitToPage:true,fitToWidth:1,fitToHeight:0,
-        margins:{left:.35,right:.35,top:.5,bottom:.5,header:.3,footer:.3}},
+        fitToPage:true,fitToWidth:1,fitToHeight:0,horizontalCentered:true,
+        margins:{left:.25,right:.25,top:.4,bottom:.4,header:.2,footer:.2}},
       headerFooter:{oddFooter:"&CCountDrop Complete Summary — Page &P of &N"}
     });
+    if(ws.sheetProperties&&ws.sheetProperties.pageSetUpPr) ws.sheetProperties.pageSetUpPr.fitToPage=true;
     ws.pageSetup.printTitlesRow="1:2";
     sh.widths.forEach(function(w,i){ ws.getColumn(i+1).width=w; });
-    var ncols=sh.widths.length, r=1;
+    var ncols=sh.widths.length, totalW=sh.widths.reduce(function(a,b){return a+b;},0), r=1;
     ws.mergeCells(r,1,r,ncols);
     var title=ws.getCell(r,1);
     title.value="CountDrop — "+sh.name;
     title.font={name:"Calibri",size:18,bold:true,color:{argb:"FF"+CREAM}};
     title.fill={type:"pattern",pattern:"solid",fgColor:{argb:"FF"+DARK}};
-    title.alignment={vertical:"middle"};
-    ws.getRow(r).height=32; r++;
+    title.alignment={vertical:"middle",wrapText:true};
+    ws.getRow(r).height=Math.max(32,excelTextLines(title.value,totalW)*23+9); r++;
     ws.mergeCells(r,1,r,ncols);
     var sub=ws.getCell(r,1);
     sub.value=sheetSubtitle(mode);
     sub.font={name:"Calibri",size:11,italic:true,color:{argb:"FF"+CREAM}};
     sub.fill={type:"pattern",pattern:"solid",fgColor:{argb:"FF"+GREEN}};
-    sub.alignment={vertical:"middle"};
-    ws.getRow(r).height=20; r+=2;
+    sub.alignment={vertical:"middle",wrapText:true};
+    ws.getRow(r).height=Math.max(20,excelTextLines(sub.value,totalW)*15+6); r+=2;
     var freezeRow=null;
     sh.blocks.forEach(function(block){
       ws.mergeCells(r,1,r,ncols);
@@ -2557,46 +2973,80 @@ function buildExcelJS(sheets,mode){
       h.value=block.heading;
       h.font={name:"Calibri",size:block.top?15:13,bold:true,color:{argb:"FF231A05"}};
       h.fill={type:"pattern",pattern:"solid",fgColor:{argb:"FF"+GOLD}};
-      h.alignment={vertical:"middle"};
-      ws.getRow(r).height=block.top?28:24; r++;
-      block.header.forEach(function(col,ci){
+      h.alignment={vertical:"middle",wrapText:true};
+      ws.getRow(r).height=Math.max(block.top?28:24,excelTextLines(block.heading,totalW)*17+8); r++;
+      for(var ci=0;ci<ncols;ci++){
+        var col=block.header[ci];
         var cell=ws.getCell(r,ci+1);
-        cell.value=col;
+        cell.value=col||null;
         cell.font={name:"Calibri",size:11,bold:true,color:{argb:"FF"+CREAM}};
         cell.fill={type:"pattern",pattern:"solid",fgColor:{argb:"FF"+GREEN}};
-        cell.alignment={vertical:"middle",wrapText:true,horizontal:ci===0?"center":"left"};
-        cell.border={bottom:{style:"medium",color:{argb:"FF"+GOLD}}};
-      });
-      ws.getRow(r).height=32;
+        cell.alignment={vertical:"middle",wrapText:true,
+          horizontal:(col&&/^(#|orders|percent|tadaad|dafa|kul|pakka|mumkin|review|customers|al customer)/i.test(col))?"center":"left"};
+        cell.border={bottom:{style:"medium",color:{argb:"FF"+GOLD}},
+                     right:{style:"thin",color:{argb:"FF14532D"}}};
+      }
+      ws.getRow(r).height=Math.max(32,excelRowHeight(block.header,sh.widths,false,false));
       if(freezeRow===null) freezeRow=r;
       r++;
       if(!block.rows.length){
         ws.mergeCells(r,1,r,ncols);
-        ws.getCell(r,1).value="Data nahi hai.";
-        ws.getCell(r,1).font={name:"Calibri",size:11,italic:true};
+        var emptyCell=ws.getCell(r,1);
+        emptyCell.value="Data nahi hai.";
+        emptyCell.font={name:"Calibri",size:11,italic:true};
+        emptyCell.alignment={vertical:"center",wrapText:true};
+        ws.getRow(r).height=20;
         r++;
       }
       block.rows.forEach(function(row,ri){
         var winner=block.top&&ri===0;
-        row.forEach(function(v,ci){
-          var cell=ws.getCell(r,ci+1);
-          cell.value=(v===""||v===undefined)?null:v;
-          cell.font={name:"Calibri",size:winner?13:11,bold:winner};
-          cell.fill={type:"pattern",pattern:"solid",
-            fgColor:{argb:"FF"+(winner?WIN:(ri%2?ALT:"FFFFFF"))}};
-          cell.alignment={vertical:"center",wrapText:true,
-            horizontal:typeof v==="number"?"right":"left"};
-          cell.border={bottom:{style:"thin",color:{argb:"FFD8C9A3"}}};
-          if(/number/i.test(block.header[ci]||"")) cell.numFmt="@";
-          else if(typeof v==="number"&&/percent/i.test(block.header[ci]||"")) cell.numFmt="0.0%";
-          else if(typeof v==="number") cell.numFmt="#,##0";
-        });
-        ws.getRow(r).height=winner?26:19;
+        var rowFill=winner?WIN:(ri%2?ALT:"FFFFFF");
+        if(block.merge){
+          ws.mergeCells(r,1,r,ncols);
+          var noteCell=ws.getCell(r,1);
+          noteCell.value=row[0];
+          noteCell.font={name:"Calibri",size:11};
+          noteCell.fill={type:"pattern",pattern:"solid",fgColor:{argb:"FF"+rowFill}};
+          noteCell.alignment={vertical:"center",wrapText:true};
+          noteCell.border={bottom:{style:"thin",color:{argb:"FFD8C9A3"}}};
+          ws.getRow(r).height=excelRowHeight(row,sh.widths,true,winner);
+          r++;
+          return;
+        }
+        for(var cj=0;cj<ncols;cj++){
+          var v=row[cj];
+          var c=ws.getCell(r,cj+1);
+          c.value=(v===""||v===undefined)?null:v;
+          var isNum=typeof v==="number";
+          var isPct=isNum&&/percent/i.test(block.header[cj]||"");
+          /* Numbers bara bold — Tadaad/Orders phone par saaf nazar aye */
+          c.font={name:"Calibri",
+            size:isNum?(winner?15:(isPct?12:13)):(winner?13:11),
+            bold:winner||isNum,
+            color:{argb:"FF"+(isNum?"0A2F22":"1A1A1A")}};
+          c.fill={type:"pattern",pattern:"solid",fgColor:{argb:"FF"+rowFill}};
+          c.alignment={vertical:"center",wrapText:true,
+            horizontal:isNum?"right":(cj===0&&block.header[0]==="#"?"center":"left"),
+            indent:isNum?1:0};
+          c.border={bottom:{style:"thin",color:{argb:"FFD8C9A3"}},
+                    right:{style:"thin",color:{argb:"FFE7DCC0"}}};
+          if(/number/i.test(block.header[cj]||"")) c.numFmt="@";
+          else if(isPct) c.numFmt="0.0%";
+          else if(isNum) c.numFmt=(v%1!==0)?"#,##0.0":"#,##0";
+        }
+        ws.getRow(r).height=excelRowHeight(row,sh.widths,false,winner);
         r++;
       });
+      ws.getRow(r).height=8;
       r++;
     });
-    if(freezeRow) ws.views=[{state:"frozen",ySplit:freezeRow}];
+    var freezeCols=sh.freezeCols||0;
+    if(freezeRow){
+      ws.views=[{state:"frozen",xSplit:freezeCols,ySplit:freezeRow,
+        topLeftCell:excelColLetter(freezeCols+1)+(freezeRow+1),
+        zoomScale:excelSheetZoom(sh),showGridLines:false}];
+    }
+    ws.pageSetup.printArea="A1:"+excelColLetter(ncols)+(r-1);
   });
   return wb.xlsx.writeBuffer();
 }
@@ -2606,52 +3056,85 @@ function xmlEsc(v){
 function downloadExcelXML(sheets,mode,base){
   /* ExcelJS load na ho to formatted SpreadsheetML (.xls) — Excel mein khul jata hai */
   var styles='<Styles>'+
-    '<Style ss:ID="Title"><Font ss:FontName="Calibri" ss:Size="18" ss:Bold="1" ss:Color="#F4ECD9"/><Interior ss:Color="#06231A" ss:Pattern="Solid"/></Style>'+
-    '<Style ss:ID="Sub"><Font ss:FontName="Calibri" ss:Size="11" ss:Italic="1" ss:Color="#F4ECD9"/><Interior ss:Color="#0A2F22" ss:Pattern="Solid"/></Style>'+
-    '<Style ss:ID="Heading"><Font ss:FontName="Calibri" ss:Size="14" ss:Bold="1" ss:Color="#231A05"/><Interior ss:Color="#C9A45C" ss:Pattern="Solid"/></Style>'+
+    '<Style ss:ID="Title"><Font ss:FontName="Calibri" ss:Size="18" ss:Bold="1" ss:Color="#F4ECD9"/><Interior ss:Color="#06231A" ss:Pattern="Solid"/><Alignment ss:WrapText="1" ss:Vertical="Center"/></Style>'+
+    '<Style ss:ID="Sub"><Font ss:FontName="Calibri" ss:Size="11" ss:Italic="1" ss:Color="#F4ECD9"/><Interior ss:Color="#0A2F22" ss:Pattern="Solid"/><Alignment ss:WrapText="1" ss:Vertical="Center"/></Style>'+
+    '<Style ss:ID="Heading"><Font ss:FontName="Calibri" ss:Size="14" ss:Bold="1" ss:Color="#231A05"/><Interior ss:Color="#C9A45C" ss:Pattern="Solid"/><Alignment ss:WrapText="1" ss:Vertical="Center"/></Style>'+
     '<Style ss:ID="Header"><Font ss:FontName="Calibri" ss:Size="11" ss:Bold="1" ss:Color="#F4ECD9"/><Interior ss:Color="#0A2F22" ss:Pattern="Solid"/><Alignment ss:WrapText="1" ss:Vertical="Center"/></Style>'+
+    '<Style ss:ID="HeaderCenter"><Font ss:FontName="Calibri" ss:Size="11" ss:Bold="1" ss:Color="#F4ECD9"/><Interior ss:Color="#0A2F22" ss:Pattern="Solid"/><Alignment ss:WrapText="1" ss:Vertical="Center" ss:Horizontal="Center"/></Style>'+
     '<Style ss:ID="Cell"><Font ss:FontName="Calibri" ss:Size="11"/><Alignment ss:WrapText="1" ss:Vertical="Center"/></Style>'+
     '<Style ss:ID="Alt"><Font ss:FontName="Calibri" ss:Size="11"/><Interior ss:Color="#F4ECD9" ss:Pattern="Solid"/><Alignment ss:WrapText="1" ss:Vertical="Center"/></Style>'+
     '<Style ss:ID="Winner"><Font ss:FontName="Calibri" ss:Size="13" ss:Bold="1"/><Interior ss:Color="#FFE9B8" ss:Pattern="Solid"/><Alignment ss:WrapText="1" ss:Vertical="Center"/></Style>'+
-    '<Style ss:ID="Pct"><Font ss:FontName="Calibri" ss:Size="11"/><NumberFormat ss:Format="0.0%"/><Alignment ss:Horizontal="Right"/></Style>'+
-    '<Style ss:ID="Num"><Font ss:FontName="Calibri" ss:Size="11"/><NumberFormat ss:Format="#,##0"/><Alignment ss:Horizontal="Right"/></Style>'+
+    '<Style ss:ID="Pct"><Font ss:FontName="Calibri" ss:Size="12" ss:Bold="1" ss:Color="#0A2F22"/><NumberFormat ss:Format="0.0%"/><Alignment ss:Horizontal="Right" ss:Vertical="Center"/></Style>'+
+    '<Style ss:ID="Num"><Font ss:FontName="Calibri" ss:Size="13" ss:Bold="1" ss:Color="#0A2F22"/><NumberFormat ss:Format="#,##0"/><Alignment ss:Horizontal="Right" ss:Vertical="Center"/></Style>'+
+    '<Style ss:ID="NumAlt"><Font ss:FontName="Calibri" ss:Size="13" ss:Bold="1" ss:Color="#0A2F22"/><Interior ss:Color="#F4ECD9" ss:Pattern="Solid"/><NumberFormat ss:Format="#,##0"/><Alignment ss:Horizontal="Right" ss:Vertical="Center"/></Style>'+
+    '<Style ss:ID="WinnerNum"><Font ss:FontName="Calibri" ss:Size="15" ss:Bold="1" ss:Color="#0A2F22"/><Interior ss:Color="#FFE9B8" ss:Pattern="Solid"/><NumberFormat ss:Format="#,##0"/><Alignment ss:Horizontal="Right" ss:Vertical="Center"/></Style>'+
     '</Styles>';
   var xml='<?xml version="1.0" encoding="UTF-8"?>\n<?mso-application progid="Excel.Sheet"?>\n'+
     '<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" '+
-    'xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">'+styles;
+    'xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet" '+
+    'xmlns:x="urn:schemas-microsoft-com:office:excel">'+styles;
   sheets.forEach(function(sh){
     xml+='<Worksheet ss:Name="'+xmlEsc(sh.name)+'"><Table>';
-    sh.widths.forEach(function(w){ xml+='<Column ss:Width="'+Math.round(w*7)+'"/>'; });
-    var ncols=sh.widths.length;
+    sh.widths.forEach(function(w){ xml+='<Column ss:Width="'+Math.round(w*7+5)+'"/>'; });
+    var ncols=sh.widths.length, totalW=sh.widths.reduce(function(a,b){return a+b;},0);
+    var rowNo=0, freezeRow=null;
     function mergedRow(text,style,height){
+      rowNo++;
       return '<Row ss:Height="'+height+'"><Cell ss:MergeAcross="'+(ncols-1)+'" ss:StyleID="'+style+'">'+
         '<Data ss:Type="String">'+xmlEsc(text)+'</Data></Cell></Row>';
     }
-    xml+=mergedRow("CountDrop — "+sh.name,"Title",32);
-    xml+=mergedRow(sheetSubtitle(mode),"Sub",20);
-    xml+='<Row ss:Height="8"></Row>';
+    xml+=mergedRow("CountDrop — "+sh.name,"Title",Math.max(32,excelTextLines("CountDrop — "+sh.name,totalW)*23+9));
+    xml+=mergedRow(sheetSubtitle(mode),"Sub",Math.max(20,excelTextLines(sheetSubtitle(mode),totalW)*15+6));
+    rowNo++; xml+='<Row ss:Height="8"></Row>';
     sh.blocks.forEach(function(block){
-      xml+=mergedRow(block.heading,"Heading",block.top?28:24);
-      xml+='<Row ss:Height="32">'+block.header.map(function(c){
-        return '<Cell ss:StyleID="Header"><Data ss:Type="String">'+xmlEsc(c)+'</Data></Cell>';
-      }).join("")+'</Row>';
-      if(!block.rows.length) xml+=mergedRow("Data nahi hai.","Cell",19);
+      xml+=mergedRow(block.heading,"Heading",
+        Math.max(block.top?28:24,excelTextLines(block.heading,totalW)*17+8));
+      rowNo++;
+      if(freezeRow===null) freezeRow=rowNo;
+      xml+='<Row ss:Height="'+Math.max(32,excelRowHeight(block.header,sh.widths,false,false))+'">';
+      for(var ci=0;ci<ncols;ci++){
+        var col=block.header[ci];
+        var hStyle=(col&&/^(#|orders|percent|tadaad|dafa|kul|pakka|mumkin|review|customers)/i.test(col))?"HeaderCenter":"Header";
+        xml+=col?'<Cell ss:StyleID="'+hStyle+'"><Data ss:Type="String">'+xmlEsc(col)+'</Data></Cell>'
+                :'<Cell ss:StyleID="Header"/>';
+      }
+      xml+='</Row>';
+      if(!block.rows.length) xml+=mergedRow("Data nahi hai.","Cell",20);
       block.rows.forEach(function(row,ri){
-        xml+='<Row ss:Height="'+(block.top&&ri===0?26:19)+'">'+row.map(function(v,ci){
-          if(v===""||v===undefined||v===null) return '<Cell/>';
-          var style=block.top&&ri===0?"Winner":(ri%2?"Alt":"Cell");
-          if(typeof v==="number"&&/percent/i.test(block.header[ci]||"")) style="Pct";
-          else if(typeof v==="number") style="Num";
+        var winner=block.top&&ri===0;
+        if(block.merge){
+          xml+=mergedRow(row[0],ri%2?"Alt":"Cell",excelRowHeight(row,sh.widths,true,winner));
+          return;
+        }
+        rowNo++;
+        xml+='<Row ss:Height="'+excelRowHeight(row,sh.widths,false,winner)+'">';
+        for(var cj=0;cj<ncols;cj++){
+          var v=row[cj];
+          if(v===""||v===undefined||v===null){ xml+='<Cell ss:StyleID="'+(winner?"Winner":(ri%2?"Alt":"Cell"))+'"/>'; continue; }
+          var style=winner?"Winner":(ri%2?"Alt":"Cell");
+          if(typeof v==="number"&&/percent/i.test(block.header[cj]||"")) style="Pct";
+          else if(typeof v==="number") style=winner?"WinnerNum":(ri%2?"NumAlt":"Num");
           var type=typeof v==="number"?"Number":"String";
-          return '<Cell ss:StyleID="'+style+'"><Data ss:Type="'+type+'">'+xmlEsc(v)+'</Data></Cell>';
-        }).join("")+'</Row>';
+          xml+='<Cell ss:StyleID="'+style+'"><Data ss:Type="'+type+'">'+xmlEsc(v)+'</Data></Cell>';
+        }
+        xml+='</Row>';
       });
-      xml+='<Row ss:Height="8"></Row>';
+      rowNo++; xml+='<Row ss:Height="8"></Row>';
     });
+    var freezeCols=sh.freezeCols||0;
     xml+='</Table><WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">'+
       '<PageSetup><Layout x:Orientation="'+(sh.landscape?"Landscape":"Portrait")+'"/>'+
-      '<PageMargins x:Left="0.35" x:Right="0.35" x:Top="0.5" x:Bottom="0.5"/></PageSetup>'+
-      '<FitToPage/></WorksheetOptions></Worksheet>';
+      '<PageMargins x:Left="0.25" x:Right="0.25" x:Top="0.4" x:Bottom="0.4"/></PageSetup>'+
+      '<FitToPage/><FitToWidth>1</FitToWidth><FitToHeight>0</FitToHeight>';
+    if(freezeRow){
+      xml+='<FreezePanes/><FrozenNoSplit/>'+
+        '<SplitHorizontal>'+freezeRow+'</SplitHorizontal>'+
+        (freezeCols?'<SplitVertical>'+freezeCols+'</SplitVertical>':"")+
+        '<TopLeftCell>'+excelColLetter(freezeCols+1)+(freezeRow+1)+'</TopLeftCell>'+
+        '<ActivePane>'+(freezeCols?0:2)+'</ActivePane>';
+    }
+    xml+='<Zoom>'+excelSheetZoom(sh)+'</Zoom><ShowGridlines>0</ShowGridlines>'+
+      '</WorksheetOptions></Worksheet>';
   });
   xml+='</Workbook>';
   saveBlob(new Blob(["\uFEFF"+xml],{type:"application/vnd.ms-excel;charset=utf-8"}),base+".xls");
@@ -2672,8 +3155,12 @@ function downloadPDF(mode){
     return "<section><h3>CountDrop — "+esc(sh.name)+"</h3>"+
       '<p class="note" style="margin:0">'+esc(sheetSubtitle(mode))+"</p>"+
       sh.blocks.map(function(block){
+        var colW=sh.widths.slice(0,block.header.length);
+        var colTotal=colW.reduce(function(a,b){return a+b;},0)||1;
         return "<h4>"+esc(block.heading)+"</h4>"+
-          '<div class="table-wrap"><table><thead><tr>'+
+          '<div class="table-wrap"><table style="table-layout:fixed;width:100%"><colgroup>'+
+          colW.map(function(w){return '<col style="width:'+(Math.round(w/colTotal*1000)/10)+'%">';}).join("")+
+          "</colgroup><thead><tr>"+
           block.header.map(function(h){return "<th>"+esc(h)+"</th>";}).join("")+
           "</tr></thead><tbody>"+
           (block.rows.length?block.rows.map(function(row,ri){
@@ -2937,7 +3424,7 @@ document.addEventListener("click",function(e){
   }
 });
 $("manualAddBtn").addEventListener("click",function(){
-  var name=$("manualName").value.trim(), phoneRaw=$("manualPhone").value.trim();
+  var name=cleanCustomerName($("manualName").value.trim())||$("manualName").value.trim(), phoneRaw=$("manualPhone").value.trim();
   var book=$("manualBook").value.trim(), city=$("manualCity").value.trim();
   var country=$("manualCountry").value.trim()||"Pakistan";
   var amount=parseInt(($("manualAmount").value||"").replace(/[^0-9]/g,""),10)||null;
