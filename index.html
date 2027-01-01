@@ -361,7 +361,6 @@ body.modal-open{position:fixed;left:0;right:0;width:100%}
   .form h3,.form td{color:#14231b}
   .form .fsub,.form .disclaimer{color:#444}
 }
-}
 
 /* ============================================================
    NAYA UI — Pinterest reference se liya gaya saaf card style:
@@ -1397,6 +1396,108 @@ select:active,select:focus{
   .addr-label .al-to{background:#fff;border:2.5px solid #000}
   .addr-label .al-line{color:#000}
 }
+
+/* ============================================================
+   MOBILE FIX FINAL — poori screen width, kuch kata nahi,
+   sidebar phone par menu button se drawer ki tarah khule,
+   home par sirf dashboard, har page alag saaf.
+   ============================================================ */
+html,body{width:100%;max-width:100%;overflow-x:clip}
+body{position:relative}
+.shell,.main,.view,.panel,.dropcard,.summary-card,.dash-card,.kpi,.winner,
+.quick-tile,.month-btn,.cust-row,.order,.finder-card,.addr-label{min-width:0;max-width:100%}
+img,svg,video{max-width:100%}
+input,select,textarea{max-width:100%;min-width:0}
+.side-head{display:flex;align-items:center;justify-content:space-between;
+  font-size:20px;font-weight:800;margin:2px 2px 14px}
+.side-close{width:48px;height:48px;min-width:48px;min-height:48px;border-radius:14px;
+  border:1.5px solid rgba(96,150,255,.5);background:rgba(20,36,84,.6);color:#fff;
+  font-size:26px;line-height:1;display:grid;place-items:center;padding:0}
+.side-tools{display:grid;gap:10px;flex:none;max-width:none;margin:0 0 14px;
+  padding-bottom:14px;border-bottom:1px solid var(--line)}
+.side-tools input,.side-tools select{width:100%}
+.side-tools input[type="search"]{display:none}
+.global-filter{margin-top:16px;padding-top:16px;border-top:1px solid var(--line);border-bottom:0}
+.sidebar .lbl-full{display:inline}
+.sidebar .lbl-short{display:none}
+.side-actions .btn{width:100%;text-align:center}
+.backdrop{z-index:84}
+@media(max-width:860px){
+  .shell{display:block!important;width:100%;max-width:100%;margin:0;
+    padding:14px 12px calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .main{display:block;width:100%;max-width:100%}
+  .view{width:100%;max-width:100%}
+  /* Sidebar = drawer, menu button se khule */
+  .sidebar{display:none!important;position:fixed;top:0;left:0;bottom:0;
+    width:min(330px,88vw);max-width:88vw;height:100dvh;max-height:100dvh;
+    z-index:90;overflow-y:auto;overflow-x:hidden;border-radius:0 26px 26px 0;
+    padding:16px 14px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:linear-gradient(180deg,#0B1124,#070D20)}
+  .sidebar.open{display:block!important;animation:drawerIn .24s ease}
+  @keyframes drawerIn{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+  @media (prefers-reduced-motion:reduce){.sidebar.open{animation:none}}
+  .backdrop:not([hidden]){display:block!important}
+  .menu-btn{display:grid!important;place-items:center}
+  .topbar{width:100%;max-width:100%;flex-wrap:nowrap;padding:10px 10px;gap:8px;min-height:70px}
+  .back-btn,.menu-btn{min-width:50px;min-height:52px;flex:none}
+  .topbar .brand{min-width:0;flex:1}
+  .brand .drop{display:none}
+  .brand .name{font-size:20px;white-space:nowrap}
+  .sample-badge{display:none!important}
+  .top-actions{flex:none;margin-left:0}
+  .top-actions .btn{padding:12px 16px;font-size:15px;min-height:52px;white-space:nowrap}
+  .top-actions .lbl-full{display:none}
+  .top-actions .lbl-short{display:inline}
+  /* Har grid screen ke andar, kata hua kuch nahi */
+  .dash-grid,.dash-side,.summary-sections,.report-2col,.split,.periods,
+  .method,.pdf-charts,.winners,.labels-grid,.finder-grid,.sender-grid{
+    grid-template-columns:minmax(0,1fr)!important}
+  .kpis,.minis,.compare-grid,.pdf-kpis,.quick-grid,.quick-actions,.month-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .cust-fields,.field-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi{padding:15px 13px;gap:10px}
+  .kpi .kicon{width:42px;height:42px;border-radius:13px}
+  .kpi .kicon svg{width:22px;height:22px}
+  .kpi .n{font-size:29px}
+  .kpi .l{font-size:13.5px}
+  .panel,.dropcard,.summary-card{padding:18px 15px;border-radius:22px}
+  .sec-head h2{font-size:26px}
+  .sec-head .hint{margin-left:0;text-align:left;width:100%}
+  .donut-wrap{flex-direction:column;justify-content:center;text-align:left}
+  #homeDonut svg{width:min(215px,74vw)!important;height:auto}
+  .row,.graph-row{grid-template-columns:28px minmax(0,1fr) auto;gap:9px}
+  .row .main,.graph-row .main{word-break:break-word}
+  .row .val .c{font-size:23px}
+  .filters input,.filters select{flex:1 1 100%;width:100%}
+  .label-controls label{flex:1 1 100%}
+  .label-controls select{width:100%}
+  .month-btn{min-height:0;padding:15px 13px}
+  .quick-tile{min-height:104px;padding:16px 13px}
+  .quick-actions .btn{font-size:15px;padding:13px 10px;min-height:60px}
+  .list-toggle{padding:15px 14px;font-size:16.5px;gap:9px}
+  .list-toggle .hint2{display:none}
+  .table-wrap{max-width:100%;overflow-x:hidden}
+  #printComplete table,.form table{table-layout:fixed;width:100%}
+  #printComplete th,#printComplete td,.form th,.form td{
+    word-break:break-word;overflow-wrap:break-word;white-space:normal}
+  .form{padding:20px 14px}
+  .bottom-bar{width:100%;max-width:100%;
+    grid-template-columns:repeat(5,minmax(0,1fr))}
+  .bottom-bar button{font-size:12.5px;padding:12px 1px;white-space:nowrap;overflow:hidden}
+  .toast{max-width:calc(100vw - 24px)}
+  .modal{max-width:calc(100vw - 20px)}
+  .fileitem{flex-wrap:wrap}
+  .fileitem .st{white-space:normal;text-align:left;margin-left:0}
+}
+@media(max-width:380px){
+  .kpis{grid-template-columns:minmax(0,1fr)!important}
+  .brand .name{font-size:18px}
+  .back-btn,.menu-btn{min-width:46px}
+}
+@media print{
+  .sidebar,.backdrop,.side-head{display:none!important}
+  .shell{display:block!important;width:auto;padding:0}
+}
 </style>
 </head>
 <body>
@@ -1410,30 +1511,34 @@ select:active,select:focus{
     <div class="name">Count<span>Drop</span></div>
     <span class="sample-badge" id="sampleBadge">SAMPLE</span>
   </div>
-  <div class="top-tools">
-    <input type="search" id="topSearch" placeholder="Search — naam, book, sheher…" aria-label="Search">
-    <select id="topDate" aria-label="Date range">
-      <option value="all">Sab Waqt</option>
-      <option value="7">Aakhri 7 Din</option>
-      <option value="30">Aakhri 30 Din</option>
-      <option value="90">Aakhri 90 Din</option>
-      <option value="thisMonth">Is Mahina</option>
-      <option value="lastMonth">Pichla Mahina</option>
-    </select>
-  </div>
   <nav class="top-actions" aria-label="Main actions">
     <button class="btn small" id="pickBtn" type="button"><span class="lbl-full">Files Select</span><span class="lbl-short">Files</span></button>
-    <button class="btn ghost small" id="csvBtn" type="button"><span class="lbl-full">Excel Download</span><span class="lbl-short">Excel</span></button>
-    <button class="btn ghost small" id="shareTopBtn" type="button">Share</button>
-    <button class="btn ghost small" id="printBtn" type="button">Form</button>
-    <button class="btn danger small" id="clearBtn" type="button"><span class="lbl-full">Data Saaf</span><span class="lbl-short">Saaf</span></button>
   </nav>
   <input type="file" id="fileInput" multiple accept=".txt,.zip,.vcf,text/plain,application/zip,text/vcard,text/x-vcard" hidden>
 </header>
 <div class="backdrop" id="backdrop" hidden></div>
 
 <div class="shell">
-  <aside class="sidebar" id="sidebar" aria-label="Lists">
+  <aside class="sidebar" id="sidebar" aria-label="Menu">
+    <div class="side-head"><span>Menu</span><button class="side-close" id="sidebarClose" type="button" aria-label="Menu band karo">×</button></div>
+    <nav class="side-nav">
+      <button type="button" data-view="overview" class="active">Home</button>
+      <button type="button" data-view="repeatCustomers">Top Customers <span class="badge" id="navRepeat"></span></button>
+      <button type="button" data-view="areas">Top City <span class="badge" id="navAreas"></span></button>
+      <button type="button" data-view="repeatBooks">Top Books <span class="badge" id="navBooks"></span></button>
+      <button type="button" data-view="customerSheet">Customer Sheet <span class="badge" id="navSheet"></span></button>
+      <button type="button" data-view="monthly">Monthly <span class="badge" id="navMonthly"></span></button>
+      <button type="button" data-view="time">Daily</button>
+      <button type="button" data-view="downloadCenter">Excel</button>
+      <button type="button" data-view="print">PDF Summary</button>
+      <button type="button" data-view="labels">Address Labels</button>
+      <button type="button" data-view="files">Files</button>
+      <button type="button" data-view="country">Country <span class="badge" id="navCountry"></span></button>
+      <button type="button" data-view="orders">All Orders <span class="badge" id="navOrders"></span></button>
+      <button type="button" data-view="unclear">Unclear Orders <span class="badge" id="navUnclear"></span></button>
+      <button type="button" data-view="duplicates">Duplicates <span class="badge" id="navDuplicates"></span></button>
+      <button type="button" data-view="quality">Data Quality</button>
+    </nav>
     <div class="global-filter">
       <label>Search — naam, book, city
         <input type="search" id="globalSearch" placeholder="Masalan Ahmed, Seerat, Lahore…">
@@ -1445,25 +1550,23 @@ select:active,select:focus{
       <button class="btn ghost small" id="clearFilterBtn" type="button">Filter Saaf Karo</button>
       <p class="gf-note" id="filterNote">Global filter har list aur export par lagta hai.</p>
     </div>
-    <nav class="side-nav">
-      <button type="button" data-view="overview" class="active">Overview</button>
-      <button type="button" data-view="customerSheet">Customer Sheet <span class="badge" id="navSheet"></span></button>
-      <button type="button" data-view="labels">Address Labels</button>
-      <button type="button" data-view="repeatCustomers">★ Top Customers <span class="badge" id="navRepeat"></span></button>
-      <button type="button" data-view="areas">★ Top City <span class="badge" id="navAreas"></span></button>
-      <button type="button" data-view="repeatBooks">★ Top Books <span class="badge" id="navBooks"></span></button>
-      <button type="button" data-view="country">Country <span class="badge" id="navCountry"></span></button>
-      <button type="button" data-view="monthly">Monthly — Har Mahina Alag <span class="badge" id="navMonthly"></span></button>
-      <button type="button" data-view="time">Time — Daily · Weekly · Monthly · Yearly</button>
-      <button type="button" data-view="orders">All Orders <span class="badge" id="navOrders"></span></button>
-      <button type="button" data-view="unclear">Unclear Orders <span class="badge" id="navUnclear"></span></button>
-      <button type="button" data-view="duplicates">Duplicates <span class="badge" id="navDuplicates"></span></button>
-      <button type="button" data-view="quality">Data Quality</button>
-      <button type="button" data-view="downloadCenter">Excel Download Center</button>
-      <button type="button" data-view="files">Uploaded Files</button>
-    </nav>
+  <div class="top-tools side-tools">
+    <input type="search" id="topSearch" placeholder="Search — naam, book, sheher…" aria-label="Search">
+    <select id="topDate" aria-label="Date range">
+      <option value="all">Sab Waqt</option>
+      <option value="7">Aakhri 7 Din</option>
+      <option value="30">Aakhri 30 Din</option>
+      <option value="90">Aakhri 90 Din</option>
+      <option value="thisMonth">Is Mahina</option>
+      <option value="lastMonth">Pichla Mahina</option>
+    </select>
+  </div>
     <p class="side-note">★ Top Customers, Top City aur Top Books sab se pehle hain. List pehle band hogi, button par click karne se Top 10, See More par saari list. Customer ya book ke naam par click karne se poori history khulegi.</p>
     <div class="side-actions">
+      <button class="btn ghost small" id="csvBtn" type="button"><span class="lbl-full">Excel Download</span><span class="lbl-short">Excel</span></button>
+      <button class="btn ghost small" id="shareTopBtn" type="button">Share</button>
+      <button class="btn ghost small" id="printBtn" type="button">Form</button>
+      <button class="btn danger small" id="clearBtn" type="button"><span class="lbl-full">Data Saaf</span><span class="lbl-short">Saaf</span></button>
       <button class="btn ghost small" id="undoBtn" type="button">↩ Undo (Aakhri Tabdeeli Wapas)</button>
       <button class="btn ghost small" id="sidePrintBtn" type="button">Form Dekho</button>
       <button class="btn danger small" id="sideClearBtn" type="button">Data Saaf Karo</button>
@@ -1473,8 +1576,7 @@ select:active,select:focus{
   <main class="main">
     <!-- SUMMARY -->
     <section class="view active" id="view-overview">
-      <div class="sec-head"><h2>Complete Summary</h2>
-        <span class="hint">Sab kuch ek saath bhi, har hissa alag bhi — jo chahiye ek tap mein kholo</span></div>
+      <div class="sec-head"><h2>Home — Dashboard</h2></div>
       <div class="kpis" id="kpis"></div>
       <div class="dash-grid">
         <div class="panel dash-card">
@@ -1508,18 +1610,12 @@ select:active,select:focus{
           </div>
         </div>
       </div>
-      <div class="quick-actions">
-        <button class="btn" id="homeExcelBtn" type="button">Excel Download</button>
-        <button class="btn ghost" type="button" data-goto="monthly">Monthly</button>
-        <button class="btn ghost" type="button" data-goto="customerSheet">Customer Sheet</button>
-        <button class="btn ghost" type="button" data-goto="labels">Address Labels</button>
-        <button class="btn ghost" id="homePdfBtn" type="button">PDF Summary Download</button>
-      </div>
-      <div class="panel" style="margin-bottom:16px">
-        <h3 style="font-size:23px;margin-bottom:4px">Sab Kuch Ek Tap Mein</h3>
-        <p class="note" style="margin:0 0 16px">Kuch chhupa nahi hai. Bare button par tap karo, wahi hissa khul jayega.</p>
-        <div class="quick-grid" id="quickGrid"></div>
-      </div>
+    </section>
+
+    <!-- CUSTOMER SHEET: har customer ka shehar, pata, number alag alag + city graph + repeat + daily/yearly -->
+    <section class="view" id="view-customerSheet">
+      <div class="sec-head"><h2>Customer Sheet</h2>
+        <span class="hint">Har customer ek ek karke — naam, number, sheher, poora pata alag alag</span></div>
       <div class="panel finder-panel" id="finderPanel" style="margin-bottom:16px">
         <h3 style="font-size:23px;margin-bottom:4px">Customer Search — Naam Ya Number Se</h3>
         <p class="note" style="margin:0 0 16px">Naam likho ya number ke aakhri digits, sheher aur book se bhi filter kar sakte ho.</p>
@@ -1537,52 +1633,6 @@ select:active,select:focus{
         </div>
         <div class="finder-results" id="finderResults"></div>
       </div>
-      <div id="dateFormatBanner"></div>
-      <div id="checkBanner"></div>
-      <p class="privacy-banner">🔒 Tumhara data device se bahar nahi jata — saari processing isi browser mein hoti hai, file kahin upload nahi hoti.</p>
-      <div class="winners" id="winners" aria-label="Top customer, book, city aur country"></div>
-      <div class="panel" style="margin-top:14px">
-        <h3 style="font-size:21px;margin-bottom:10px">Insights</h3>
-        <div id="insights"></div>
-        <div class="actions">
-          <button class="btn" id="shareSummaryBtn" type="button">Ek Tap Mein Summary Share Karo</button>
-          <button class="btn ghost small" id="shareImageBtn" type="button">Share Summary Image (Numbers Baghair)</button>
-          <button class="btn ghost small" id="copySummaryBtn" type="button">Summary Copy Karo</button>
-          <button class="btn ghost small" id="offlineBtn" type="button">Offline Copy Download</button>
-        </div>
-      </div>
-      <div class="sec-head" style="margin-top:26px"><h2>Har Hissa Alag Alag</h2>
-        <span class="hint">Top Customers, Top City, Top Books, Monthly aur Customer Sheet — har ek apni jagah</span></div>
-      <div class="summary-sections" id="summarySections"></div>
-      <p class="range-note" id="rangeNote"></p>
-      <div class="dropcard" style="margin-top:16px">
-        <div class="dropzone" id="dropzone">
-          <div class="big">Chat files yahan drop karo</div>
-          <p>TXT, ZIP aur VCF — <b>ek se zyada files ek saath</b> select ho sakti hain. Sab merge ho kar ek report banegi, duplicate dobara nahi gina jayega.</p>
-          <p style="margin:14px 0 4px"><button class="btn" id="pickBtn2" type="button">Files Select Karo</button>
-          <button class="btn ghost" id="sampleBtn" type="button">Sample Data Dekho</button></p>
-        </div>
-        <p class="privacy">Files ki list, VCF contacts aur date format ki detail sidebar ke <b>Uploaded Files</b> mein hai. VCF (WhatsApp wala <b>item1.TEL;waid=</b> format bhi) number ke saath naam jodne ke liye use hota hai — contact ka naam customer ke saath jud jata hai.</p>
-      </div>
-      <div class="panel" style="margin-top:16px">
-        <h3 style="font-size:21px;margin-bottom:10px">Filter Wala Hisaab</h3>
-        <p class="note" style="margin:0 0 12px">Sidebar mein search aur date range lagao — har list, winner card aur export usi filter se bane ga.</p>
-        <div class="range-result" id="rangeResult"></div>
-      </div>
-      <details class="panel" style="margin-top:16px">
-        <summary style="cursor:pointer;font-weight:800;font-size:18px">Hisaab Kaise Hota Hai</summary>
-        <div class="method" style="margin-top:14px">
-          <div><h3 style="font-size:17px;color:var(--gold2);margin-bottom:8px">Customer ki pehchan</h3><p style="color:var(--muted);font-size:13.5px;line-height:1.7;margin:0">Group mein orders ek hi banda post karta hai, customer khud group mein nahi hota. Pehchan order message ke <b>mobile number</b> se hoti hai, naam message se liya jata hai. Ek banda do number use kare to do customer gine jayenge — is liye “Client of the Year” ka pakka dawa nahi kiya jata.</p></div>
-          <div><h3 style="font-size:17px;color:var(--gold2);margin-bottom:8px">Sheher aur mulk</h3><p style="color:var(--muted);font-size:13.5px;line-height:1.7;margin:0">Pakistan ke <b>tamam zille aur chhote sheher</b> list mein hain, spelling farq ke saath (Nanakana, bahwalnagar, Muzaffar Garh, Rwp). Address mein <b>District/Tehsil/City label</b> ke baad wala naam seedha area ban jata hai. Mulk sirf <b>number code</b> se ya <b>address mein saaf likhe mulk</b> se gina jata hai — book ke naam ya address ke lafz (China Chowk, Qatar Chowk, UK Block) wala mulk country nahi banta. Sheher na mile to wajah saaf likhi ati hai.</p></div>
-          <div><h3 style="font-size:17px;color:var(--gold2);margin-bottom:8px">Order, amount, dates</h3><p style="color:var(--muted);font-size:13.5px;line-height:1.7;margin:0">Har message number, naam, address, sheher, mulk, book aur amount par parakha jata hai. Photo wala message aur sirf charges poochhna order nahi gina jata. Qeemat sirf wahi judti hai jo likhi ho — warna <b>“Amount likha nahi mila”</b>. Date <b>M/D/YY</b> (mahina pehle) parhi jati hai.</p></div>
-        </div>
-      </details>
-    </section>
-
-    <!-- CUSTOMER SHEET: har customer ka shehar, pata, number alag alag + city graph + repeat + daily/yearly -->
-    <section class="view" id="view-customerSheet">
-      <div class="sec-head"><h2>Customer Sheet</h2>
-        <span class="hint">Har customer ek ek karke — naam, number, sheher, poora pata alag alag</span></div>
       <div class="panel" style="margin-bottom:16px">
         <div class="minis" id="sheetMinis"></div>
         <div class="actions" style="margin-top:0">
@@ -1591,10 +1641,6 @@ select:active,select:focus{
           <button class="btn ghost small" id="sheetLabelsBtn" type="button">Address Labels Dekho</button>
         </div>
         <p class="note">Number yahan hifazat ke liye masked hai — <b>poora number sirf Address Labels par</b> ata hai, parcel par chipkane ke liye. Sheher Pakistan ke tamam zilon aur chhote shehron ki list se pehchana jata hai; jo confirm na ho, us ki wajah saaf likhi ati hai.</p>
-      </div>
-      <div class="panel" style="margin-bottom:16px">
-        <h3 style="font-size:21px;margin-bottom:6px">Sab Se Zyada Orders Kis Sheher Se — Graph</h3>
-        <div id="sheetCityGraph"></div>
       </div>
       <div class="panel" style="margin-bottom:16px">
         <h3 style="font-size:21px;margin-bottom:6px">Repeat Customers — Alag Se</h3>
@@ -1609,16 +1655,6 @@ select:active,select:focus{
       <div class="panel" style="margin-bottom:16px">
         <h3 style="font-size:21px;margin-bottom:6px">Har Customer — Poori Sheet</h3>
         <div id="sheetCustomers"></div>
-      </div>
-      <div class="report-2col">
-        <div class="panel">
-          <h3 style="font-size:21px;margin-bottom:6px">Daily Orders</h3>
-          <div id="sheetDaily"></div>
-        </div>
-        <div class="panel">
-          <h3 style="font-size:21px;margin-bottom:6px">Saal Bhar Ka Data — Yearly</h3>
-          <div id="sheetYearly"></div>
-        </div>
       </div>
     </section>
 
@@ -1695,6 +1731,10 @@ select:active,select:focus{
       <div class="sec-head"><h2>Top City</h2>
         <span class="hint">Tamam zille aur chhote sheher — English, Roman Urdu, Urdu script, spelling farq</span></div>
       <div class="panel" style="margin-bottom:16px">
+        <h3 style="font-size:21px;margin-bottom:6px">Sab Se Zyada Orders Kis Sheher Se — Graph</h3>
+        <div id="sheetCityGraph"></div>
+      </div>
+      <div class="panel" style="margin-bottom:16px">
         <h3 style="font-size:21px;margin-bottom:6px">Sheher Wise Top Book</h3>
         <p class="note" style="margin:0 0 12px">Har bare sheher mein sab se zyada kaun si book bikti hai, ye yahan alag saaf dikhega.</p>
         <div id="cityTopBook"></div>
@@ -1746,11 +1786,20 @@ select:active,select:focus{
         <p class="note" style="margin:0 0 14px">Din chuno, us din ke har order ka naam, address, sheher, number aur book alag alag fields mein dikhega.</p>
         <div id="dailyDetail"></div>
         <div id="dailyRows" style="margin-top:18px"></div>
+      <div class="panel" style="margin-top:16px">
+<div class="panel">
+          <h3 style="font-size:21px;margin-bottom:6px">Daily Orders</h3>
+          <div id="sheetDaily"></div>
+        </div>
       </div>
       <div class="panel time-panel" id="time-weekly" hidden><div id="weeklyRows"></div></div>
       <div class="panel time-panel" id="time-monthly" hidden><div id="monthlyRows"></div>
         <div class="actions"><button class="btn small" type="button" data-goto="monthly">Har Mahina Alag Dekho — Mahina Chun Kar Poori Stats</button></div></div>
-      <div class="panel time-panel" id="time-yearly" hidden><div id="yearlyRows"></div></div>
+      <div class="panel time-panel" id="time-yearly" hidden><div id="yearlyRows"></div>      <div class="panel" style="margin-top:16px">
+          <h3 style="font-size:21px;margin-bottom:6px">Saal Bhar Ka Data — Yearly</h3>
+          <div id="sheetYearly"></div>
+        </div>
+</div>
     </section>
 
     <!-- ORDERS -->
@@ -1821,6 +1870,15 @@ select:active,select:focus{
     <section class="view" id="view-files">
       <div class="sec-head"><h2>Uploaded Files</h2>
         <span class="hint">VCF sirf number ke saath naam jodne ke liye hai</span></div>
+      <div class="dropcard" style="margin-top:16px">
+        <div class="dropzone" id="dropzone">
+          <div class="big">Chat files yahan drop karo</div>
+          <p>TXT, ZIP aur VCF — <b>ek se zyada files ek saath</b> select ho sakti hain. Sab merge ho kar ek report banegi, duplicate dobara nahi gina jayega.</p>
+          <p style="margin:14px 0 4px"><button class="btn" id="pickBtn2" type="button">Files Select Karo</button>
+          <button class="btn ghost" id="sampleBtn" type="button">Sample Data Dekho</button></p>
+        </div>
+        <p class="privacy">Files ki list, VCF contacts aur date format ki detail sidebar ke <b>Uploaded Files</b> mein hai. VCF (WhatsApp wala <b>item1.TEL;waid=</b> format bhi) number ke saath naam jodne ke liye use hota hai — contact ka naam customer ke saath jud jata hai.</p>
+      </div>
       <div class="panel">
         <p class="privacy-banner">🔒 Data device se bahar nahi jata — processing browser mein hoti hai.</p>
         <div id="filesInfo"></div>
@@ -1860,11 +1918,56 @@ select:active,select:focus{
       <div class="panel">
         <p class="note" style="margin:0">Excel file asal <b>.xlsx</b> format mein banti hai — phone par <b>Microsoft Excel, Google Sheets ya WPS Office</b> se khulegi. PDF button dabate hi halki <b>.pdf file foran download</b> hogi, print view nahi khulega — Urdu naam bhi saaf ayenge. PDF mein har section ke top 50 hain; poori Full List Excel mein hai.</p>
       </div>
+
+      <div class="sec-head" style="margin-top:26px"><h2>Complete Summary — Har Hissa Alag</h2></div>
+      <div class="quick-actions">
+        <button class="btn" id="homeExcelBtn" type="button">Excel Download</button>
+        <button class="btn ghost" type="button" data-goto="monthly">Monthly</button>
+        <button class="btn ghost" type="button" data-goto="customerSheet">Customer Sheet</button>
+        <button class="btn ghost" type="button" data-goto="labels">Address Labels</button>
+        <button class="btn ghost" id="homePdfBtn" type="button">PDF Summary Download</button>
+      </div>
+      <div class="panel" style="margin-bottom:16px">
+        <h3 style="font-size:23px;margin-bottom:4px">Sab Kuch Ek Tap Mein</h3>
+        <p class="note" style="margin:0 0 16px">Kuch chhupa nahi hai. Bare button par tap karo, wahi hissa khul jayega.</p>
+        <div class="quick-grid" id="quickGrid"></div>
+      </div>
+      <div id="dateFormatBanner"></div>
+      <div id="checkBanner"></div>
+      <p class="privacy-banner">🔒 Tumhara data device se bahar nahi jata — saari processing isi browser mein hoti hai, file kahin upload nahi hoti.</p>
+      <div class="winners" id="winners" aria-label="Top customer, book, city aur country"></div>
+      <div class="panel" style="margin-top:14px">
+        <h3 style="font-size:21px;margin-bottom:10px">Insights</h3>
+        <div id="insights"></div>
+        <div class="actions">
+          <button class="btn" id="shareSummaryBtn" type="button">Ek Tap Mein Summary Share Karo</button>
+          <button class="btn ghost small" id="shareImageBtn" type="button">Share Summary Image (Numbers Baghair)</button>
+          <button class="btn ghost small" id="copySummaryBtn" type="button">Summary Copy Karo</button>
+          <button class="btn ghost small" id="offlineBtn" type="button">Offline Copy Download</button>
+        </div>
+      </div>
+      <div class="sec-head" style="margin-top:26px"><h2>Har Hissa Alag Alag</h2>
+        <span class="hint">Top Customers, Top City, Top Books, Monthly aur Customer Sheet — har ek apni jagah</span></div>
+      <div class="summary-sections" id="summarySections"></div>
+      <p class="range-note" id="rangeNote"></p>
+      <div class="panel" style="margin-top:16px">
+        <h3 style="font-size:21px;margin-bottom:10px">Filter Wala Hisaab</h3>
+        <p class="note" style="margin:0 0 12px">Sidebar mein search aur date range lagao — har list, winner card aur export usi filter se bane ga.</p>
+        <div class="range-result" id="rangeResult"></div>
+      </div>
+      <details class="panel" style="margin-top:16px">
+        <summary style="cursor:pointer;font-weight:800;font-size:18px">Hisaab Kaise Hota Hai</summary>
+        <div class="method" style="margin-top:14px">
+          <div><h3 style="font-size:17px;color:var(--gold2);margin-bottom:8px">Customer ki pehchan</h3><p style="color:var(--muted);font-size:13.5px;line-height:1.7;margin:0">Group mein orders ek hi banda post karta hai, customer khud group mein nahi hota. Pehchan order message ke <b>mobile number</b> se hoti hai, naam message se liya jata hai. Ek banda do number use kare to do customer gine jayenge — is liye “Client of the Year” ka pakka dawa nahi kiya jata.</p></div>
+          <div><h3 style="font-size:17px;color:var(--gold2);margin-bottom:8px">Sheher aur mulk</h3><p style="color:var(--muted);font-size:13.5px;line-height:1.7;margin:0">Pakistan ke <b>tamam zille aur chhote sheher</b> list mein hain, spelling farq ke saath (Nanakana, bahwalnagar, Muzaffar Garh, Rwp). Address mein <b>District/Tehsil/City label</b> ke baad wala naam seedha area ban jata hai. Mulk sirf <b>number code</b> se ya <b>address mein saaf likhe mulk</b> se gina jata hai — book ke naam ya address ke lafz (China Chowk, Qatar Chowk, UK Block) wala mulk country nahi banta. Sheher na mile to wajah saaf likhi ati hai.</p></div>
+          <div><h3 style="font-size:17px;color:var(--gold2);margin-bottom:8px">Order, amount, dates</h3><p style="color:var(--muted);font-size:13.5px;line-height:1.7;margin:0">Har message number, naam, address, sheher, mulk, book aur amount par parakha jata hai. Photo wala message aur sirf charges poochhna order nahi gina jata. Qeemat sirf wahi judti hai jo likhi ho — warna <b>“Amount likha nahi mila”</b>. Date <b>M/D/YY</b> (mahina pehle) parhi jati hai.</p></div>
+        </div>
+      </details>
     </section>
 
     <!-- PRINT -->
     <section class="view" id="view-print">
-      <div class="sec-head"><h2>Top Customers Form — Print</h2>
+      <div class="sec-head"><h2>PDF Summary</h2>
         <span class="hint">PDF chahiye to neeche wala button dabao — asal .pdf file download hogi</span></div>
       <div class="actions" style="margin:0 0 18px">
         <button class="btn" id="printPdfBtn" type="button">PDF Summary Download (.pdf)</button>
@@ -6132,7 +6235,10 @@ function showView(v,fromBack){
   window.scrollTo({top:0,behavior:"smooth"});
 }
 document.querySelectorAll(".side-nav button").forEach(function(b){
-  b.addEventListener("click",function(){ showView(b.getAttribute("data-view")); });
+  b.addEventListener("click",function(){
+    var v=b.getAttribute("data-view"); showView(v);
+    if(v==="time"){ var d=document.querySelector('[data-time-tab="daily"]'); if(d) d.click(); }
+  });
 });
 $("backBtn").addEventListener("click",function(){
   var prev=state.viewHistory.pop();
@@ -6151,6 +6257,16 @@ $("menuBtn").addEventListener("click",function(){
 $("backdrop").addEventListener("click",function(){
   $("sidebar").classList.remove("open"); $("backdrop").hidden=true;
   $("menuBtn").setAttribute("aria-expanded","false");
+});
+$("sidebarClose").addEventListener("click",function(){
+  $("sidebar").classList.remove("open"); $("backdrop").hidden=true;
+  $("menuBtn").setAttribute("aria-expanded","false");
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&$("sidebar").classList.contains("open")){
+    $("sidebar").classList.remove("open"); $("backdrop").hidden=true;
+    $("menuBtn").setAttribute("aria-expanded","false");
+  }
 });
 /* Dropdown: band / Top 10 / saari list */
 document.addEventListener("click",function(e){
@@ -6252,7 +6368,7 @@ document.addEventListener("click",function(e){
   }
   var st=e.target.closest?e.target.closest("[data-scroll-target]"):null;
   if(st){
-    showView("overview");
+    showView("customerSheet");
     setTimeout(function(){
       var el=$(st.getAttribute("data-scroll-target"));
       if(el){ el.scrollIntoView({behavior:"smooth",block:"start"});
