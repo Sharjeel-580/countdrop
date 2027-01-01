@@ -275,6 +275,46 @@ body.modal-open{position:fixed;left:0;right:0;width:100%}
   .modal-head h3{font-size:23px}
   .modal-body{padding:14px 18px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 }
+/* ---------- Customer Sheet: har customer ek saaf row, har cheez alag field ---------- */
+.sheet-grid{display:grid;gap:14px}
+.report-2col{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.cust-row{border:1px solid rgba(201,164,92,.22);background:rgba(4,24,15,.35);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.cust-row.repeat{border-color:var(--gold);background:linear-gradient(165deg,rgba(201,164,92,.14),rgba(4,24,15,.35))}
+.cust-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.cust-top .rank{font-size:20px}
+.cust-top .who{font-weight:800;font-size:17px}
+.cust-fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 16px}
+.cust-fields .f{min-width:0}
+.cust-fields .f.wide{grid-column:span 2}
+.cust-fields .fl{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.cust-fields .fv{font-size:14.5px;font-weight:700;color:var(--cream);line-height:1.5;word-break:break-word;margin-top:2px}
+.cust-fields .fv.dim{color:var(--dim);font-weight:600}
+.graph-row{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:9px 6px;border-bottom:1px solid rgba(201,164,92,.12)}
+.graph-row:last-child{border-bottom:0}
+.graph-row .gbar{height:14px;background:rgba(201,164,92,.14);border-radius:99px;overflow:hidden;margin-top:6px}
+.graph-row .gbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:99px}
+.graph-row.first .main{font-size:19px;font-weight:800;color:var(--gold2)}
+/* ---------- Address Labels: parcel par chipkane ke liye, kaatne wali dashed line ---------- */
+.labels-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.addr-label{border:1.6px dashed rgba(201,164,92,.75);border-radius:10px;padding:16px 18px;background:rgba(4,24,15,.4);break-inside:avoid;page-break-inside:avoid}
+.addr-label .al-name{font-size:20px;font-weight:800;color:var(--cream);line-height:1.25;word-break:break-word}
+.addr-label .al-addr{font-size:15.5px;line-height:1.55;color:var(--cream);margin-top:6px;word-break:break-word}
+.addr-label .al-city{font-size:17px;font-weight:800;color:var(--gold2);margin-top:4px}
+.addr-label .al-phone{font-size:21px;font-weight:800;letter-spacing:.03em;color:var(--cream);margin-top:8px}
+.addr-label .al-meta{font-size:12px;color:var(--muted);margin-top:8px;border-top:1px solid rgba(201,164,92,.25);padding-top:7px;line-height:1.5}
+.label-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:16px}
+.label-controls label{font-size:12.5px;font-weight:800;color:var(--muted);display:grid;gap:6px}
+.label-controls select{background:rgba(4,24,15,.55);border:1px solid var(--line);border-radius:10px;color:var(--cream);padding:9px 12px}
+/* ---------- Monthly: har mahina alag, click par usi ki stats ---------- */
+.month-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.month-btn{text-align:left;background:rgba(4,24,15,.45);border:1px solid var(--line);border-radius:14px;padding:13px 15px;color:var(--cream)}
+.month-btn:hover{background:rgba(201,164,92,.1)}
+.month-btn.active{background:rgba(201,164,92,.2);border-color:var(--gold);color:var(--gold2)}
+.month-btn .ml{font-weight:800;font-size:16px}
+.month-btn .mc{font-family:Marcellus,serif;font-size:24px;color:var(--gold2);line-height:1.15;margin-top:3px}
+.month-btn .ms{font-size:12px;color:var(--muted);font-weight:700;line-height:1.5}
+@media(max-width:900px){.report-2col{grid-template-columns:1fr}.cust-fields{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.labels-grid{grid-template-columns:1fr}.cust-fields .f.wide{grid-column:span 2}}
 .toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:#0e3b2a;border:1px solid var(--gold);color:var(--cream);padding:12px 20px;border-radius:12px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:92vw;text-align:center}
 .toast.on{opacity:1;transform:translateX(-50%)}
 @media(max-width:900px){
@@ -299,6 +339,18 @@ body.modal-open{position:fixed;left:0;right:0;width:100%}
   #view-print{display:block!important}
   #view-print .sec-head,#view-print .actions{display:none!important}
   .bottom-bar{display:none!important}
+  /* Address Labels print: sirf labels, safed page, 2 column, kaat kar chipkao */
+  body[data-print="labels"] #view-print{display:none!important}
+  body[data-print="labels"] #view-labels{display:block!important}
+  body[data-print="labels"] .topbar,body[data-print="labels"] .sidebar{display:none!important}
+  #view-labels .sec-head,#view-labels .no-print{display:none!important}
+  #view-labels{page:labels}
+  .labels-grid{grid-template-columns:1fr 1fr;gap:8mm}
+  .addr-label{background:#fff;border:1.4px dashed #555;color:#000;padding:5mm 6mm}
+  .addr-label .al-name,.addr-label .al-addr,.addr-label .al-phone{color:#000}
+  .addr-label .al-city{color:#000}
+  .addr-label .al-meta{color:#444;border-top:1px solid #bbb}
+  @page labels{size:A4 portrait;margin:10mm}
   #printComplete h3{color:#14231b}
   #printComplete h4{color:#8a6d2f}
   #printComplete th{background:#0a2f22;color:#fff}
@@ -347,10 +399,13 @@ body.modal-open{position:fixed;left:0;right:0;width:100%}
     </div>
     <nav class="side-nav">
       <button type="button" data-view="overview" class="active">Overview</button>
+      <button type="button" data-view="customerSheet">Customer Sheet <span class="badge" id="navSheet"></span></button>
+      <button type="button" data-view="labels">Address Labels</button>
       <button type="button" data-view="repeatCustomers">★ Top Customers <span class="badge" id="navRepeat"></span></button>
       <button type="button" data-view="areas">★ Top City <span class="badge" id="navAreas"></span></button>
       <button type="button" data-view="repeatBooks">★ Top Books <span class="badge" id="navBooks"></span></button>
       <button type="button" data-view="country">Country <span class="badge" id="navCountry"></span></button>
+      <button type="button" data-view="monthly">Monthly — Har Mahina Alag <span class="badge" id="navMonthly"></span></button>
       <button type="button" data-view="time">Time — Daily · Weekly · Monthly · Yearly</button>
       <button type="button" data-view="orders">All Orders <span class="badge" id="navOrders"></span></button>
       <button type="button" data-view="unclear">Unclear Orders <span class="badge" id="navUnclear"></span></button>
@@ -410,6 +465,65 @@ body.modal-open{position:fixed;left:0;right:0;width:100%}
       </details>
     </section>
 
+    <!-- CUSTOMER SHEET: har customer ka shehar, pata, number alag alag + city graph + repeat + daily/yearly -->
+    <section class="view" id="view-customerSheet">
+      <div class="sec-head"><h2>Customer Sheet</h2>
+        <span class="hint">Har customer ek ek karke — naam, number, sheher, poora pata alag alag</span></div>
+      <div class="panel" style="margin-bottom:16px">
+        <div class="minis" id="sheetMinis"></div>
+        <div class="actions" style="margin-top:0">
+          <button class="btn small" id="sheetExcelBtn" type="button">Excel Sheet Download</button>
+          <button class="btn ghost small" type="button" data-goto="monthly">Monthly — Har Mahina Alag</button>
+          <button class="btn ghost small" id="sheetLabelsBtn" type="button">Address Labels Dekho</button>
+        </div>
+        <p class="note">Number yahan hifazat ke liye masked hai — <b>poora number sirf Address Labels par</b> ata hai, parcel par chipkane ke liye. Sheher Pakistan ke tamam zilon aur chhote shehron ki list se pehchana jata hai; jo confirm na ho, us ki wajah saaf likhi ati hai.</p>
+      </div>
+      <div class="panel" style="margin-bottom:16px">
+        <h3 style="font-size:20px;color:var(--gold2);margin-bottom:6px">Sab Se Zyada Orders Kis Sheher Se — Graph</h3>
+        <div id="sheetCityGraph"></div>
+      </div>
+      <div class="panel" style="margin-bottom:16px">
+        <h3 style="font-size:20px;color:var(--gold2);margin-bottom:6px">Repeat Customers — Alag Se</h3>
+        <p class="note" style="margin:0 0 12px">Jis bande ke 2 ya zyada orders hain, wo yahan alag nazar ayega — REPEAT badge ke saath.</p>
+        <div id="sheetRepeat"></div>
+      </div>
+      <div class="panel" style="margin-bottom:16px">
+        <h3 style="font-size:20px;color:var(--gold2);margin-bottom:6px">Har Customer — Poori Sheet</h3>
+        <div id="sheetCustomers"></div>
+      </div>
+      <div class="report-2col">
+        <div class="panel">
+          <h3 style="font-size:20px;color:var(--gold2);margin-bottom:6px">Daily Orders</h3>
+          <div id="sheetDaily"></div>
+        </div>
+        <div class="panel">
+          <h3 style="font-size:20px;color:var(--gold2);margin-bottom:6px">Saal Bhar Ka Data — Yearly</h3>
+          <div id="sheetYearly"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADDRESS LABELS -->
+    <section class="view" id="view-labels">
+      <div class="sec-head"><h2>Address Labels</h2>
+        <span class="hint">Print karke kaato, parcel par chipkao</span></div>
+      <div class="panel no-print" style="margin-bottom:16px">
+        <div class="label-controls">
+          <label>Labels kis ke banein?
+            <select id="labelScope">
+              <option value="customer">Har customer — ek label (aakhri pata)</option>
+              <option value="repeat">Sirf repeat customers (2+ orders)</option>
+              <option value="orders">Har pakka order — ek label</option>
+            </select>
+          </label>
+          <button class="btn ghost small" id="labelsSheetBtn" type="button">Customer Sheet Par Wapas</button>
+        </div>
+        <p class="note" id="labelsNote" style="margin:0"></p>
+        <p class="note">Print karne ke liye browser ke menu se <b>Print</b> chuno — page par sirf labels ayenge, ek A4 page par kai labels saaf tarteeb mein, dashed line se kaat kar chipka sakte ho. <b>Poora phone number sirf in labels par hai</b>, baaki har jagah masked rehta hai.</p>
+      </div>
+      <div class="labels-grid" id="labelsGrid"></div>
+    </section>
+
     <!-- REPEAT CUSTOMERS -->
     <section class="view" id="view-repeatCustomers">
       <div class="sec-head"><h2>Top Customers</h2>
@@ -456,6 +570,21 @@ body.modal-open{position:fixed;left:0;right:0;width:100%}
       </div>
     </section>
 
+    <!-- MONTHLY: har mahina alag alag -->
+    <section class="view" id="view-monthly">
+      <div class="sec-head"><h2>Monthly — Har Mahina Alag</h2>
+        <span class="hint">Mahina chuno, usi mahine ki poori stats aa jayegi</span></div>
+      <div class="panel" style="margin-bottom:16px">
+        <h3 style="font-size:20px;color:var(--gold2);margin-bottom:6px">Mahinon Ki List</h3>
+        <p class="note" style="margin:0 0 14px">Jis mahine par click karo ge, neeche sirf usi mahine ke orders, top customers, top city, top books, repeat customers aur daily orders dikhenge. Excel mein bhi <b>Monthly Summary</b> aur <b>har mahine ki alag sheet</b> banti hai.</p>
+        <div id="monthList"></div>
+        <div class="actions">
+          <button class="btn small" id="monthlyExcelBtn" type="button">Excel — Monthly (Har Mahina Alag Sheet)</button>
+        </div>
+      </div>
+      <div id="monthDetail"></div>
+    </section>
+
     <!-- TIME TABS -->
     <section class="view" id="view-time">
       <div class="sec-head"><h2>Time</h2><span class="hint">Daily · Weekly · Monthly · Yearly — tabs mein</span></div>
@@ -467,7 +596,8 @@ body.modal-open{position:fixed;left:0;right:0;width:100%}
       </div>
       <div class="panel time-panel" id="time-daily"><div id="dailyRows"></div></div>
       <div class="panel time-panel" id="time-weekly" hidden><div id="weeklyRows"></div></div>
-      <div class="panel time-panel" id="time-monthly" hidden><div id="monthlyRows"></div></div>
+      <div class="panel time-panel" id="time-monthly" hidden><div id="monthlyRows"></div>
+        <div class="actions"><button class="btn small" type="button" data-goto="monthly">Har Mahina Alag Dekho — Mahina Chun Kar Poori Stats</button></div></div>
       <div class="panel time-panel" id="time-yearly" hidden><div id="yearlyRows"></div></div>
     </section>
 
@@ -496,6 +626,7 @@ body.modal-open{position:fixed;left:0;right:0;width:100%}
             <label>Book<input id="manualBook" placeholder="Book ka naam"></label>
             <label>City<input id="manualCity" placeholder="Sheher"></label>
             <label>Country<input id="manualCountry" placeholder="Pakistan"></label>
+            <label>Poora Pata (Address)<input id="manualAddress" placeholder="House, Street, Area…"></label>
             <label>Amount (Rs)<input id="manualAmount" inputmode="numeric" placeholder="1500"></label>
           </div>
           <button class="btn small" id="manualAddBtn" type="button">Manual Order Save Karo</button>
@@ -593,15 +724,18 @@ body.modal-open{position:fixed;left:0;right:0;width:100%}
       <button class="modal-close" id="downloadCloseX" type="button" aria-label="Popup band karo">×</button>
     </div>
     <div class="modal-body" id="downloadModalBody">
-      <p>Ek hi file mein saara hisaab: <b>Summary, Top Customers, Top City, Top Books</b>, har customer ki poori history, Country, Daily, Weekly, Monthly, Yearly aur har order ki poori detail — date, naam, masked number, book, city, country, amount, pakka/mumkin/review aur kyun gina.</p>
+      <p>Ek hi file mein saara hisaab: <b>Summary, Top Customers, Top City, Top Books</b>, <b>Customer Sheet</b> (har customer ka shehar, poora pata aur masked number alag alag), har customer ki poori history, Country, Daily, Weekly, Monthly, Yearly aur har order ki poori detail — date, naam, masked number, book, city, country, amount, pakka/mumkin/review aur kyun gina.</p>
       <p><b>Excel ya PDF? Aur kitna save karna hai — sirf Top 10 ya Full List (har minor detail ke saath)?</b></p>
+      <p>Excel file asal <b>.xlsx</b> format mein banti hai — phone par <b>Microsoft Excel, Google Sheets ya WPS Office</b> se khulegi. Har sheet mein column ki chauraai, freeze panes aur print setting pehle se set hai.</p>
       <div class="modal-actions">
-        <button class="btn" id="excelFullBtn" type="button">Excel — Complete Summary</button>
+        <button class="btn" id="excelFullBtn" type="button">Excel — Complete Summary (.xlsx)</button>
+        <button class="btn" id="excelMonthlyBtn" type="button">Excel — Monthly, Har Mahina Alag Sheet (.xlsx)</button>
         <button class="btn" id="pdfFullBtn" type="button">PDF — Complete Summary</button>
         <button class="btn ghost" id="excelTopBtn" type="button">Excel — Top 10 Only</button>
         <button class="btn ghost" id="pdfTopBtn" type="button">PDF — Top 10 Only</button>
         <button class="btn ghost" id="csvFullBtn" type="button">CSV — Full Lists (Orders)</button>
         <button class="btn ghost" id="printFormBtn" type="button">Top Customers Form</button>
+        <button class="btn" id="labelsBtn" type="button">Address Labels Dekho</button>
         <button class="btn ghost" id="downloadCloseBtn" type="button">Band Karo</button>
       </div>
     </div>
@@ -980,6 +1114,13 @@ function isClearPlaceSegment(text, place){
 }
 function findCityMatch(text, opts){
   opts=opts||{};
+  /* Province ke naam sheher nahi: "Peshawar, Khyber Pakhtunkhwa" mein
+     sheher Peshawar hai — Khyber (zila) province ke naam se nahi banna chahiye */
+  text=String(text||"")
+    .replace(/\bkhyber\s+pakhtunkhwa\b/gi," ")
+    .replace(/خیبر\s+پختونخوا/g," ")
+    .replace(/\bgilgit[-\s]baltistan\b/gi," ")
+    .replace(/\bislamabad\s+capital\s+territory\b/gi,"Islamabad");
   var hits=sortedHits(tokenMatches(text,CITY_MAP).concat(
     urduMatches(text,CITY_URDU).map(function(h){ return {value:{city:h.value,country:"Pakistan"},at:h.at,len:h.len,words:1}; })));
   for(var i=0;i<hits.length;i++){
@@ -1476,6 +1617,37 @@ function addressTextFromLines(lines, book){
   return out.join("\n");
 }
 
+/* Poora pata alag nikaalo: book/naam/number/amount wali lines hata kar
+   sirf address wali lines rakho, taake sheet aur label par saaf pata aye. */
+function cleanAddress(addrText, custName, book){
+  var seen={}, out=[];
+  String(addrText||"").split("\n").forEach(function(raw){
+    var l=stripMd(cleanLine(raw));
+    if(!l) return;
+    var lv=labelValue(l,/^(?:address|pata|location|پتہ)\s*[:\-]\s*(.+)$/i);
+    if(lv!==null) l=lv;
+    if(/^(mobile|phone|contact|number|whatsapp|tel|call)\b/i.test(l)) return;
+    if(extractPhones(l).length && l.replace(/[\d+\s().\-]/g,"").length<=3) return;
+    if(book && l.indexOf(book)>-1){
+      var rest=l.split(book).join(" ").replace(/(?:rs\.?|pkr)\s*[\d,]+/gi," ")
+        .replace(/^[\s,;:\-–—]+/,"").replace(/[\s,;:\-–—]+$/,"").trim();
+      if(!rest || !ADDRESS_WORDS.test(rest)) return;
+      l=rest;
+    }
+    if(/(?:rs\.?|pkr|rupees?)\s*[\d,]+/i.test(l) && !ADDRESS_WORDS.test(l)) return;
+    if(/^(rs\.?|pkr|amount|price|qeemat|total|delivery charges?)\b/i.test(l) &&
+       !ADDRESS_WORDS.test(l)) return;
+    if(/^(assalamualaikum|assalam o alaikum|aoa|hello|hi|done|confirmed|cancel|shukria|thanks|order|book|kitab)\b/i.test(l) &&
+       l.split(/\s+/).length<=4 && !ADDRESS_WORDS.test(l)) return;
+    if(custName && custName!=="Naam nahi mila" && squash(l)===squash(custName)) return;
+    if(book && squash(l)===squash(book)) return;
+    var k=l.toLowerCase();
+    if(seen[k]) return; seen[k]=1;
+    out.push(l);
+  });
+  return out.join(", ")||null;
+}
+
 /* ---------- Order detection (context-based scoring) ---------- */
 function analyzeMessages(msgs, contacts){
   var orders=[], doneCount=0, mediaCount=0, seenMsg={}, dupMsgs=0, ignored=0;
@@ -1624,6 +1796,7 @@ function analyzeMessages(msgs, contacts){
       phone:phones.length?phones[0].norm:null,
       country:country, countrySource:countrySource, phoneCountry:phoneCountry,
       name:nameInfo.name, nameSource:nameInfo.source,
+      address:cleanAddress(addrText,nameInfo.name,book),
       book:book, city:city, citySource:citySource, cityReason:cityReason,
       province:province, area:area,
       amount:amount, done:isDone
@@ -1661,7 +1834,8 @@ var state={ files:[], orders:[], done:0, media:0, duplicates:0, totalMessages:0,
             showLimit:60, from:null, to:null, open:{}, view:'overview', timeTab:'daily',
             corrections:{}, dupOk:{}, globalQuery:'', globalFrom:'', globalTo:'',
             dateFormatChoice:null, dateInfo:null, ignored:0, detailBack:'overview',
-            statuses:{}, manualOrders:[], bookCorrections:{}, customBooks:[], undoStack:[] };
+            statuses:{}, manualOrders:[], bookCorrections:{}, customBooks:[], undoStack:[],
+            labelScope:'customer', selectedMonth:null };
 var fileSeq=0;
 
 function orderKey(o){ return o._key||(o.date.getTime()+"|"+(o.phone||"")+"|"+o.text.toLowerCase().replace(/\s+/g," ").slice(0,140)); }
@@ -1740,6 +1914,7 @@ function applyCorrection(o){
   if(c.country){ copy.country=c.country; copy.countrySource="user correction"; }
   if(c.amount) copy.amount=c.amount;
   if(c.phone) copy.phone=c.phone;
+  if(c.address) copy.address=c.address;
   return copy;
 }
 function stats(){
@@ -1749,9 +1924,13 @@ function stats(){
   var filtered=state.orders.concat(state.manualOrders).map(applyCorrection).filter(function(o){
     if(gf&&o.date<gf) return false;
     if(gt&&o.date>gt) return false;
-    if(q&&(o.name+" "+(o.book||"")+" "+(o.city||"")+" "+(o.country||"")+" "+(o.phone||"")).toLowerCase().indexOf(q)<0) return false;
+    if(q&&(o.name+" "+(o.book||"")+" "+(o.city||"")+" "+(o.address||"")+" "+(o.country||"")+" "+(o.phone||"")).toLowerCase().indexOf(q)<0) return false;
     return true;
   });
+  return statsFrom(filtered);
+}
+/* Kisi bhi orders ki list ki poori stats — kul report bhi isi se, har mahina bhi isi se */
+function statsFrom(filtered){
   var live=filtered.filter(function(o){ return effCls(o)!=="reject"; });
   var cancelled=live.filter(function(o){ return effCls(o)==="cancelled"; });
   var pakka=live.filter(function(o){ return effCls(o)==="pakka"; });
@@ -1764,7 +1943,13 @@ function stats(){
         name:cleanCustomerName(mostCommon(items.map(function(o){return o.name!=="Naam nahi mila"?o.name:null;})))||"Naam nahi mila",
         city:mostCommon(items.map(function(o){return o.city;})),
         cityReason:mostCommon(items.map(function(o){return o.cityReason;})),
-        country:items[0].country,
+        address:(function(){ for(var i=items.length-1;i>=0;i--){ if(items[i].address) return items[i].address; } return null; })(),
+        province:mostCommon(items.map(function(o){return o.province;})),
+        amountTotal:items.reduce(function(sum,o){return sum+(o.amount||0);},0),
+        bookTitles:groupBy(items.filter(function(o){return o.book;}),function(o){return bookGroupKey(o.book);})
+          .map(function(g){return {title:mostCommon(g.items.map(function(o){return o.book;})),orders:g.items.length};})
+          .sort(function(a,b){return b.orders-a.orders;}),
+        country:mostCommon(items.map(function(o){return o.country;}))||items[0].country,
         books:groupBy(items.filter(function(o){return o.book;}),function(o){return bookKey(o.book);}).length,
         first:items[0].date, last:items[items.length-1].date };
     }).sort(function(a,b){ return b.orders-a.orders || b.last-a.last; });
@@ -1814,6 +1999,20 @@ function stats(){
     cities:cities,provinces:provinces,areas:areas,countries:countries,
     amountTotal:amountFound.reduce(function(s,o){return s+o.amount;},0),
     amountFound:amountFound.length, amountMissing:pakka.length-amountFound.length };
+}
+
+/* ---------- Monthly: har mahina alag alag ---------- */
+function monthKeyOf(o){ return o.date.getFullYear()+"-"+o.date.getMonth(); }
+function monthLabel(key){
+  var p=String(key).split("-");
+  return MONTHS[+p[1]]+" "+p[0];
+}
+function monthsList(s){
+  return groupBy(s.live,monthKeyOf).map(function(g){
+    var p=g.key.split("-");
+    return { key:g.key, label:monthLabel(g.key),
+      sort:(+p[0])*12+(+p[1]), orders:g.items, stats:statsFrom(g.items) };
+  }).sort(function(a,b){ return b.sort-a.sort; });
 }
 
 function rowHTML(rank,main,meta,count,total,extra,first){
@@ -1902,6 +2101,8 @@ function renderAll(){
   renderBanners(s,checkCount); renderInsights(s); renderCustomerExtras(s); renderBookTools(s); renderCoPurchased(s); renderUnclear(s); renderDuplicates(s);
   renderQuality(s); renderFilesInfo(s);
   renderCountries(s); renderPeriods(s); renderRange(s); renderOrders(s); renderForm(s);
+  renderCustomerSheet(s); renderLabels(s); renderMonthly(s);
+  $("navSheet").textContent=s.customers.length?fmt(s.customers.length):"";
 }
 
 function renderFiles(){
@@ -2053,6 +2254,194 @@ function renderPeriods(s){
     periodRows(sliceList("monthly",g.monthly),total),"Data nahi hai.");
   $("yearlyRows").innerHTML=dropdownHTML("yearly","Yearly List",g.yearly.length,
     periodRows(sliceList("yearly",g.yearly),total),"Data nahi hai.");
+}
+
+/* ---------- Customer Sheet + Address Labels ---------- */
+function customerSheetRow(c,i){
+  var books=c.bookTitles.slice(0,3).map(function(b){
+    return esc(b.title)+(b.orders>1?" ×"+b.orders:""); }).join(", ")+
+    (c.bookTitles.length>3?" +"+(c.bookTitles.length-3)+" aur":"");
+  function field(label,value,cls){
+    return '<div class="f'+(cls?" "+cls:"")+'"><div class="fl">'+label+'</div>'+
+      '<div class="fv'+(value?"":" dim")+'">'+(value||"—")+'</div></div>';
+  }
+  return '<div class="cust-row'+(c.orders>=2?" repeat":"")+'">'+
+    '<div class="cust-top"><span class="rank">'+(i+1)+'</span>'+
+    '<button type="button" class="linklike who" data-customer="'+esc(c.phone)+'">'+esc(c.name)+'</button>'+
+    (c.orders>=2?'<span class="tag pakka">REPEAT ×'+c.orders+'</span>':'<span class="tag mumkin">Ek order</span>')+
+    '<span style="margin-left:auto;font-family:Marcellus,serif;font-size:22px;color:var(--gold2)">'+fmt(c.orders)+' <small style="font-family:Manrope,sans-serif;font-size:12px;color:var(--muted);font-weight:700">orders</small></span></div>'+
+    '<div class="cust-fields">'+
+    field("Phone Number",esc(maskPhone(c.phone)))+
+    field("Sheher",c.city?esc(c.city)+(c.province?", "+esc(c.province):""):"City confirm nahi"+(c.cityReason?" — "+esc(c.cityReason):""))+
+    field("Mulk",esc(c.country||"Confirm nahi"))+
+    field("Orders",fmt(c.orders)+(c.orders>=2?" (repeat)":""))+
+    field("Poora Pata",c.address?esc(c.address):"Pata likha nahi mila","wide")+
+    field("Pehla Order",dstr(c.first))+
+    field("Aakhri Order",dstr(c.last))+
+    field("Books",books||"Book naam confirm nahi","wide")+
+    field("Amount Kul (likha hua)",c.amountTotal?"Rs "+fmt(c.amountTotal):"Amount likha nahi mila")+
+    '</div></div>';
+}
+function renderCustomerSheet(s){
+  var total=s.pakka.length, g=periodGroups(s.pakka);
+  var lastDay=g.daily[0];
+  $("sheetMinis").innerHTML=[
+    [fmt(s.customers.length),"Unique customers<br>(alag numbers)"],
+    [fmt(s.repeat.length),"Repeat customers<br>(2 ya zyada orders)"],
+    [fmt(s.cities.filter(function(c){return c.city;}).length),"Sheher<br>(Pakistan + bahir)"],
+    [lastDay?fmt(lastDay.count):"0","Aakhri din ke orders<br>"+(lastDay?esc(lastDay.label):"data nahi")]
+  ].map(function(m){return '<div class="mini"><div class="n">'+m[0]+'</div><div class="l">'+m[1]+'</div></div>';}).join("");
+  var cities=s.cities.filter(function(c){return c.city;});
+  var maxCity=cities.length?cities[0].orders:1;
+  var graphRows=sliceList("sheetCities",cities).map(function(c,i){
+    return '<div class="graph-row'+(i===0?" first":"")+'"><div class="rank">'+(i+1)+'</div><div>'+
+      '<div class="main"><button type="button" class="linklike" data-city="'+esc(c.city)+'">'+esc(c.city)+'</button></div>'+
+      '<div class="meta">'+fmt(c.customers)+' customers'+(c.repeatCustomers?" · "+fmt(c.repeatCustomers)+" repeat":"")+
+      (c.province?" · "+esc(c.province):"")+'</div>'+
+      '<div class="gbar"><i style="width:'+Math.max(2,c.orders/maxCity*100)+'%"></i></div></div>'+
+      '<div class="val"><div class="c">'+fmt(c.orders)+'</div><div class="p">'+pct(c.orders,total)+'% orders</div></div></div>';
+  }).join("");
+  var unknownCity=s.cities.filter(function(c){return !c.city;})[0];
+  $("sheetCityGraph").innerHTML=dropdownHTML("sheetCities","Sheher Graph — Orders Ke Hisaab Se",cities.length,
+    '<div class="rows">'+graphRows+'</div>',
+    "Abhi koi sheher nahi mila. Chat export daalo, sab se zyada orders wala sheher graph mein sab se upar ayega.")+
+    (unknownCity?'<p class="note">City confirm nahi: <b>'+fmt(unknownCity.orders)+' orders</b> — '+
+      (unknownCity.reasons&&unknownCity.reasons.length?
+        unknownCity.reasons.map(function(r){return fmt(r.count)+" mein "+esc(r.reason);}).join(" · "):
+        "sheher likha hi nahi tha")+'.</p>':"");
+  $("sheetRepeat").innerHTML=dropdownHTML("sheetRepeat","Repeat Customers List",s.repeat.length,
+    sliceList("sheetRepeat",s.repeat).map(customerSheetRow).join(""),
+    "Abhi koi repeat customer nahi — jis ke 2 ya zyada orders honge, wo yahan alag nazar ayega.");
+  $("sheetCustomers").innerHTML=dropdownHTML("sheetCustomers","Har Customer — Sheet",s.customers.length,
+    sliceList("sheetCustomers",s.customers).map(customerSheetRow).join(""),
+    "Abhi koi pakka order nahi mila. Chat export drop karo, har customer ka shehar, pata aur number yahan alag alag ayega.");
+  $("sheetDaily").innerHTML=dropdownHTML("sheetDaily","Daily Orders List",g.daily.length,
+    periodRows(sliceList("sheetDaily",g.daily),total),"Data nahi hai.");
+  $("sheetYearly").innerHTML=dropdownHTML("sheetYearly","Yearly List — Saal Bhar",g.yearly.length,
+    periodRows(sliceList("sheetYearly",g.yearly),total),"Data nahi hai.")+
+    (g.monthly.length?'<p class="note">Mahina wise bhi: <b>'+
+      g.monthly.slice(0,12).map(function(m){return esc(m.label)+" — "+fmt(m.count);}).join(" · ")+'</b></p>':"");
+}
+function labelHTML(name,address,cityLine,phone,meta){
+  return '<div class="addr-label"><div class="al-name">'+esc(name)+'</div>'+
+    '<div class="al-addr">'+esc(address||"Pata likha nahi mila — parcel se pehle confirm kar lo")+'</div>'+
+    '<div class="al-city">'+esc(cityLine)+'</div>'+
+    '<div class="al-phone">'+esc(phone||"Number nahi mila")+'</div>'+
+    (meta?'<div class="al-meta">'+meta+'</div>':"")+'</div>';
+}
+function renderLabels(s){
+  var scope=state.labelScope||"customer", labels=[];
+  if(scope==="orders"){
+    labels=s.pakka.slice().sort(function(a,b){return b.date-a.date;}).map(function(o){
+      return labelHTML(o.name,o.address,
+        (o.city||"City confirm nahi")+(o.province?", "+o.province:"")+
+        (o.country&&o.country!=="Pakistan"?", "+o.country:""),
+        o.phone,esc(o.book||"Book naam confirm nahi")+" · "+dstr(o.date)+
+        (o.amount?" · Rs "+fmt(o.amount):""));
+    });
+  } else {
+    var list=scope==="repeat"?s.repeat:s.customers;
+    labels=list.map(function(c){
+      var last=c.items[c.items.length-1];
+      return labelHTML(c.name,c.address,
+        (c.city||"City confirm nahi")+(c.province?", "+c.province:"")+
+        (c.country&&c.country!=="Pakistan"?", "+c.country:""),
+        c.phone,(c.orders>=2?"Repeat customer · "+fmt(c.orders)+" orders · ":"")+
+        "Aakhri order: "+dstr(c.last)+(last&&last.book?" · "+esc(last.book):""));
+    });
+  }
+  $("labelsGrid").innerHTML=labels.length?labels.join(""):
+    emptyHTML("Abhi koi label nahi ban sakta — pehle chat export daalo, phir har customer ka label naam, poora pata, sheher aur phone number ke saath yahan banega.");
+  $("labelsNote").innerHTML=labels.length?
+    "<b>"+fmt(labels.length)+" labels</b> tayyar hain ("+
+    (scope==="orders"?"har pakka order ka ek":scope==="repeat"?"sirf repeat customers":"har customer ka ek, aakhri pate par")+
+    ")."+(state.isSample?" <b>SAMPLE DATA</b> — ye asal customers nahi hain.":""):"";
+}
+
+function renderMonthly(s){
+  var months=monthsList(s);
+  $("navMonthly").textContent=months.length?fmt(months.length):"";
+  if(!months.length){
+    $("monthList").innerHTML=emptyHTML("Abhi koi mahina nahi hai — chat export daalo, har mahina yahan alag button ban kar ayega. Jis par click karo ge, usi ki stats khulegi.");
+    $("monthDetail").innerHTML="";
+    return;
+  }
+  var sel=months.filter(function(m){return m.key===state.selectedMonth;})[0]||months[0];
+  state.selectedMonth=sel.key;
+  $("monthList").innerHTML='<div class="month-grid">'+months.map(function(m){
+    var ms=m.stats;
+    return '<button type="button" class="month-btn'+(m.key===sel.key?" active":"")+'" data-month="'+m.key+'" aria-pressed="'+(m.key===sel.key)+'">'+
+      '<div class="ml">'+esc(m.label)+'</div>'+
+      '<div class="mc">'+fmt(ms.pakka.length)+' <small style="font-family:Manrope,sans-serif;font-size:12px;font-weight:700;color:var(--muted)">pakka orders</small></div>'+
+      '<div class="ms">Kul '+fmt(ms.active.length)+' · '+fmt(ms.customers.length)+' customers · '+fmt(ms.repeat.length)+' repeat</div></button>';
+  }).join("")+'</div>';
+  var ms=sel.stats, total=ms.pakka.length;
+  var tc=ms.customers[0], tb=ms.books[0];
+  var tcity=ms.cities.filter(function(c){return c.city;})[0];
+  var daily=periodGroups(ms.pakka).daily.slice().sort(function(a,b){return a.sort-b.sort;});
+  var custRows=ms.customers.slice(0,10).map(function(c,i){
+    return rowHTML(i+1,'<button type="button" class="linklike" data-customer="'+esc(c.phone)+'">'+esc(c.name)+'</button>'+(c.orders>=2?' <span class="tag pakka">REPEAT ×'+c.orders+'</span>':""),
+      maskPhone(c.phone)+" · "+esc(c.city||"City confirm nahi")+" · "+c.books+" alag book"+(c.books===1?"":"s"),
+      c.orders,total,"orders",i===0);
+  }).join("");
+  var repeatRows=ms.repeat.slice(0,10).map(function(c,i){
+    return rowHTML(i+1,'<button type="button" class="linklike" data-customer="'+esc(c.phone)+'">'+esc(c.name)+'</button>',
+      maskPhone(c.phone)+" · "+esc(c.city||"City confirm nahi")+" · Pehla: "+dstr(c.first)+" · Aakhri: "+dstr(c.last),
+      c.orders,total,"orders",i===0);
+  }).join("");
+  var cityRows=ms.cities.slice(0,10).map(function(c,i){
+    return rowHTML(c.city?i+1:"—",c.city?esc(c.city):"City confirm nahi",
+      fmt(c.customers)+" customers"+(c.repeatCustomers?" · "+fmt(c.repeatCustomers)+" repeat":"")+
+      (!c.city&&c.reasons&&c.reasons.length?" · Wajah: "+c.reasons.map(function(r){return fmt(r.count)+" mein "+esc(r.reason);}).join(" · "):""),
+      c.orders,total,"orders",i===0&&!!c.city);
+  }).join("");
+  var bookRows=ms.books.slice(0,10).map(function(b,i){
+    return rowHTML(i+1,'<button type="button" class="linklike" data-book="'+esc(bookKey(b.title))+'">'+esc(b.title)+'</button>',
+      fmt(b.customers)+" customers"+(b.repeatBuyers?" · "+fmt(b.repeatBuyers)+" ne dobara mangwayi":""),
+      b.orders,total,"orders",i===0);
+  }).join("");
+  var monthOrders=ms.active.slice().sort(function(a,b){return b.date-a.date;});
+  var orderRows=sliceList("monthOrders",monthOrders).map(function(o,i){
+    var cls=effCls(o);
+    return '<div class="row"><div class="rank">'+(i+1)+'</div><div>'+
+      '<div class="main">'+esc(o.name)+' <span class="tag '+cls+'">'+cls+'</span></div>'+
+      '<div class="meta">'+dstr(o.date)+" · "+esc(o.book||"Book naam confirm nahi")+" · "+esc(o.city||"City confirm nahi")+
+      (o.amount?" · Rs "+fmt(o.amount):" · Amount likha nahi mila")+'</div></div>'+
+      '<div class="val"><div class="p">'+esc(maskPhone(o.phone))+'</div></div></div>';
+  }).join("");
+  $("monthDetail").innerHTML=
+    '<div class="sec-head"><h2>'+esc(sel.label)+'</h2><span class="hint">Sirf is mahine ki stats'+(state.isSample?" · SAMPLE DATA":"")+'</span></div>'+
+    '<div class="panel" style="margin-bottom:16px"><div class="minis" style="margin-bottom:0">'+
+    [[fmt(ms.active.length),"Kul orders<br>pakka "+fmt(ms.pakka.length)+" · mumkin "+fmt(ms.mumkin.length)+" · review "+fmt(ms.review.length)],
+     [fmt(ms.customers.length),"Unique customers<br>alag alag numbers"],
+     [fmt(ms.repeat.length),"Repeat customers<br>2 ya zyada orders is mahine"],
+     [ms.amountTotal?"Rs "+fmt(ms.amountTotal):"—","Amount mila (likha hua)<br>"+fmt(ms.amountFound)+" orders mein, "+fmt(ms.amountMissing)+" mein nahi"]
+    ].map(function(m){return '<div class="mini"><div class="n">'+m[0]+'</div><div class="l">'+m[1]+'</div></div>';}).join("")+
+    '</div></div>'+
+    '<div class="winners" style="margin-bottom:16px">'+
+    winnerCard("★ Top Customer — "+sel.label,tc?tc.name:"Koi customer nahi",tc?tc.orders:0,total,
+      tc?maskPhone(tc.phone)+" · "+esc(tc.city||"City confirm nahi"):"",false)+
+    winnerCard("★ Top City — "+sel.label,tcity?tcity.city:"Koi sheher nahi",tcity?tcity.orders:0,total,
+      tcity?fmt(tcity.customers)+" customers":"",false)+
+    winnerCard("★ Top Book — "+sel.label,tb?tb.title:"Koi book nahi",tb?tb.orders:0,total,
+      tb?fmt(tb.customers)+" customers ne mangwayi":"",false)+
+    '</div>'+
+    '<div class="report-2col">'+
+    '<div class="panel"><h3 style="font-size:20px;color:var(--gold2);margin-bottom:6px">Top Customers — '+esc(sel.label)+'</h3>'+
+      (custRows?'<div class="rows">'+custRows+'</div>':emptyHTML("Is mahine koi pakka order nahi mila."))+'</div>'+
+    '<div class="panel"><h3 style="font-size:20px;color:var(--gold2);margin-bottom:6px">Repeat Customers — Alag Se</h3>'+
+      (repeatRows?'<div class="rows">'+repeatRows+'</div>':emptyHTML("Is mahine koi repeat customer nahi — jis ke 2 ya zyada orders honge, wo yahan alag nazar ayega."))+'</div>'+
+    '<div class="panel"><h3 style="font-size:20px;color:var(--gold2);margin-bottom:6px">Top City — '+esc(sel.label)+'</h3>'+
+      (cityRows?'<div class="rows">'+cityRows+'</div>':emptyHTML("Is mahine sheher ka data nahi mila."))+'</div>'+
+    '<div class="panel"><h3 style="font-size:20px;color:var(--gold2);margin-bottom:6px">Top Books — '+esc(sel.label)+'</h3>'+
+      (bookRows?'<div class="rows">'+bookRows+'</div>':emptyHTML("Is mahine book ka data nahi mila."))+'</div>'+
+    '</div>'+
+    '<div class="panel" style="margin-top:16px"><h3 style="font-size:20px;color:var(--gold2);margin-bottom:6px">Daily Orders — '+esc(sel.label)+' (Pakka)</h3>'+
+      (daily.length?periodRows(daily,total):emptyHTML("Is mahine daily data nahi hai."))+'</div>'+
+    '<div class="panel" style="margin-top:16px">'+
+      dropdownHTML("monthOrders","Is Mahine Ke Orders — "+sel.label,monthOrders.length,
+        '<div class="rows">'+orderRows+'</div>',"Is mahine koi order nahi hai.")+
+      '<p class="note">Poori list Excel ki <b>'+esc(sel.label)+'</b> sheet mein bhi hai — Monthly Excel download karo.</p></div>';
 }
 
 function renderRange(s){
@@ -2299,7 +2688,8 @@ function orderCardHTML(o,actionsHTML){
     (o.city?' ('+esc(o.citySource||"address se")+')':' — '+esc(o.cityReason||""))+
     ' · Mulk: <b>'+esc(o.country||"Confirm nahi")+'</b>'+
     ' · Number: <b>'+maskPhone(o.phone)+'</b>'+
-    ' · Amount: <b>'+(o.amount?"Rs "+fmt(o.amount):"Amount likha nahi mila")+'</b></div>'+
+    ' · Amount: <b>'+(o.amount?"Rs "+fmt(o.amount):"Amount likha nahi mila")+'</b>'+
+    '<br>Pata: <b>'+esc(o.address||"Pata likha nahi mila")+'</b></div>'+
     '<div class="wajah">'+o.wajah.map(function(w){return "<span>"+esc(w)+"</span>";}).join("")+'</div>'+
     statusHTML(o)+
     '<p class="note" style="margin:10px 0 0">Asal message (original, kabhi overwrite nahi hota):</p><pre class="msg-pre">'+esc(o.text)+'</pre>'+
@@ -2314,7 +2704,8 @@ function renderUnclear(s){
       '<label>Book<input data-edit="book" value="'+esc(o.book||"")+'"></label>'+
       '<label>City<input data-edit="city" value="'+esc(o.city||"")+'"></label>'+
       '<label>Country<input data-edit="country" value="'+esc(o.country||"")+'"></label>'+
-      '<label>Amount (Rs)<input data-edit="amount" inputmode="numeric" value="'+esc(o.amount||"")+'"></label></div>';
+      '<label>Amount (Rs)<input data-edit="amount" inputmode="numeric" value="'+esc(o.amount||"")+'"></label>'+
+      '<label>Poora Pata<input data-edit="address" value="'+esc(o.address||"")+'"></label></div>';
     var acts=edit+'<div class="acts">'+
       '<button class="btn small" type="button" data-unclear="confirm" data-key="'+key+'">Confirm — Pakka Karo</button>'+
       '<button class="btn ghost small" type="button" data-unclear="edit" data-key="'+key+'">Edit Save Karo</button>'+
@@ -2598,10 +2989,10 @@ function handleFiles(fileArr){
 function downloadCSV(){
   var s=stats();
   if(!s.live.length){ toast("Pehle data daalo, phir report download hogi."); return; }
-  var head=["Date","Customer","Number (Masked)","Book","City","City Source / Wajah","Province","Country","Country Source","Number Country","Amount","Qisam","Wajah"];
+  var head=["Date","Customer","Number (Masked)","Book","City","Poora Pata","City Source / Wajah","Province","Country","Country Source","Number Country","Amount","Qisam","Wajah"];
   var rows=s.live.map(function(o){
     return [isoDate(o.date),o.name,maskPhone(o.phone),o.book||"Book naam confirm nahi",
-      o.city||"City confirm nahi",o.city?(o.citySource||"address se"):(o.cityReason||"sheher likha hi nahi tha"),
+      o.city||"City confirm nahi",o.address||"Pata likha nahi mila",o.city?(o.citySource||"address se"):(o.cityReason||"sheher likha hi nahi tha"),
       o.province||"",o.country||"Confirm nahi",o.countrySource||"",o.phoneCountry||"",
       o.amount||"Amount likha nahi mila",effCls(o),o.wajah.join("; ")];
   });
@@ -2744,7 +3135,7 @@ function periodDetailRows(live,kind){
   }).sort(function(a,b){return b.sort-a.sort;}).map(function(x){return x.row;});
 }
 function excelSheets(s,mode){
-  var total=s.pakka.length, full=mode==="full";
+  var total=s.pakka.length, full=mode==="full"||mode==="monthly";
   function listSheet(name,widths,header,rows,extra,landscape){
     var blocks=[{heading:"★ TOP 10 — "+name,header:header,rows:rows.slice(0,10),top:true}];
     if(full) blocks.push({heading:"FULL LIST — "+name+" ("+fmt(rows.length)+")",header:header,rows:rows});
@@ -2758,7 +3149,7 @@ function excelSheets(s,mode){
   var dates=s.live.map(function(o){return o.date.getTime();});
   var summary={name:"Summary",widths:[26,22,13,11],landscape:false,freezeCols:0,zoom:95,blocks:[
     {heading:"KUL HISAAB",header:["Cheez","Tadaad / Detail"],rows:[
-      ["Report",(state.isSample?"SAMPLE DATA — ":"")+"Complete Summary ("+(full?"Full List":"Sirf Top 10")+")"],
+      ["Report",(state.isSample?"SAMPLE DATA — ":"")+"Complete Summary ("+(mode==="monthly"?"Monthly — Har Mahina Alag Sheet":full?"Full List":"Sirf Top 10")+")"],
       ["Chat ki date range",s.live.length?dstr(new Date(Math.min.apply(null,dates)))+" se "+dstr(new Date(Math.max.apply(null,dates)))+" tak":"—"],
       ["Kul Orders",s.live.length],["Pakka Orders",s.pakka.length],
       ["Mumkin Orders",s.mumkin.length],["Review Chahiye",s.review.length],
@@ -2796,13 +3187,20 @@ function excelSheets(s,mode){
       ["Sheher District/Tehsil/City label aur tamam zilon ki list se pehchana gaya hai. City confirm nahi ke saath wajah di gayi hai — andaza pakka nahi banaya gaya."],
       ["Mulk sirf number code se ya address mein saaf likhe mulk se gina gaya hai. Book ke naam ya address ke lafz (China Chowk, Qatar Chowk, UK Block) wala mulk country nahi banaya gaya."],
       ["Amount sirf wahi joda gaya hai jo order mein likha tha. Jahan nahi likha, wahan saaf likha hai ke amount likha nahi mila."],
-      ["Numbers hifazat ke liye masked hain."]
+      ["Numbers hifazat ke liye masked hain — poora number sirf Address Labels par ata hai (parcel ke liye), is file mein kahin nahi."]
     ]}
   ]};
   var customerRows=s.customers.map(function(c,i){
     return [i+1,c.name,maskPhone(c.phone),c.city||"City confirm nahi",
       c.city?"":(c.cityReason||""),c.country||"Confirm nahi",c.orders,frac(c.orders,total),
       c.books,dstr(c.first),dstr(c.last)];
+  });
+  var sheetRows=s.customers.map(function(c,i){
+    return [i+1,c.name,maskPhone(c.phone),c.city||"City confirm nahi",
+      c.address||"Pata likha nahi mila",c.country||"Confirm nahi",c.orders,
+      c.orders>=2?"REPEAT":"Ek order",c.books,
+      c.bookTitles.map(function(b){return b.title+(b.orders>1?" x"+b.orders:"");}).join(", "),
+      c.amountTotal||"Amount likha nahi mila",dstr(c.first),dstr(c.last)];
   });
   var cityRows=s.cities.map(function(c,i){
     return [c.city?i+1:"—",c.city||"City confirm nahi",c.orders,frac(c.orders,total),
@@ -2817,7 +3215,7 @@ function excelSheets(s,mode){
     var rows=[];
     customers.forEach(function(c,ci){
       c.items.forEach(function(o){
-        rows.push([ci+1,c.name,maskPhone(c.phone),dateTimeStr(o.date),
+        rows.push([ci+1,c.name,maskPhone(c.phone),o.date,
           o.book||"Book naam confirm nahi",o.city||"City confirm nahi",
           o.country||"Confirm nahi",o.amount||"Amount likha nahi mila",
           effCls(o),o.wajah.join("; ")]);
@@ -2839,8 +3237,8 @@ function excelSheets(s,mode){
   var periodHeader=["Period","Kul Orders","Pakka","Mumkin","Review","Unique Customers","Amount (Rs, likha hua)","Amount Wale Orders","Percent (Pakka)"];
   var periodWidths=[26,11,9,9,9,15,17,15,12];
   var orderRows=s.live.map(function(o){
-    return [dateTimeStr(o.date),o.name,maskPhone(o.phone),o.book||"Book naam confirm nahi",
-      o.city||"City confirm nahi",o.city?(o.citySource||"address se"):(o.cityReason||"sheher likha hi nahi tha"),
+    return [o.date,o.name,maskPhone(o.phone),o.book||"Book naam confirm nahi",
+      o.city||"City confirm nahi",o.address||"Pata likha nahi mila",o.city?(o.citySource||"address se"):(o.cityReason||"sheher likha hi nahi tha"),
       o.area||"",o.province||"",o.country||"Confirm nahi",o.countrySource||"",o.phoneCountry||"",
       o.amount||"Amount likha nahi mila",effCls(o),state.statuses[orderKey(o)]||"Pending",o.nameSource,o.sender,o.wajah.join("; ")];
   });
@@ -2852,10 +3250,71 @@ function excelSheets(s,mode){
       header:["#","Local Area","City","Orders","Percent"],
       rows:(full?s.areas:s.areas.slice(0,10)).map(function(a,i){
         return [i+1,a.name,a.city||"",a.orders,frac(a.orders,total)];})}];
-  return [summary,
+  /* Monthly: summary sheet + har mahine ki alag sheet */
+  var months=monthsList(s);
+  var monthlySummary={name:"Monthly Summary",landscape:true,freezeCols:1,
+    widths:[16,11,11,11,11,15,15,26,12,18,12,30,12,15],blocks:[
+    {heading:"★ MONTHLY SUMMARY — HAR MAHINA ALAG",top:true,
+     header:["Mahina","Kul Orders","Pakka","Mumkin","Review","Unique Customers","Repeat Customers","Top Customer","Uske Orders","Top City","City Orders","Top Book","Book Orders","Amount (Rs, likha hua)"],
+     rows:months.map(function(m){
+       var ms=m.stats, mtc=ms.customers[0], mtb=ms.books[0];
+       var mtcity=ms.cities.filter(function(c){return c.city;})[0];
+       return [m.label,ms.active.length,ms.pakka.length,ms.mumkin.length,ms.review.length,
+         ms.customers.length,ms.repeat.length,
+         mtc?mtc.name+" ("+maskPhone(mtc.phone)+")":"—",mtc?mtc.orders:0,
+         mtcity?mtcity.city:"—",mtcity?mtcity.orders:0,
+         mtb?mtb.title:"—",mtb?mtb.orders:0,ms.amountTotal];
+     })},
+    {heading:"NOTE",header:["Note"],merge:true,rows:[
+      ["Har mahine ki alag sheet bhi is file mein hai (Full List aur Monthly Excel mein) — sheet ke naam par mahina likha hai, masalan Jan 2026. Us sheet mein us mahine ke top customers, repeat customers, top city, top books aur daily orders alag hain."],
+      ["Repeat customer ka matlab hai: usi mahine mein 2 ya zyada pakka orders. Amount sirf wahi hai jo order mein likha tha."]
+    ]}
+  ]};
+  var monthSheets=months.map(function(m){
+    var ms=m.stats, mt=ms.pakka.length;
+    var mtc=ms.customers[0], mtb=ms.books[0];
+    var mtcity=ms.cities.filter(function(c){return c.city;})[0];
+    function custBlock(heading,list,top){
+      return {heading:heading,top:!!top,
+        header:["#","Customer","Number (Masked)","City","Orders","Percent"],
+        rows:(full?list:list.slice(0,10)).map(function(c,i){
+          return [i+1,c.name,maskPhone(c.phone),c.city||"City confirm nahi",c.orders,frac(c.orders,mt)];
+        })};
+    }
+    return {name:m.label,landscape:true,freezeCols:2,widths:[6,30,17,18,12,12],blocks:[
+      {heading:"KUL HISAAB — "+m.label.toUpperCase(),header:["Kul Hisaab"],merge:true,rows:[
+        ["Kul Orders: "+fmt(ms.active.length)+"  ·  Pakka: "+fmt(ms.pakka.length)+"  ·  Mumkin: "+fmt(ms.mumkin.length)+"  ·  Review: "+fmt(ms.review.length)],
+        ["Unique Customers: "+fmt(ms.customers.length)+"  ·  Repeat Customers (2+ is mahine): "+fmt(ms.repeat.length)+"  ·  Un ke orders: "+fmt(ms.repeatOrders)],
+        ["Amount mila (likha hua): Rs "+fmt(ms.amountTotal)+" ("+fmt(ms.amountFound)+" orders mein)  ·  Amount likha nahi mila: "+fmt(ms.amountMissing)+" orders"],
+        ["★ Top Customer: "+(mtc?mtc.name+" — "+fmt(mtc.orders)+" orders":"—")+"  ·  ★ Top City: "+(mtcity?mtcity.city+" — "+fmt(mtcity.orders)+" orders":"—")+"  ·  ★ Top Book: "+(mtb?mtb.title+" — "+fmt(mtb.orders)+" orders":"—")]
+      ]},
+      custBlock("★ TOP CUSTOMERS — "+m.label.toUpperCase()+(full?" (FULL LIST)":" (TOP 10)"),ms.customers,true),
+      custBlock("REPEAT CUSTOMERS — ALAG SE ("+fmt(ms.repeat.length)+")",ms.repeat,false),
+      {heading:"★ TOP CITY — "+m.label.toUpperCase()+(full?" (FULL LIST)":" (TOP 10)"),
+       header:["#","City","Orders","Percent","Customers","Repeat Customers"],
+       rows:(full?ms.cities:ms.cities.slice(0,10)).map(function(c,i){
+         return [c.city?i+1:"—",c.city||"City confirm nahi",c.orders,frac(c.orders,mt),c.customers,c.repeatCustomers];
+       })},
+      {heading:"★ TOP BOOKS — "+m.label.toUpperCase()+(full?" (FULL LIST)":" (TOP 10)"),
+       header:["#","Book","Orders","Percent","Customers","Dobara Mangwane Wale"],
+       rows:(full?ms.books:ms.books.slice(0,10)).map(function(b,i){
+         return [i+1,b.title,b.orders,frac(b.orders,mt),b.customers,b.repeatBuyers];
+       })},
+      {heading:"DAILY ORDERS — "+m.label.toUpperCase(),
+       header:["Date","Pakka Orders","Kul Orders","Mumkin","Review","Percent (Pakka)"],
+       rows:periodDetailRows(ms.active,"daily").slice().reverse().map(function(r){
+         return [r[0],r[2],r[1],r[3],r[4],r[8]];
+       })}
+    ]};
+  });
+  if(mode==="monthly") return [summary,monthlySummary].concat(monthSheets);
+  return [summary,monthlySummary].concat(full?monthSheets:[],[
     listSheet("Top Customers",[5,22,15,16,26,14,10,10,11,13,13],
       ["#","Customer","Number (Masked)","City","City Confirm Nahi Ki Wajah","Country","Orders","Percent","Alag Books","Pehla Order","Aakhri Order"],
       customerRows,null,true),
+    listSheet("Customer Sheet",[5,22,15,16,44,13,10,11,11,36,15,13,13],
+      ["#","Customer","Phone Number (Masked)","Sheher","Poora Pata","Country","Orders","Repeat?","Alag Books","Books","Amount Kul (Rs)","Pehla Order","Aakhri Order"],
+      sheetRows,null,true),
     listSheet("Top City",[5,20,10,10,11,14,18,12,34],
       ["#","City","Orders","Percent","Customers","Top Customers (2+)","Province","Label Se Orders","City Confirm Nahi Ki Wajah"],
       cityRows,provinceExtra,true),
@@ -2874,38 +3333,58 @@ function excelSheets(s,mode){
       ["#","Saath Order Hone Wali Books","Dafa","Percent"],
       coPurchasedPairs(s).map(function(pr,i){return [i+1,pr.pair,pr.count,frac(pr.count,total)];}),null,false),
     listSheet("Courier Sheet",[5,22,17,42,16,13,30,13,11,16],
-      ["#","Customer Naam","Phone Number (Text)","Address","City","Country","Books","Amount (Rs)","Status","Order Date"],
+      ["#","Customer Naam","Phone Number (Masked)","Address","City","Country","Books","Amount (Rs)","Status","Order Date"],
       s.pakka.map(function(o,i){
-        var addr=o.text.split("\n").slice(1).filter(function(l){
-          return !extractPhones(l).length;
-        }).join(", ");
-        return [i+1,o.name,o.phone||"",addr,o.city||"City confirm nahi",o.country||"",
+        return [i+1,o.name,maskPhone(o.phone),o.address||"Pata likha nahi mila",o.city||"City confirm nahi",o.country||"",
           o.book||"Book naam confirm nahi",o.amount||"Amount likha nahi mila",
-          state.statuses[orderKey(o)]||"Pending",dateTimeStr(o.date)];
+          state.statuses[orderKey(o)]||"Pending",o.date];
       }),null,true),
-    listSheet("Orders",[17,22,15,30,16,26,18,14,13,22,13,15,10,11,18,14,38],
-      ["Date","Customer","Number (Masked)","Book","City","City Source / Wajah","Area","Province","Country","Country Source","Number Country","Amount (Rs)","Qisam","Status","Naam Source","Bhejne Wala","Kyun Gina (Wajah)"],
+    listSheet("Orders",[17,22,15,30,16,44,26,18,14,13,22,13,15,10,11,18,14,38],
+      ["Date","Customer","Number (Masked)","Book","City","Poora Pata","City Source / Wajah","Area","Province","Country","Country Source","Number Country","Amount (Rs)","Qisam","Status","Naam Source","Bhejne Wala","Kyun Gina (Wajah)"],
       orderRows,null,true)
-  ];
+  ]);
 }
 function sheetSubtitle(mode){
-  return "Complete Summary — "+(mode==="full"?"Full List":"Sirf Top 10")+
+  return "Complete Summary — "+(mode==="monthly"?"Monthly, Har Mahina Alag Sheet":mode==="full"?"Full List":"Sirf Top 10")+
     (state.isSample?" · SAMPLE DATA":"")+
     " · "+dstr(new Date())+
     (state.globalQuery||state.globalFrom||state.globalTo?" · Filter laga hai":"");
 }
+function excelModeLabel(mode){
+  return mode==="monthly"?"Monthly — Har Mahina Alag Sheet":mode==="full"?"Full List":"Sirf Top 10";
+}
+var XLSX_MIME="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
 function downloadExcel(mode){
   var s=stats();
   if(!s.live.length){ toast("Pehle data daalo, phir Excel download hogi."); return; }
   closeDownloadModal();
   var sheets=excelSheets(s,mode);
-  var base="countdrop-complete-summary-"+(mode==="full"?"full-list":"top-10");
-  if(typeof ExcelJS!=="undefined"){
+  var base="countdrop-"+(mode==="monthly"?"monthly-har-mahina-alag":
+    "complete-summary-"+(mode==="full"?"full-list":"top-10"));
+  function done(blob){
+    saveBlob(blob,base+".xlsx");
+    toast("Excel file (.xlsx) download ho gayi hai — "+excelModeLabel(mode)+
+      ". Phone par Microsoft Excel, Google Sheets ya WPS Office se kholo.");
+  }
+  function nativeFallback(){
+    /* ExcelJS library na mile / fail ho jaye tab bhi asal .xlsx banti hai —
+       purana .xls XML format phone par nahi khulta tha, wo khatam kar diya hai */
+    buildXLSXNative(sheets,mode).then(done).catch(function(){
+      toast("Excel nahi ban saki — CSV ya PDF download kar lo, wo bhi saara hisaab deta hai.");
+    });
+  }
+  function tryExcelJS(){
     buildExcelJS(sheets,mode).then(function(buf){
-      saveBlob(new Blob([buf],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}),base+".xlsx");
-      toast("Excel Complete Summary download ho gayi hai ("+(mode==="full"?"Full List":"Sirf Top 10")+").");
-    }).catch(function(){ downloadExcelXML(sheets,mode,base); });
-  } else downloadExcelXML(sheets,mode,base);
+      done(new Blob([buf],{type:XLSX_MIME}));
+    }).catch(nativeFallback);
+  }
+  if(typeof ExcelJS!=="undefined"){ tryExcelJS(); return; }
+  /* Pehli library load nahi hui to doosri jagah se mangwa kar dekho */
+  var sc=document.createElement("script");
+  sc.src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js";
+  sc.onload=function(){ if(typeof ExcelJS!=="undefined") tryExcelJS(); else nativeFallback(); };
+  sc.onerror=nativeFallback;
+  document.head.appendChild(sc);
 }
 function excelTextLines(text,width){
   if(text===null||text===undefined||text==="") return 1;
@@ -2941,11 +3420,12 @@ function buildExcelJS(sheets,mode){
   wb.creator="CountDrop"; wb.title="CountDrop Complete Summary";
   var DARK="06231A",GREEN="0A2F22",GOLD="C9A45C",CREAM="F4ECD9",ALT="F4ECD9",WIN="FFE9B8";
   sheets.forEach(function(sh,si){
+    var goldTab=/^(Summary|Monthly Summary|Top |Customer Sheet|(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4})/.test(sh.name);
     var ws=wb.addWorksheet(sh.name,{
-      properties:{tabColor:si<4?GOLD:GREEN},
+      properties:{tabColor:{argb:"FF"+(goldTab?GOLD:GREEN)}},
       pageSetup:{orientation:sh.landscape?"landscape":"portrait",paperSize:9,
-        fitToPage:true,fitToWidth:1,fitToHeight:0,horizontalCentered:true,
-        margins:{left:.25,right:.25,top:.4,bottom:.4,header:.2,footer:.2}},
+        fitToPage:true,fitToWidth:1,fitToHeight:0,horizontalCentered:true},
+      pageMargins:{left:.25,right:.25,top:.4,bottom:.4,header:.2,footer:.2},
       headerFooter:{oddFooter:"&CCountDrop Complete Summary — Page &P of &N"}
     });
     if(ws.sheetProperties&&ws.sheetProperties.pageSetUpPr) ws.sheetProperties.pageSetUpPr.fitToPage=true;
@@ -2982,7 +3462,7 @@ function buildExcelJS(sheets,mode){
         cell.font={name:"Calibri",size:11,bold:true,color:{argb:"FF"+CREAM}};
         cell.fill={type:"pattern",pattern:"solid",fgColor:{argb:"FF"+GREEN}};
         cell.alignment={vertical:"middle",wrapText:true,
-          horizontal:(col&&/^(#|orders|percent|tadaad|dafa|kul|pakka|mumkin|review|customers|al customer)/i.test(col))?"center":"left"};
+          horizontal:(col&&/^(#|orders|percent|tadaad|dafa|kul|pakka|mumkin|review|customers|unique|repeat|amount|uske|city orders|book orders|mahina|date)/i.test(col))?"center":"left"};
         cell.border={bottom:{style:"medium",color:{argb:"FF"+GOLD}},
                      right:{style:"thin",color:{argb:"FF14532D"}}};
       }
@@ -3018,6 +3498,7 @@ function buildExcelJS(sheets,mode){
           var c=ws.getCell(r,cj+1);
           c.value=(v===""||v===undefined)?null:v;
           var isNum=typeof v==="number";
+          var isDate=v instanceof Date;
           var isPct=isNum&&/percent/i.test(block.header[cj]||"");
           /* Numbers bara bold — Tadaad/Orders phone par saaf nazar aye */
           c.font={name:"Calibri",
@@ -3030,7 +3511,8 @@ function buildExcelJS(sheets,mode){
             indent:isNum?1:0};
           c.border={bottom:{style:"thin",color:{argb:"FFD8C9A3"}},
                     right:{style:"thin",color:{argb:"FFE7DCC0"}}};
-          if(/number/i.test(block.header[cj]||"")) c.numFmt="@";
+          if(isDate) c.numFmt="dd-mmm-yy hh:mm AM/PM";
+          else if(/number/i.test(block.header[cj]||"")) c.numFmt="@";
           else if(isPct) c.numFmt="0.0%";
           else if(isNum) c.numFmt=(v%1!==0)?"#,##0.0":"#,##0";
         }
@@ -3053,95 +3535,240 @@ function buildExcelJS(sheets,mode){
 function xmlEsc(v){
   return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 }
-function downloadExcelXML(sheets,mode,base){
-  /* ExcelJS load na ho to formatted SpreadsheetML (.xls) — Excel mein khul jata hai */
-  var styles='<Styles>'+
-    '<Style ss:ID="Title"><Font ss:FontName="Calibri" ss:Size="18" ss:Bold="1" ss:Color="#F4ECD9"/><Interior ss:Color="#06231A" ss:Pattern="Solid"/><Alignment ss:WrapText="1" ss:Vertical="Center"/></Style>'+
-    '<Style ss:ID="Sub"><Font ss:FontName="Calibri" ss:Size="11" ss:Italic="1" ss:Color="#F4ECD9"/><Interior ss:Color="#0A2F22" ss:Pattern="Solid"/><Alignment ss:WrapText="1" ss:Vertical="Center"/></Style>'+
-    '<Style ss:ID="Heading"><Font ss:FontName="Calibri" ss:Size="14" ss:Bold="1" ss:Color="#231A05"/><Interior ss:Color="#C9A45C" ss:Pattern="Solid"/><Alignment ss:WrapText="1" ss:Vertical="Center"/></Style>'+
-    '<Style ss:ID="Header"><Font ss:FontName="Calibri" ss:Size="11" ss:Bold="1" ss:Color="#F4ECD9"/><Interior ss:Color="#0A2F22" ss:Pattern="Solid"/><Alignment ss:WrapText="1" ss:Vertical="Center"/></Style>'+
-    '<Style ss:ID="HeaderCenter"><Font ss:FontName="Calibri" ss:Size="11" ss:Bold="1" ss:Color="#F4ECD9"/><Interior ss:Color="#0A2F22" ss:Pattern="Solid"/><Alignment ss:WrapText="1" ss:Vertical="Center" ss:Horizontal="Center"/></Style>'+
-    '<Style ss:ID="Cell"><Font ss:FontName="Calibri" ss:Size="11"/><Alignment ss:WrapText="1" ss:Vertical="Center"/></Style>'+
-    '<Style ss:ID="Alt"><Font ss:FontName="Calibri" ss:Size="11"/><Interior ss:Color="#F4ECD9" ss:Pattern="Solid"/><Alignment ss:WrapText="1" ss:Vertical="Center"/></Style>'+
-    '<Style ss:ID="Winner"><Font ss:FontName="Calibri" ss:Size="13" ss:Bold="1"/><Interior ss:Color="#FFE9B8" ss:Pattern="Solid"/><Alignment ss:WrapText="1" ss:Vertical="Center"/></Style>'+
-    '<Style ss:ID="Pct"><Font ss:FontName="Calibri" ss:Size="12" ss:Bold="1" ss:Color="#0A2F22"/><NumberFormat ss:Format="0.0%"/><Alignment ss:Horizontal="Right" ss:Vertical="Center"/></Style>'+
-    '<Style ss:ID="Num"><Font ss:FontName="Calibri" ss:Size="13" ss:Bold="1" ss:Color="#0A2F22"/><NumberFormat ss:Format="#,##0"/><Alignment ss:Horizontal="Right" ss:Vertical="Center"/></Style>'+
-    '<Style ss:ID="NumAlt"><Font ss:FontName="Calibri" ss:Size="13" ss:Bold="1" ss:Color="#0A2F22"/><Interior ss:Color="#F4ECD9" ss:Pattern="Solid"/><NumberFormat ss:Format="#,##0"/><Alignment ss:Horizontal="Right" ss:Vertical="Center"/></Style>'+
-    '<Style ss:ID="WinnerNum"><Font ss:FontName="Calibri" ss:Size="15" ss:Bold="1" ss:Color="#0A2F22"/><Interior ss:Color="#FFE9B8" ss:Pattern="Solid"/><NumberFormat ss:Format="#,##0"/><Alignment ss:Horizontal="Right" ss:Vertical="Center"/></Style>'+
-    '</Styles>';
-  var xml='<?xml version="1.0" encoding="UTF-8"?>\n<?mso-application progid="Excel.Sheet"?>\n'+
-    '<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" '+
-    'xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet" '+
-    'xmlns:x="urn:schemas-microsoft-com:office:excel">'+styles;
-  sheets.forEach(function(sh){
-    xml+='<Worksheet ss:Name="'+xmlEsc(sh.name)+'"><Table>';
-    sh.widths.forEach(function(w){ xml+='<Column ss:Width="'+Math.round(w*7+5)+'"/>'; });
-    var ncols=sh.widths.length, totalW=sh.widths.reduce(function(a,b){return a+b;},0);
-    var rowNo=0, freezeRow=null;
-    function mergedRow(text,style,height){
-      rowNo++;
-      return '<Row ss:Height="'+height+'"><Cell ss:MergeAcross="'+(ncols-1)+'" ss:StyleID="'+style+'">'+
-        '<Data ss:Type="String">'+xmlEsc(text)+'</Data></Cell></Row>';
+function buildXLSXNative(sheets,mode){
+  /* Apna .xlsx writer (JSZip se) — ExcelJS library load na ho tab bhi
+     asal Excel format banta hai jo phone par Excel/Sheets/WPS mein khulta hai.
+     Purana .xls XML format phone apps mein nahi khulta tha. */
+  if(typeof JSZip==="undefined") return Promise.reject(new Error("JSZip nahi mila"));
+  var DARK="FF06231A",GREEN="FF0A2F22",GOLD="FFC9A45C",CREAM="FFF4ECD9",
+      ALT="FFF4ECD9",WIN="FFFFE9B8",WHITE="FFFFFFFF",INK="FF1A1A1A";
+  function clean(v){
+    return String(v==null?"":v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g,"");
+  }
+  function escXml(v){ return clean(v).replace(/&/g,"&amp;").replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  var fonts=[
+    '<font><sz val="11"/><name val="Calibri"/></font>',
+    '<font><b/><sz val="18"/><color rgb="'+CREAM+'"/><name val="Calibri"/></font>',
+    '<font><i/><sz val="11"/><color rgb="'+CREAM+'"/><name val="Calibri"/></font>',
+    '<font><b/><sz val="14"/><color rgb="FF231A05"/><name val="Calibri"/></font>',
+    '<font><b/><sz val="11"/><color rgb="'+CREAM+'"/><name val="Calibri"/></font>',
+    '<font><b/><sz val="13"/><color rgb="'+INK+'"/><name val="Calibri"/></font>',
+    '<font><b/><sz val="13"/><color rgb="'+GREEN+'"/><name val="Calibri"/></font>',
+    '<font><b/><sz val="15"/><color rgb="'+GREEN+'"/><name val="Calibri"/></font>',
+    '<font><b/><sz val="12"/><color rgb="'+GREEN+'"/><name val="Calibri"/></font>',
+    '<font><i/><sz val="11"/><name val="Calibri"/></font>'
+  ];
+  var fills=[
+    '<fill><patternFill patternType="none"/></fill>',
+    '<fill><patternFill patternType="gray125"/></fill>',
+    '<fill><patternFill patternType="solid"><fgColor rgb="'+DARK+'"/><bgColor rgb="'+DARK+'"/></patternFill></fill>',
+    '<fill><patternFill patternType="solid"><fgColor rgb="'+GREEN+'"/><bgColor rgb="'+GREEN+'"/></patternFill></fill>',
+    '<fill><patternFill patternType="solid"><fgColor rgb="'+GOLD+'"/><bgColor rgb="'+GOLD+'"/></patternFill></fill>',
+    '<fill><patternFill patternType="solid"><fgColor rgb="'+ALT+'"/><bgColor rgb="'+ALT+'"/></patternFill></fill>',
+    '<fill><patternFill patternType="solid"><fgColor rgb="'+WIN+'"/><bgColor rgb="'+WIN+'"/></patternFill></fill>',
+    '<fill><patternFill patternType="solid"><fgColor rgb="'+WHITE+'"/><bgColor rgb="'+WHITE+'"/></patternFill></fill>'
+  ];
+  var borders=[
+    '<border><left/><right/><top/><bottom/><diagonal/></border>',
+    '<border><left/><right style="thin"><color rgb="FFE7DCC0"/></right><top/>'+
+      '<bottom style="thin"><color rgb="FFD8C9A3"/></bottom><diagonal/></border>',
+    '<border><left/><right style="thin"><color rgb="FF14532D"/></right><top/>'+
+      '<bottom style="medium"><color rgb="'+GOLD+'"/></bottom><diagonal/></border>'
+  ];
+  var numFmts={int:164,dec:165,pct:166,date:167,text:168};
+  var xfList=[], xfMap={};
+  function xf(font,fill,border,numFmt,horiz,indent){
+    var key=[font,fill,border,numFmt||0,horiz||"",indent||0].join("|");
+    if(xfMap[key]!==undefined) return xfMap[key];
+    var idx=xfList.length;
+    xfList.push('<xf numFmtId="'+(numFmt||0)+'" fontId="'+font+'" fillId="'+fill+
+      '" borderId="'+border+'" xfId="0"'+(numFmt?' applyNumberFormat="1"':"")+
+      ' applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">'+
+      '<alignment vertical="center" wrapText="1"'+
+      (horiz?' horizontal="'+horiz+'"':"")+(indent?' indent="'+indent+'"':"")+
+      '/></xf>');
+    xfMap[key]=idx;
+    return idx;
+  }
+  function cellXml(ref,style,v){
+    if(v===""||v===undefined||v===null)
+      return '<c r="'+ref+'" s="'+style+'"/>';
+    if(v instanceof Date){
+      var serial=(Date.UTC(v.getFullYear(),v.getMonth(),v.getDate(),
+        v.getHours(),v.getMinutes(),v.getSeconds())-Date.UTC(1899,11,30))/86400000;
+      return '<c r="'+ref+'" s="'+style+'"><v>'+serial+'</v></c>';
     }
-    xml+=mergedRow("CountDrop — "+sh.name,"Title",Math.max(32,excelTextLines("CountDrop — "+sh.name,totalW)*23+9));
-    xml+=mergedRow(sheetSubtitle(mode),"Sub",Math.max(20,excelTextLines(sheetSubtitle(mode),totalW)*15+6));
-    rowNo++; xml+='<Row ss:Height="8"></Row>';
+    if(typeof v==="number"&&isFinite(v))
+      return '<c r="'+ref+'" s="'+style+'"><v>'+v+'</v></c>';
+    return '<c r="'+ref+'" s="'+style+'" t="inlineStr"><is><t xml:space="preserve">'+
+      escXml(v)+'</t></is></c>';
+  }
+  var usedNames={};
+  function sheetName(name){
+    var n=clean(name).replace(/[\[\]:*?\/\\]/g," ").trim().slice(0,31)||"Sheet";
+    var base=n,i=2;
+    while(usedNames[n.toLowerCase()]){ n=(base.slice(0,28)+" "+i); i++; }
+    usedNames[n.toLowerCase()]=1;
+    return n;
+  }
+  var sheetXmls=[], sheetMeta=[];
+  sheets.forEach(function(sh){
+    var name=sheetName(sh.name);
+    var goldTab=/^(Summary|Monthly Summary|Top |Customer Sheet|(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4})/.test(name);
+    var ncols=sh.widths.length;
+    var totalW=sh.widths.reduce(function(a,b){return a+b;},0);
+    var rowsXml=[], merges=[], r=1, freezeRow=null;
+    function mergedRow(text,style,height){
+      merges.push("A"+r+":"+excelColLetter(ncols)+r);
+      rowsXml.push('<row r="'+r+'" ht="'+height+'" customHeight="1">'+
+        cellXml("A"+r,style,text)+'</row>');
+      r++;
+    }
+    mergedRow("CountDrop — "+name,xf(1,2,0,0,"left"),
+      Math.max(32,excelTextLines("CountDrop — "+name,totalW)*23+9));
+    mergedRow(sheetSubtitle(mode),xf(2,3,0,0,"left"),
+      Math.max(20,excelTextLines(sheetSubtitle(mode),totalW)*15+6));
+    rowsXml.push('<row r="'+r+'" ht="8" customHeight="1"/>'); r++;
     sh.blocks.forEach(function(block){
-      xml+=mergedRow(block.heading,"Heading",
+      mergedRow(block.heading,xf(3,4,0,0,"left"),
         Math.max(block.top?28:24,excelTextLines(block.heading,totalW)*17+8));
-      rowNo++;
-      if(freezeRow===null) freezeRow=rowNo;
-      xml+='<Row ss:Height="'+Math.max(32,excelRowHeight(block.header,sh.widths,false,false))+'">';
+      var headCells="";
       for(var ci=0;ci<ncols;ci++){
         var col=block.header[ci];
-        var hStyle=(col&&/^(#|orders|percent|tadaad|dafa|kul|pakka|mumkin|review|customers)/i.test(col))?"HeaderCenter":"Header";
-        xml+=col?'<Cell ss:StyleID="'+hStyle+'"><Data ss:Type="String">'+xmlEsc(col)+'</Data></Cell>'
-                :'<Cell ss:StyleID="Header"/>';
+        var center=col&&/^(#|orders|percent|tadaad|dafa|kul|pakka|mumkin|review|customers|unique|repeat|amount|uske|city orders|book orders|mahina|date)/i.test(col);
+        headCells+=cellXml(excelColLetter(ci+1)+r,
+          xf(4,3,2,0,center?"center":"left"),col||null);
       }
-      xml+='</Row>';
-      if(!block.rows.length) xml+=mergedRow("Data nahi hai.","Cell",20);
+      rowsXml.push('<row r="'+r+'" ht="'+
+        Math.max(32,excelRowHeight(block.header,sh.widths,false,false))+
+        '" customHeight="1">'+headCells+'</row>');
+      if(freezeRow===null) freezeRow=r;
+      r++;
+      if(!block.rows.length){
+        mergedRow("Data nahi hai.",xf(9,7,1,0,"left"),20);
+      }
       block.rows.forEach(function(row,ri){
         var winner=block.top&&ri===0;
+        var fill=winner?6:(ri%2?5:7);
         if(block.merge){
-          xml+=mergedRow(row[0],ri%2?"Alt":"Cell",excelRowHeight(row,sh.widths,true,winner));
+          mergedRow(row[0],xf(winner?5:0,fill,1,0,"left"),
+            excelRowHeight(row,sh.widths,true,winner));
           return;
         }
-        rowNo++;
-        xml+='<Row ss:Height="'+excelRowHeight(row,sh.widths,false,winner)+'">';
+        var cells="";
         for(var cj=0;cj<ncols;cj++){
-          var v=row[cj];
-          if(v===""||v===undefined||v===null){ xml+='<Cell ss:StyleID="'+(winner?"Winner":(ri%2?"Alt":"Cell"))+'"/>'; continue; }
-          var style=winner?"Winner":(ri%2?"Alt":"Cell");
-          if(typeof v==="number"&&/percent/i.test(block.header[cj]||"")) style="Pct";
-          else if(typeof v==="number") style=winner?"WinnerNum":(ri%2?"NumAlt":"Num");
-          var type=typeof v==="number"?"Number":"String";
-          xml+='<Cell ss:StyleID="'+style+'"><Data ss:Type="'+type+'">'+xmlEsc(v)+'</Data></Cell>';
+          var v=row[cj], header=block.header[cj]||"";
+          var isNum=typeof v==="number", isDate=v instanceof Date;
+          var isPct=isNum&&/percent/i.test(header);
+          var font=isNum?(winner?7:(isPct?8:6)):(winner?5:0);
+          var fmt=isDate?numFmts.date:/number/i.test(header)?numFmts.text:
+                  isPct?numFmts.pct:isNum?(v%1!==0?numFmts.dec:numFmts.int):0;
+          var horiz=isNum?"right":(cj===0&&block.header[0]==="#"?"center":"left");
+          cells+=cellXml(excelColLetter(cj+1)+r,
+            xf(font,fill,1,fmt,horiz,isNum?1:0),v);
         }
-        xml+='</Row>';
+        rowsXml.push('<row r="'+r+'" ht="'+
+          excelRowHeight(row,sh.widths,false,winner)+
+          '" customHeight="1">'+cells+'</row>');
+        r++;
       });
-      rowNo++; xml+='<Row ss:Height="8"></Row>';
+      rowsXml.push('<row r="'+r+'" ht="8" customHeight="1"/>'); r++;
     });
     var freezeCols=sh.freezeCols||0;
-    xml+='</Table><WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">'+
-      '<PageSetup><Layout x:Orientation="'+(sh.landscape?"Landscape":"Portrait")+'"/>'+
-      '<PageMargins x:Left="0.25" x:Right="0.25" x:Top="0.4" x:Bottom="0.4"/></PageSetup>'+
-      '<FitToPage/><FitToWidth>1</FitToWidth><FitToHeight>0</FitToHeight>';
-    if(freezeRow){
-      xml+='<FreezePanes/><FrozenNoSplit/>'+
-        '<SplitHorizontal>'+freezeRow+'</SplitHorizontal>'+
-        (freezeCols?'<SplitVertical>'+freezeCols+'</SplitVertical>':"")+
-        '<TopLeftCell>'+excelColLetter(freezeCols+1)+(freezeRow+1)+'</TopLeftCell>'+
-        '<ActivePane>'+(freezeCols?0:2)+'</ActivePane>';
-    }
-    xml+='<Zoom>'+excelSheetZoom(sh)+'</Zoom><ShowGridlines>0</ShowGridlines>'+
-      '</WorksheetOptions></Worksheet>';
+    var pane=freezeRow?
+      '<pane '+(freezeCols?'xSplit="'+freezeCols+'" ':"")+'ySplit="'+freezeRow+
+      '" topLeftCell="'+excelColLetter(freezeCols+1)+(freezeRow+1)+
+      '" activePane="'+(freezeCols?"bottomRight":"bottomLeft")+'" state="frozen"/>'+
+      '<selection pane="'+(freezeCols?"bottomRight":"bottomLeft")+
+      '" activeCell="'+excelColLetter(freezeCols+1)+(freezeRow+1)+
+      '" sqref="'+excelColLetter(freezeCols+1)+(freezeRow+1)+'"/>':"";
+    var xml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'+
+      '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" '+
+      'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'+
+      '<sheetPr><tabColor rgb="'+(goldTab?GOLD:GREEN)+'"/>'+
+      '<pageSetUpPr fitToPage="1"/></sheetPr>'+
+      '<dimension ref="A1:'+excelColLetter(ncols)+(r-1)+'"/>'+
+      '<sheetViews><sheetView workbookViewId="0" showGridLines="0" zoomScale="'+
+      excelSheetZoom(sh)+'">'+pane+'</sheetView></sheetViews>'+
+      '<sheetFormatPr defaultRowHeight="15"/>'+
+      '<cols>'+sh.widths.map(function(w,i){
+        return '<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>';
+      }).join("")+'</cols>'+
+      '<sheetData>'+rowsXml.join("")+'</sheetData>'+
+      (merges.length?'<mergeCells count="'+merges.length+'">'+
+        merges.map(function(m){return '<mergeCell ref="'+m+'"/>';}).join("")+
+        '</mergeCells>':"")+
+      '<printOptions horizontalCentered="1"/>'+
+      '<pageMargins left="0.25" right="0.25" top="0.4" bottom="0.4" header="0.2" footer="0.2"/>'+
+      '<pageSetup paperSize="9" orientation="'+(sh.landscape?"landscape":"portrait")+
+      '" fitToWidth="1" fitToHeight="0"/>'+
+      '<headerFooter><oddFooter>&amp;CCountDrop Complete Summary — Page &amp;P of &amp;N</oddFooter></headerFooter>'+
+      '</worksheet>';
+    sheetXmls.push(xml);
+    sheetMeta.push({name:name,lastRow:r-1,ncols:ncols});
   });
-  xml+='</Workbook>';
-  saveBlob(new Blob(["\uFEFF"+xml],{type:"application/vnd.ms-excel;charset=utf-8"}),base+".xls");
-  toast("Excel Complete Summary download ho gayi hai ("+(mode==="full"?"Full List":"Sirf Top 10")+").");
+  var stylesXml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'+
+    '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'+
+    '<numFmts count="5">'+
+    '<numFmt numFmtId="164" formatCode="#,##0"/>'+
+    '<numFmt numFmtId="165" formatCode="#,##0.0"/>'+
+    '<numFmt numFmtId="166" formatCode="0.0%"/>'+
+    '<numFmt numFmtId="167" formatCode="dd-mmm-yy hh:mm AM/PM"/>'+
+    '<numFmt numFmtId="168" formatCode="@"/></numFmts>'+
+    '<fonts count="'+fonts.length+'">'+fonts.join("")+'</fonts>'+
+    '<fills count="'+fills.length+'">'+fills.join("")+'</fills>'+
+    '<borders count="'+borders.length+'">'+borders.join("")+'</borders>'+
+    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'+
+    '<cellXfs count="'+xfList.length+'">'+xfList.join("")+'</cellXfs>'+
+    '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>'+
+    '</styleSheet>';
+  var workbookXml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'+
+    '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" '+
+    'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'+
+    '<workbookPr/><bookViews><workbookView activeTab="0"/></bookViews><sheets>'+
+    sheetMeta.map(function(m,i){
+      return '<sheet name="'+escXml(m.name)+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>';
+    }).join("")+'</sheets><definedNames>'+
+    sheetMeta.map(function(m,i){
+      var q="'"+m.name.replace(/'/g,"''")+"'";
+      return '<definedName name="_xlnm.Print_Area" localSheetId="'+i+'">'+q+
+        '!$A$1:$'+excelColLetter(m.ncols)+'$'+m.lastRow+'</definedName>'+
+        '<definedName name="_xlnm.Print_Titles" localSheetId="'+i+'">'+q+
+        '!$1:$2</definedName>';
+    }).join("")+'</definedNames><calcPr calcId="171027"/></workbook>';
+  var relsXml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'+
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+
+    sheetMeta.map(function(m,i){
+      return '<Relationship Id="rId'+(i+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>';
+    }).join("")+
+    '<Relationship Id="rId'+(sheetMeta.length+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>'+
+    '</Relationships>';
+  var contentTypes='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'+
+    '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'+
+    '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'+
+    '<Default Extension="xml" ContentType="application/xml"/>'+
+    '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'+
+    sheetMeta.map(function(m,i){
+      return '<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>';
+    }).join("")+
+    '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+
+    '</Types>';
+  var zip=new JSZip();
+  zip.file("[Content_Types].xml",contentTypes);
+  zip.file("_rels/.rels",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'+
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+
+    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>'+
+    '</Relationships>');
+  zip.file("xl/workbook.xml",workbookXml);
+  zip.file("xl/_rels/workbook.xml.rels",relsXml);
+  zip.file("xl/styles.xml",stylesXml);
+  sheetXmls.forEach(function(xml,i){ zip.file("xl/worksheets/sheet"+(i+1)+".xml",xml); });
+  return zip.generateAsync({type:"blob",mimeType:XLSX_MIME,compression:"DEFLATE"});
 }
 function pdfCell(v,header){
   if(v===""||v===undefined||v===null) return "—";
+  if(v instanceof Date) return dateTimeStr(v);
   if(typeof v==="number"&&/percent/i.test(header||"")) return (Math.round(v*1000)/10)+"%";
   if(typeof v==="number") return fmt(v);
   return String(v);
@@ -3176,10 +3803,22 @@ function downloadPDF(mode){
   toast("Complete Summary print ke liye tayyar hai — browser ke menu se Print karo aur “Save as PDF” chuno. Urdu naam is tareeqay se nahi tootte.");
 }
 $("excelFullBtn").addEventListener("click",function(){ downloadExcel("full"); });
+$("excelMonthlyBtn").addEventListener("click",function(){ downloadExcel("monthly"); });
+$("monthlyExcelBtn").addEventListener("click",function(){ downloadExcel("monthly"); });
 $("excelTopBtn").addEventListener("click",function(){ downloadExcel("top"); });
 $("pdfFullBtn").addEventListener("click",function(){ downloadPDF("full"); });
 $("pdfTopBtn").addEventListener("click",function(){ downloadPDF("top"); });
 $("csvFullBtn").addEventListener("click",function(){ closeDownloadModal(); downloadCSV(); });
+$("labelsBtn").addEventListener("click",function(){
+  closeDownloadModal(); showView("labels");
+  toast("Address Labels tayyar hain — browser ke menu se Print karo, sirf labels print honge.");
+});
+$("sheetLabelsBtn").addEventListener("click",function(){ showView("labels"); });
+$("sheetExcelBtn").addEventListener("click",openDownloadModal);
+$("labelsSheetBtn").addEventListener("click",function(){ showView("customerSheet"); });
+$("labelScope").addEventListener("change",function(){
+  state.labelScope=this.value; renderLabels(stats());
+});
 $("downloadCloseBtn").addEventListener("click",closeDownloadModal);
 $("downloadCloseX").addEventListener("click",closeDownloadModal);
 $("downloadModal").addEventListener("click",function(e){
@@ -3193,6 +3832,7 @@ document.addEventListener("keydown",function(e){
 /* ================= Events + Init ================= */
 function showView(v){
   state.view=v;
+  document.body.setAttribute("data-print",v==="labels"?"labels":"summary");
   document.querySelectorAll(".view").forEach(function(el){
     el.classList.toggle("active",el.id==="view-"+v);
   });
@@ -3254,7 +3894,7 @@ $("cancelClearBtn").addEventListener("click",function(){ $("confirmModal").hidde
 $("confirmClearBtn").addEventListener("click",function(){
   $("confirmModal").hidden=true; unlockPageScroll();
   state.files=[]; state.isSample=false; state.overrides={}; state.corrections={};
-  state.dupOk={}; state.showLimit=60; state.open={}; state.globalQuery="";
+  state.dupOk={}; state.showLimit=60; state.open={}; state.globalQuery=""; state.selectedMonth=null;
   state.globalFrom=""; state.globalTo=""; state.dateFormatChoice=null;
   $("globalSearch").value=""; $("globalFrom").value=""; $("globalTo").value="";
   $("orderSearch").value=""; $("orderFilter").value="all";
@@ -3305,6 +3945,15 @@ document.querySelectorAll(".bottom-bar button").forEach(function(b){
 });
 /* Customer / book history, banners, unclear, duplicates */
 document.addEventListener("click",function(e){
+  var mon=e.target.closest?e.target.closest("[data-month]"):null;
+  if(mon){
+    state.selectedMonth=mon.getAttribute("data-month");
+    if(state.open.monthOrders!==undefined) state.open.monthOrders=0;
+    renderAll();
+    var det=$("monthDetail");
+    if(det) det.scrollIntoView({behavior:"smooth",block:"start"});
+    return;
+  }
   var cust=e.target.closest?e.target.closest("[data-customer]"):null;
   if(cust){ state.detailBack=state.view; renderDetail("customer",cust.getAttribute("data-customer")); return; }
   var book=e.target.closest?e.target.closest("[data-book]"):null;
@@ -3427,6 +4076,7 @@ $("manualAddBtn").addEventListener("click",function(){
   var name=cleanCustomerName($("manualName").value.trim())||$("manualName").value.trim(), phoneRaw=$("manualPhone").value.trim();
   var book=$("manualBook").value.trim(), city=$("manualCity").value.trim();
   var country=$("manualCountry").value.trim()||"Pakistan";
+  var address=$("manualAddress").value.trim()||null;
   var amount=parseInt(($("manualAmount").value||"").replace(/[^0-9]/g,""),10)||null;
   var dateVal=$("manualDate").value;
   var phones=phoneRaw?extractPhones(phoneRaw):[];
@@ -3434,7 +4084,8 @@ $("manualAddBtn").addEventListener("click",function(){
   pushUndo();
   var date=dateVal?new Date(dateVal+"T12:00:00"):new Date();
   var order={id:0,date:date,sender:"Manual",manual:true,
-    text:(book||"Manual Order")+"\n"+name+"\n"+city+(country?", "+country:"")+"\n"+phoneRaw,
+    text:(book||"Manual Order")+"\n"+name+"\n"+(address?address+"\n":"")+city+(country?", "+country:"")+"\n"+phoneRaw,
+    address:address,
     cls:phones.length?"pakka":"mumkin",manualFlag:true,score:phones.length?50:35,
     wajah:["Manual order add kiya gaya"],
     phone:phones.length?phones[0].norm:null,
@@ -3446,7 +4097,7 @@ $("manualAddBtn").addEventListener("click",function(){
     province:null,area:null,amount:amount,done:false};
   order._key="manual|"+date.getTime()+"|"+Math.random().toString(36).slice(2,9);
   state.manualOrders.push(order);
-  ["manualName","manualPhone","manualBook","manualCity","manualAmount"].forEach(function(id){$(id).value="";});
+  ["manualName","manualPhone","manualBook","manualCity","manualAmount","manualAddress"].forEach(function(id){$(id).value="";});
   renderAll();
   toast("Manual order add ho gaya hai.");
 });
