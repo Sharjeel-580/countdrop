@@ -8,7 +8,7 @@
 <title>CountDrop — Drop Your Chat Export. Get Your Order Count.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
 <style>
@@ -121,7 +121,7 @@ a{color:var(--gold2)}
 .purpose a b{color:var(--gold);margin-right:7px;font-family:Marcellus,serif}
 /* ---------- dropzone ---------- */
 .dropcard{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:22px}
-.dropzone{border:1.6px dashed rgba(201,164,92,.55);border-radius:14px;padding:30px 18px;text-align:center;transition:.15s;background:rgba(4,24,15,.35)}
+.dropzone{border:1.6px dashed rgba(201,164,92,.55);border-radius:14px;padding:30px 18px;text-align:center;transition:.15s;background:#fbfcfa}
 .dropzone.drag{border-color:var(--gold2);background:rgba(201,164,92,.12)}
 .dropzone .big{font-family:Marcellus,serif;font-size:23px;margin:10px 0 6px}
 .dropzone p{color:var(--muted);margin:4px 0;font-size:14px;line-height:1.55}
@@ -220,7 +220,7 @@ section{margin-top:0}
 .filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
 .filters input,.filters select{background:rgba(4,24,15,.55);border:1px solid var(--line);border-radius:10px;color:var(--cream);padding:9px 12px}
 .filters input{flex:1;min-width:180px}
-.order{border:1px solid rgba(201,164,92,.18);background:rgba(4,24,15,.35);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.order{border:1px solid rgba(201,164,92,.18);background:#fbfcfa;border-radius:14px;padding:14px 16px;margin-bottom:10px}
 .order .top{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .order .who{font-weight:800;font-size:15.5px}
 .tag{font-size:11px;font-weight:800;letter-spacing:.06em;padding:4px 10px;border-radius:999px;text-transform:uppercase}
@@ -278,7 +278,7 @@ body.modal-open{position:fixed;left:0;right:0;width:100%}
 /* ---------- Customer Sheet: har customer ek saaf row, har cheez alag field ---------- */
 .sheet-grid{display:grid;gap:14px}
 .report-2col{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
-.cust-row{border:1px solid rgba(201,164,92,.22);background:rgba(4,24,15,.35);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.cust-row{border:1px solid rgba(201,164,92,.22);background:#fbfcfa;border-radius:14px;padding:14px 16px;margin-bottom:10px}
 .cust-row.repeat{border-color:var(--gold);background:linear-gradient(165deg,rgba(201,164,92,.14),rgba(4,24,15,.35))}
 .cust-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
 .cust-top .rank{font-size:20px}
@@ -362,10 +362,950 @@ body.modal-open{position:fixed;left:0;right:0;width:100%}
   .form .fsub,.form .disclaimer{color:#444}
 }
 }
+
+/* ============================================================
+   NAYA UI — Pinterest reference se liya gaya saaf card style:
+   halka background, safed gol cards, bare pill button,
+   pastel tiles, bara text. Rang/pehchan CountDrop ki apni.
+   ============================================================ */
+:root{
+  --bg:#f3f4f0; --bg2:#e9ede6; --card:#ffffff; --card2:#ffffff;
+  --line:#dddcd2; --gold:#0b6b4f; --gold2:#0b6b4f; --cream:#171a17;
+  --muted:#4c554e; --dim:#6b756d; --green:#0b6b4f; --amber:#9a6206;
+  --rose:#b23a2e; --radius:24px;
+  --shadow:0 10px 30px rgba(23,40,30,.08),0 2px 6px rgba(23,40,30,.05);
+  --shadow3d:0 6px 0 rgba(11,60,44,.22),0 14px 24px rgba(23,40,30,.16);
+}
+body{background:linear-gradient(180deg,#f7f8f4,var(--bg) 340px,var(--bg2));
+  color:var(--cream);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:17px;line-height:1.55}
+h1,h2,h3,.brand .name,.winner .wo,.kpi .n,.mini .n,.rank,.row .val .c,.prow .pc,
+.side-nav .badge,.month-btn .mc,.list-toggle .cnt{font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em}
+button,input,select,textarea{min-height:52px;font-size:16px}
+a{color:var(--gold)}
+:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+
+/* 3D button + dropdown: halki depth, shadow, dabne par neeche */
+.btn,.side-nav button,.list-toggle,.month-btn,.quick-tile,.time-tabs button,
+.bottom-bar button,.purpose a,select,input[type="search"],input[type="date"]{
+  transition:transform .08s ease,box-shadow .08s ease,background .15s ease}
+.btn{background:linear-gradient(180deg,#12805f,#0b6b4f);color:#fff;border:0;
+  border-radius:999px;padding:15px 26px;font-weight:800;font-size:16.5px;
+  box-shadow:0 5px 0 #07402f,0 12px 20px rgba(11,107,79,.28)}
+.btn:hover{filter:brightness(1.05)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #07402f,0 4px 8px rgba(11,107,79,.25)}
+.btn.ghost{background:#fff;color:var(--cream);border:2px solid #d8d8ce;
+  box-shadow:0 5px 0 #cfcfc2,0 12px 20px rgba(23,40,30,.10)}
+.btn.ghost:hover{background:#f4f6f1}
+.btn.ghost:active{transform:translateY(4px);box-shadow:0 1px 0 #cfcfc2,0 4px 8px rgba(23,40,30,.10)}
+.btn.danger{background:#fff;color:var(--rose);border:2px solid #efc4bd;
+  box-shadow:0 5px 0 #e3b3ab,0 12px 20px rgba(178,58,46,.12)}
+.btn.danger:active{transform:translateY(4px);box-shadow:0 1px 0 #e3b3ab}
+.btn.small{padding:12px 20px;font-size:15.5px;border-radius:999px;min-height:52px}
+select,input[type="search"],input[type="date"],input[type="text"],textarea,
+.filters input,.filters select,.global-filter input,.daterange input,
+.edit-grid input,.label-controls select{
+  background:#fff!important;border:2px solid #d8d8ce!important;color:var(--cream)!important;
+  border-radius:16px!important;padding:13px 16px!important;min-height:56px;
+  box-shadow:0 4px 0 #d5d5c8,0 10px 18px rgba(23,40,30,.07)}
+select{appearance:none;-webkit-appearance:none;cursor:pointer;font-weight:700;
+  background-image:linear-gradient(45deg,transparent 50%,#171a17 50%),linear-gradient(135deg,#171a17 50%,transparent 50%)!important;
+  background-position:calc(100% - 22px) 50%,calc(100% - 15px) 50%!important;
+  background-size:7px 7px!important;background-repeat:no-repeat!important;padding-right:42px!important}
+select:active,input:active{transform:translateY(2px);box-shadow:0 2px 0 #d5d5c8}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+  .btn:active,.quick-tile:active{transform:none}
+}
+
+/* Upar wali patti */
+.topbar{height:auto;min-height:74px;padding:12px 20px;background:rgba(255,255,255,.94);
+  border-bottom:1px solid var(--line);box-shadow:0 6px 24px rgba(23,40,30,.06)}
+.brand .drop{width:50px;height:50px;border:0;border-radius:16px;background:#0b6b4f;
+  box-shadow:0 5px 0 #07402f,0 12px 20px rgba(11,107,79,.25)}
+.brand .drop svg path{stroke:#fff}
+.brand .name{font-size:27px;font-weight:800;letter-spacing:-.02em}
+.brand .name span{color:var(--gold)}
+.sample-badge{background:#f2b705;color:#241a00;box-shadow:0 4px 0 #c79300}
+.menu-btn{background:#fff;border:2px solid #d8d8ce;color:var(--cream);border-radius:16px;
+  min-width:54px;min-height:54px;box-shadow:0 5px 0 #cfcfc2}
+.top-actions{gap:10px}
+
+/* Layout + side menu (bare, saaf button) */
+.shell{max-width:1280px;padding:24px 20px 64px;grid-template-columns:258px minmax(0,1fr);gap:20px}
+.sidebar{top:98px;max-height:calc(100vh - 118px);background:#fff;border:1px solid var(--line);
+  border-radius:28px;padding:16px;box-shadow:var(--shadow)}
+.side-nav{gap:8px}
+.side-nav button{min-height:58px;padding:14px 16px;border-radius:18px;color:var(--cream);
+  font-size:16px;background:#f4f6f1;border:2px solid transparent;
+  box-shadow:0 4px 0 #dcdccf}
+.side-nav button:hover{background:#eaf2ec}
+.side-nav button:active{transform:translateY(3px);box-shadow:0 1px 0 #dcdccf}
+.side-nav button.active{background:#171a17;color:#fff;border-color:#171a17;
+  box-shadow:0 5px 0 #000,0 12px 20px rgba(0,0,0,.22)}
+.side-nav .badge{color:#e8f5ee;background:#12805f;border-radius:999px;padding:2px 10px;
+  font-size:14px;font-weight:800}
+.side-nav button:not(.active) .badge{background:#dff0e6;color:#0b6b4f}
+.side-note{font-size:13.5px;color:var(--muted)}
+.global-filter label{font-size:14px;color:var(--cream)}
+.gf-note{font-size:13px}
+.side-actions .btn{width:100%}
+
+/* Cards / panels */
+.panel,.dropcard{background:#fff;border:1px solid var(--line);border-radius:28px;
+  padding:24px;box-shadow:var(--shadow)}
+details.panel{background:#fff!important}
+.sec-head{border-bottom:0;padding-bottom:6px;margin-bottom:20px;align-items:center}
+.sec-head h2{font-size:clamp(28px,3.6vw,38px)}
+.sec-head .hint{font-size:15px;color:var(--muted)}
+.privacy-banner{background:#e2f2e7;border:2px solid #bfe3cd;color:#0b4d38;border-radius:20px;
+  padding:16px 20px;font-size:16px}
+.check-banner{background:#fff3d6;border:2px solid #f2cf7a;border-radius:20px;padding:18px 20px;font-size:16px}
+.check-banner b{color:#7a5200}
+.dropzone{border:3px dashed #9fc9b2;border-radius:24px;padding:38px 20px;background:#f2f8f3}
+.dropzone.drag{border-color:var(--gold);background:#e2f2e7}
+.dropzone .big{font-size:28px;font-weight:800}
+.dropzone p{font-size:16px;color:var(--muted)}
+.privacy{font-size:14.5px;color:var(--muted)}
+.fileitem{background:#f7f8f4;border:1px solid var(--line);border-radius:18px;padding:14px 16px;font-size:15px}
+.fileitem .st{color:var(--gold)}
+
+/* Winner cards — pastel tiles */
+.winners{gap:16px}
+.winner{border:0;border-radius:28px;padding:24px 22px;box-shadow:var(--shadow)}
+.winner:before{display:none}
+.winner:nth-child(1){background:linear-gradient(160deg,#dff3e4,#cdeed8)}
+.winner:nth-child(2){background:linear-gradient(160deg,#ffe9d6,#ffdcbd)}
+.winner:nth-child(3){background:linear-gradient(160deg,#e7e2fb,#d9d0f7)}
+.winner:nth-child(4){background:linear-gradient(160deg,#dceffb,#c6e4f8)}
+.winner .wl{color:#3d4a41;font-size:13px}
+.winner .wn{color:#171a17}
+.winner .wo{color:#0b6b4f;font-weight:800}
+.winner .wo small{color:#3d4a41}
+.winner .wm{color:#3d4a41;font-size:14px}
+.kpis{gap:14px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:var(--shadow)}
+.kpi .n{color:var(--cream);font-weight:800;font-size:38px}
+.kpi .l{font-size:15px;color:var(--cream)}
+.kpi .s{font-size:13.5px;color:var(--muted)}
+.range-note{font-size:14.5px;color:var(--muted)}
+.minis{gap:14px}
+.mini{background:#f7f8f4;border:1px solid var(--line);border-radius:22px;padding:18px}
+.mini .n{color:var(--cream);font-weight:800}
+.mini .n span{color:var(--gold);font-size:18px}
+.mini .l{font-size:14px;color:var(--muted)}
+
+/* Quick access tiles — sab kuch samne, ek tap */
+.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.quick-tile{text-align:left;border:0;border-radius:24px;padding:20px 18px;min-height:118px;
+  color:#171a17;box-shadow:0 6px 0 rgba(23,40,30,.18),0 16px 26px rgba(23,40,30,.12);
+  display:flex;flex-direction:column;gap:6px;justify-content:center}
+.quick-tile:active{transform:translateY(5px);box-shadow:0 1px 0 rgba(23,40,30,.18),0 6px 12px rgba(23,40,30,.12)}
+.quick-tile .qt{font-size:19px;font-weight:800;line-height:1.25}
+.quick-tile .qs{font-size:14px;color:#3d4a41;line-height:1.45;font-weight:600}
+.quick-tile .qn{font-size:30px;font-weight:800;line-height:1;color:#0b6b4f}
+.qt-mint{background:linear-gradient(160deg,#dff3e4,#cdeed8)}
+.qt-peach{background:linear-gradient(160deg,#ffe9d6,#ffdcbd)}
+.qt-lilac{background:linear-gradient(160deg,#e7e2fb,#d9d0f7)}
+.qt-sky{background:linear-gradient(160deg,#dceffb,#c6e4f8)}
+.qt-rose{background:linear-gradient(160deg,#ffe0dc,#ffc9c2)}
+.qt-sun{background:linear-gradient(160deg,#fff0bf,#ffe28f)}
+.qt-dark{background:linear-gradient(160deg,#1d2b23,#101a14);color:#fff}
+.qt-dark .qs{color:#cfe0d4}.qt-dark .qn{color:#8fe0b8}
+
+/* Finder */
+.finder-grid{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:12px;align-items:end}
+.finder-grid label{font-size:14px;font-weight:800;display:grid;gap:7px}
+.finder-results{margin-top:16px;display:grid;gap:12px}
+.finder-card{border:1px solid var(--line);background:#fbfcfa;border-radius:22px;padding:18px}
+.finder-card .who{font-size:20px;font-weight:800}
+
+/* Lists / rows / graph */
+.list-toggle{background:#fff;border:2px solid #d8d8ce;border-radius:20px;padding:18px 20px;
+  color:var(--cream);font-size:18px;min-height:68px;
+  box-shadow:0 5px 0 #cfcfc2,0 12px 20px rgba(23,40,30,.08)}
+.list-toggle:hover{background:#f4f6f1}
+.list-toggle:active{transform:translateY(4px);box-shadow:0 1px 0 #cfcfc2}
+.list-toggle .cnt{color:var(--gold);font-weight:800;font-size:24px}
+.list-toggle .hint2{font-size:13.5px;color:var(--muted)}
+.list-toggle .chev{color:var(--gold);font-size:24px}
+.row{padding:16px 8px;border-bottom:1px solid #e7e7dc;gap:14px}
+.row .main{font-size:18px}
+.row .meta{font-size:14.5px;color:var(--muted)}
+.row .val .c{color:var(--gold);font-weight:800;font-size:26px}
+.row .val .p{font-size:13.5px;color:var(--muted)}
+.rank{color:#8a938b;font-weight:800;font-size:19px}
+.bar{height:10px;background:#e9ede6}
+.bar i{background:linear-gradient(90deg,#12805f,#35b586)}
+.row.first{background:#eef7f0;border-radius:18px;padding-left:14px;padding-right:14px}
+.row.first .main{color:var(--cream);font-size:21px}
+.row.first .rank{color:var(--gold)}
+.graph-row{padding:14px 8px;border-bottom:1px solid #e7e7dc}
+.graph-row .gbar{height:18px;background:#e9ede6}
+.graph-row .gbar i{background:linear-gradient(90deg,#12805f,#35b586)}
+.graph-row.first .main{color:var(--cream)}
+.prow{padding:12px 4px;border-bottom:1px solid #e7e7dc}
+.prow .pl{font-size:16px}
+.prow .pc{color:var(--gold);font-weight:800;font-size:22px}
+.prow .pc small{font-size:12.5px;color:var(--muted)}
+.empty{color:var(--muted);font-size:16px;padding:32px 12px}
+.note{color:var(--muted);font-size:15px}
+.note b{color:var(--cream)}
+.linklike{color:var(--cream)}
+.linklike:hover{color:var(--gold)}
+.time-tabs{gap:10px}
+.time-tabs button{background:#fff;border:2px solid #d8d8ce;color:var(--cream);
+  border-radius:999px;padding:14px 26px;min-height:58px;font-size:16.5px;
+  box-shadow:0 5px 0 #cfcfc2}
+.time-tabs button.active{background:#171a17;color:#fff;box-shadow:0 5px 0 #000}
+.time-tabs button:active{transform:translateY(4px);box-shadow:0 1px 0 #cfcfc2}
+
+/* Orders + alag alag fields */
+.order,.cust-row{border:1px solid var(--line);background:#fbfcfa;border-radius:24px;
+  padding:20px;margin-bottom:14px;box-shadow:0 6px 18px rgba(23,40,30,.05)}
+.cust-row.repeat{border:2px solid #9fc9b2;background:linear-gradient(165deg,#eef7f0,#fff)}
+.order .who,.cust-top .who{font-size:19px}
+.order .meta{font-size:15px;color:var(--muted)}
+.order .meta b{color:var(--cream)}
+.tag{font-size:12px;padding:6px 12px}
+.tag.pakka{background:#dff3e4;color:#0b6b4f;border:1px solid #9fc9b2}
+.tag.mumkin{background:#fff0bf;color:#7a5200;border:1px solid #f2cf7a}
+.tag.review{background:#ffe0dc;color:#b23a2e;border:1px solid #efc4bd}
+.wajah span{color:#0b6b4f;border:1px solid #bfe3cd;background:#eef7f0;font-size:13px;padding:5px 12px}
+.classline{font-size:16px;color:var(--muted)}
+.classline .g b{color:#0b6b4f}.classline .a b{color:#9a6206}
+.classline .r b{color:#b23a2e}.classline .d b{color:var(--cream)}
+.msg-pre{background:#f4f6f1;border:1px solid var(--line);color:var(--muted);border-radius:16px;font-size:14px}
+.edit-grid label{font-size:14px;color:var(--cream)}
+.cust-fields{gap:14px 18px}
+.cust-fields .fl{color:#6b756d;font-size:12px}
+.cust-fields .fv{color:var(--cream);font-size:16px}
+.cust-fields .fv.dim{color:var(--dim)}
+.field-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 18px;margin-top:14px}
+.field-grid .f{background:#f4f6f1;border-radius:16px;padding:12px 14px;min-width:0}
+.field-grid .f.wide{grid-column:span 2}
+.field-grid .fl{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#6b756d}
+.field-grid .fv{font-size:16.5px;font-weight:700;line-height:1.5;word-break:break-word;margin-top:3px}
+.range-result{background:#f7f8f4;border:1px solid var(--line);border-radius:20px;padding:18px;font-size:15.5px}
+.range-result b{color:var(--gold);font-weight:800;font-size:23px}
+
+/* Complete Summary ke alag alag hisse */
+.summary-sections{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.summary-card{background:#fff;border:1px solid var(--line);border-radius:28px;padding:24px;box-shadow:var(--shadow)}
+.summary-card h3{font-size:23px;margin-bottom:4px}
+.summary-card .sub{color:var(--muted);font-size:14.5px;margin:0 0 14px}
+.summary-card .actions{margin-top:16px}
+.mini-list{display:grid;gap:0}
+.mini-list .ml-row{display:flex;gap:12px;align-items:center;padding:11px 2px;border-bottom:1px solid #e7e7dc}
+.mini-list .ml-row:last-child{border-bottom:0}
+.mini-list .ml-name{font-weight:700;font-size:16.5px;min-width:0;word-break:break-word}
+.mini-list .ml-meta{color:var(--muted);font-size:13.5px}
+.mini-list .ml-val{margin-left:auto;font-weight:800;color:var(--gold);font-size:20px;white-space:nowrap}
+
+/* Month compare + month buttons */
+.month-grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.month-btn{background:#f7f8f4;border:2px solid #e0e0d2;border-radius:24px;padding:18px;color:var(--cream);
+  min-height:118px;box-shadow:0 5px 0 #d5d5c8}
+.month-btn:hover{background:#eef7f0}
+.month-btn:active{transform:translateY(4px);box-shadow:0 1px 0 #d5d5c8}
+.month-btn.active{background:#171a17;border-color:#171a17;color:#fff;box-shadow:0 6px 0 #000}
+.month-btn.active .ms{color:#cfe0d4}
+.month-btn .ml{font-size:18px}
+.month-btn .mc{color:var(--gold);font-weight:800;font-size:30px}
+.month-btn.active .mc{color:#8fe0b8}
+.month-btn .ms{font-size:13.5px;color:var(--muted)}
+.compare-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.compare-card{background:#f7f8f4;border:1px solid var(--line);border-radius:22px;padding:18px}
+.compare-card .cl{font-size:14px;font-weight:800;color:var(--muted)}
+.compare-card .cv{font-size:32px;font-weight:800;margin:4px 0}
+.compare-card .cd{font-size:15px;font-weight:800}
+.cd.up{color:#0b6b4f}.cd.down{color:#b23a2e}.cd.flat{color:var(--muted)}
+.day-grid{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.day-btn{background:#fff;border:2px solid #d8d8ce;border-radius:999px;padding:12px 20px;
+  min-height:56px;font-weight:800;font-size:15.5px;color:var(--cream);
+  box-shadow:0 5px 0 #cfcfc2}
+.day-btn.active{background:#171a17;color:#fff;box-shadow:0 5px 0 #000}
+.day-btn:active{transform:translateY(4px);box-shadow:0 1px 0 #cfcfc2}
+
+/* Address labels: From upar, To neeche */
+.labels-grid{gap:18px}
+.addr-label{border:2.5px dashed #7d8a80;border-radius:18px;padding:22px;background:#fff;color:#171a17}
+.addr-label .al-from{border-bottom:2px solid #171a17;padding-bottom:12px;margin-bottom:14px}
+.addr-label .al-tag{display:inline-block;background:#171a17;color:#fff;font-weight:800;
+  font-size:13px;letter-spacing:.14em;padding:5px 14px;border-radius:999px;margin-bottom:8px}
+.addr-label .al-to .al-tag{background:#0b6b4f}
+.addr-label .al-from-name{font-size:19px;font-weight:800}
+.addr-label .al-from-addr{font-size:15.5px;line-height:1.55}
+.addr-label .al-from-phone{font-size:17px;font-weight:800;margin-top:3px}
+.addr-label .al-name{font-size:24px;color:#171a17}
+.addr-label .al-addr{font-size:17.5px;color:#171a17}
+.addr-label .al-city{font-size:19px;color:#0b6b4f}
+.addr-label .al-phone{font-size:25px;color:#171a17}
+.addr-label .al-meta{font-size:13.5px;color:#4c554e;border-top:1px solid #dddcd2}
+.sender-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sender-grid label{font-size:14.5px;font-weight:800;display:grid;gap:7px}
+.sender-grid .wide{grid-column:1/-1}
+.label-controls label{font-size:14.5px;color:var(--cream)}
+
+/* Form / modal / toast */
+.form{background:#fff;border:2px solid #171a17;border-radius:24px;padding:32px}
+.form:before{display:none}
+.form .fbrand{color:var(--gold);font-weight:800}
+.form th{color:var(--gold);border-bottom:2px solid #171a17}
+.form td{border-bottom:1px solid #e7e7dc}
+.form .disclaimer{color:var(--muted);border-top:1px solid var(--line)}
+.method .panel h3{color:var(--cream)}
+.method p{color:var(--muted);font-size:15px}
+.modal{background:#fff;border:0;border-radius:30px;padding:30px;box-shadow:0 30px 70px rgba(0,0,0,.28)}
+.modal h3{color:var(--cream)}
+.modal p{color:var(--muted);font-size:16px}
+.modal p b{color:var(--cream)}
+.modal-head{border-bottom:1px solid var(--line)}
+.modal-close{border:2px solid #d8d8ce;background:#fff;color:var(--cream);
+  box-shadow:0 4px 0 #cfcfc2;width:52px;height:52px}
+.toast{background:#171a17;border:0;color:#fff;border-radius:999px;padding:16px 26px;font-size:16px;
+  box-shadow:0 16px 36px rgba(0,0,0,.28);bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.backdrop{background:rgba(20,28,22,.45)}
+#printComplete h3{color:var(--cream)}
+#printComplete h4{color:var(--gold)}
+#printComplete th{background:#171a17;color:#fff;border-bottom:2px solid #0b6b4f}
+#printComplete td{border-bottom:1px solid #e7e7dc}
+#printComplete tr.winner-row td{background:#eef7f0}
+.table-wrap{border-color:var(--line);border-radius:18px}
+
+/* Phone */
+@media(max-width:1100px){.quick-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:900px){
+  .summary-sections{grid-template-columns:1fr}
+  .finder-grid{grid-template-columns:1fr 1fr}
+  .compare-grid{grid-template-columns:1fr 1fr}
+  .field-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:860px){
+  .shell{padding:16px 14px 56px}
+  .sidebar{top:0;bottom:0;width:min(320px,88vw);border-radius:0 28px 28px 0;z-index:70}
+  .topbar{min-height:66px;padding:10px 12px;gap:8px}
+  .brand .name{font-size:21px}
+  .top-actions .btn{padding:11px 15px;font-size:14.5px;min-height:52px}
+}
+@media(max-width:560px){
+  body{font-size:16.5px;padding-bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .quick-grid{grid-template-columns:1fr 1fr;gap:12px}
+  .quick-tile{min-height:112px;padding:17px 15px;border-radius:22px}
+  .quick-tile .qt{font-size:17.5px}
+  .panel,.dropcard{padding:20px 17px;border-radius:24px}
+  .summary-card{padding:20px 17px;border-radius:24px}
+  .kpis{grid-template-columns:1fr 1fr}
+  .finder-grid{grid-template-columns:1fr}
+  .sender-grid{grid-template-columns:1fr}
+  .field-grid .f.wide{grid-column:span 2}
+  .bottom-bar{background:rgba(255,255,255,.97);border-top:1px solid var(--line);
+    box-shadow:0 -8px 28px rgba(23,40,30,.10);padding:8px 8px
+    calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .bottom-bar button{color:var(--muted);font-size:13.5px;padding:13px 2px;min-height:58px;border-radius:16px}
+  .bottom-bar button.active{color:#fff;background:#171a17;box-shadow:0 4px 0 #000}
+  .toast{bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .sec-head h2{font-size:28px}
+  .winner .wn{font-size:27px}
+}
+@media print{
+  .quick-grid,.finder-panel{display:none!important}
+  .addr-label{background:#fff;border:2px dashed #555;color:#000}
+  .addr-label .al-tag{background:#000;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .addr-label .al-to .al-tag{background:#0b6b4f}
+  .addr-label .al-from{border-bottom:2px solid #000}
+  .addr-label .al-from-name,.addr-label .al-from-addr,.addr-label .al-from-phone,
+  .addr-label .al-name,.addr-label .al-addr,.addr-label .al-phone{color:#000}
+  .addr-label .al-city{color:#000}
+}
+
+/* ============================================================
+   FINAL STYLE — Pinterest reference: dark glass cards, ek neon
+   accent, bare bold KPI numbers, gol corners, naram shadow.
+   Dropdown dark pill + rangdaar glow 3D floating, khula menu
+   frosted glass panel. Status pill: hara / peela / laal.
+   ============================================================ */
+:root{
+  --bg:#070b10; --bg2:#05080c; --card:rgba(255,255,255,.055); --card2:rgba(255,255,255,.07);
+  --line:rgba(255,255,255,.13); --gold:#2ee6a8; --gold2:#2ee6a8; --cream:#f4f8f5;
+  --muted:#b3c0b6; --dim:#8fa398; --green:#2ee6a8; --amber:#ffd23e; --rose:#ff6b5e;
+  --neon:#2ee6a8; --neon-dark:#0a7a56;
+  --shadow:0 22px 48px rgba(0,0,0,.45),0 4px 14px rgba(0,0,0,.35);
+  --glass:rgba(255,255,255,.055);
+}
+body{background:
+  radial-gradient(900px 520px at 88% -120px, rgba(46,230,168,.16), transparent 62%),
+  radial-gradient(760px 560px at -12% 34%, rgba(124,92,255,.13), transparent 62%),
+  radial-gradient(700px 500px at 108% 78%, rgba(0,190,255,.09), transparent 62%),
+  linear-gradient(180deg,#0a0f16,var(--bg) 420px,var(--bg2));
+  color:var(--cream)}
+a{color:var(--neon)}
+:focus-visible{outline:3px solid var(--neon);outline-offset:2px}
+
+/* 3D floating button + dropdown pill, neeche neon glow */
+.btn{background:linear-gradient(180deg,#5ff2c0,#1fd69a);color:#03251a;border:0;
+  box-shadow:0 6px 0 var(--neon-dark),0 20px 36px rgba(46,230,168,.34)}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--neon-dark),0 8px 16px rgba(46,230,168,.30)}
+.btn.ghost{background:rgba(255,255,255,.07);color:var(--cream);border:1.5px solid rgba(255,255,255,.18);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 6px 0 rgba(0,0,0,.55),0 18px 32px rgba(46,230,168,.16)}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+.btn.ghost:active{transform:translateY(5px);box-shadow:0 1px 0 rgba(0,0,0,.55),0 8px 16px rgba(46,230,168,.14)}
+.btn.danger{background:rgba(255,107,94,.10);color:#ffb3ab;border:1.5px solid rgba(255,107,94,.45);
+  box-shadow:0 6px 0 rgba(120,20,12,.65),0 18px 32px rgba(255,107,94,.18)}
+.btn.danger:active{transform:translateY(5px);box-shadow:0 1px 0 rgba(120,20,12,.65)}
+select,input[type="search"],input[type="date"],input[type="text"],textarea,
+.filters input,.filters select,.global-filter input,.daterange input,
+.edit-grid input,.label-controls select{
+  background:rgba(13,20,27,.88)!important;border:1.5px solid rgba(255,255,255,.18)!important;
+  color:var(--cream)!important;border-radius:999px!important;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 6px 0 rgba(0,0,0,.55),0 18px 34px rgba(46,230,168,.18)}
+textarea{border-radius:22px!important}
+select{background-image:linear-gradient(45deg,transparent 50%,#2ee6a8 50%),linear-gradient(135deg,#2ee6a8 50%,transparent 50%)!important}
+select option{background:#0d141b;color:#f4f8f5}
+input::placeholder,textarea::placeholder{color:#7e8f84}
+select:active,input:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.55),0 10px 20px rgba(46,230,168,.16)}
+
+/* Upar wali patti — frosted glass */
+.topbar{background:rgba(7,11,16,.78);border-bottom:1px solid var(--line);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  box-shadow:0 14px 36px rgba(0,0,0,.4)}
+.brand .drop{background:linear-gradient(160deg,#5ff2c0,#12b981);
+  box-shadow:0 6px 0 var(--neon-dark),0 18px 32px rgba(46,230,168,.35)}
+.brand .drop svg path{stroke:#03251a}
+.brand .name span{color:var(--neon)}
+.sample-badge{background:var(--amber);color:#2a1e00;box-shadow:0 5px 0 #b98f00,0 14px 26px rgba(255,210,62,.3)}
+.menu-btn{background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.18);color:var(--cream);
+  box-shadow:0 6px 0 rgba(0,0,0,.55),0 16px 28px rgba(46,230,168,.16)}
+
+/* Side menu — dark glass */
+.sidebar{background:var(--glass);border:1px solid var(--line);box-shadow:var(--shadow);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.side-nav button{background:rgba(255,255,255,.05);color:var(--cream);
+  border:1.5px solid rgba(255,255,255,.10);box-shadow:0 5px 0 rgba(0,0,0,.5)}
+.side-nav button:hover{background:rgba(255,255,255,.10)}
+.side-nav button:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.5)}
+.side-nav button.active{background:linear-gradient(180deg,#5ff2c0,#1fd69a);color:#03251a;border-color:transparent;
+  box-shadow:0 6px 0 var(--neon-dark),0 18px 34px rgba(46,230,168,.34)}
+.side-nav .badge{background:rgba(46,230,168,.18);color:var(--neon)}
+.side-nav button.active .badge{background:rgba(3,37,26,.22);color:#03251a}
+.side-note,.gf-note{color:var(--muted)}
+
+/* Glass cards / panels */
+.panel,.dropcard,.summary-card{background:var(--glass);border:1px solid var(--line);
+  box-shadow:var(--shadow);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+details.panel{background:var(--glass)!important}
+.sec-head .hint{color:var(--muted)}
+.privacy-banner{background:rgba(46,230,168,.10);border:1.5px solid rgba(46,230,168,.4);color:#c9f7e3}
+.check-banner{background:rgba(255,210,62,.10);border:1.5px solid rgba(255,210,62,.45);color:var(--cream)}
+.check-banner b{color:var(--amber)}
+.dropzone{border:2.5px dashed rgba(46,230,168,.5);background:rgba(46,230,168,.05)}
+.dropzone.drag{border-color:var(--neon);background:rgba(46,230,168,.13)}
+.dropzone p,.privacy{color:var(--muted)}
+.fileitem{background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.fileitem .st{color:var(--neon)}
+
+/* Winner + KPI — bare bold numbers */
+.winner{border:1px solid var(--line);box-shadow:var(--shadow);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.winner:nth-child(1){background:linear-gradient(160deg,rgba(46,230,168,.20),rgba(255,255,255,.04))}
+.winner:nth-child(2){background:linear-gradient(160deg,rgba(255,159,67,.20),rgba(255,255,255,.04))}
+.winner:nth-child(3){background:linear-gradient(160deg,rgba(150,120,255,.22),rgba(255,255,255,.04))}
+.winner:nth-child(4){background:linear-gradient(160deg,rgba(0,190,255,.18),rgba(255,255,255,.04))}
+.winner .wl{color:var(--muted)}
+.winner .wn{color:var(--cream)}
+.winner .wo{color:var(--neon);font-size:36px;text-shadow:0 0 24px rgba(46,230,168,.45)}
+.winner .wo small{color:var(--muted)}
+.winner .wm{color:var(--muted)}
+.kpi{background:var(--glass);border:1px solid var(--line);box-shadow:var(--shadow);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.kpi .n{color:#fff;font-size:46px;letter-spacing:-.03em;text-shadow:0 0 26px rgba(46,230,168,.35)}
+.kpi .l{color:var(--cream)}
+.kpi .s,.range-note{color:var(--muted)}
+.mini{background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.mini .n{color:#fff;font-size:34px}
+.mini .n span{color:var(--neon)}
+.mini .l{color:var(--muted)}
+
+/* Quick tiles — dark glass, neon kinari */
+.quick-tile{color:var(--cream);border:1px solid var(--line);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:0 7px 0 rgba(0,0,0,.55),0 22px 38px rgba(0,0,0,.42)}
+.quick-tile:active{transform:translateY(6px);box-shadow:0 1px 0 rgba(0,0,0,.55),0 10px 20px rgba(46,230,168,.22)}
+.quick-tile .qs{color:var(--muted)}
+.quick-tile .qn{color:var(--neon)}
+.qt-mint{background:linear-gradient(160deg,rgba(46,230,168,.20),rgba(255,255,255,.04))}
+.qt-peach{background:linear-gradient(160deg,rgba(255,159,67,.20),rgba(255,255,255,.04))}
+.qt-lilac{background:linear-gradient(160deg,rgba(150,120,255,.22),rgba(255,255,255,.04))}
+.qt-sky{background:linear-gradient(160deg,rgba(0,190,255,.18),rgba(255,255,255,.04))}
+.qt-rose{background:linear-gradient(160deg,rgba(255,107,94,.18),rgba(255,255,255,.04))}
+.qt-sun{background:linear-gradient(160deg,rgba(255,210,62,.18),rgba(255,255,255,.04))}
+.qt-dark{background:linear-gradient(160deg,rgba(46,230,168,.30),rgba(10,20,16,.65));color:#fff}
+.qt-dark .qs{color:#c9f7e3}.qt-dark .qn{color:var(--neon)}
+
+/* Finder */
+.finder-card{border:1px solid var(--line);background:rgba(255,255,255,.045)}
+.finder-card .who{color:var(--cream)}
+
+/* Dropdown list: dark pill + glow, khula menu frosted glass */
+.list-toggle{background:rgba(13,20,27,.9);border:1.5px solid rgba(255,255,255,.18);
+  border-radius:999px;color:var(--cream);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:0 7px 0 rgba(0,0,0,.6),0 22px 38px rgba(46,230,168,.22)}
+.list-toggle:hover{background:rgba(20,30,40,.95)}
+.list-toggle:active{transform:translateY(5px);box-shadow:0 2px 0 rgba(0,0,0,.6),0 12px 22px rgba(46,230,168,.2)}
+.list-toggle .cnt{color:var(--neon);text-shadow:0 0 18px rgba(46,230,168,.5)}
+.list-toggle .hint2{color:var(--muted)}
+.list-toggle .chev{color:var(--neon)}
+.list-toggle[aria-expanded="true"]+div{
+  background:rgba(16,24,32,.82);border:1px solid var(--line);border-radius:26px;
+  padding:14px 16px;margin-top:14px!important;
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  box-shadow:0 26px 52px rgba(0,0,0,.5),0 0 0 1px rgba(46,230,168,.08),0 18px 40px rgba(46,230,168,.12)}
+.row{border-bottom:1px solid rgba(255,255,255,.09)}
+.row .meta{color:var(--muted)}
+.row .val .c{color:var(--neon);text-shadow:0 0 18px rgba(46,230,168,.4)}
+.row .val .p{color:var(--muted)}
+.rank{color:#71837a}
+.bar{background:rgba(255,255,255,.10)}
+.bar i{background:linear-gradient(90deg,#12b981,var(--neon));box-shadow:0 0 14px rgba(46,230,168,.55)}
+.row.first{background:rgba(46,230,168,.10)}
+.row.first .main{color:#fff}
+.row.first .rank{color:var(--neon)}
+.graph-row{border-bottom:1px solid rgba(255,255,255,.09)}
+.graph-row .gbar{background:rgba(255,255,255,.10)}
+.graph-row .gbar i{background:linear-gradient(90deg,#12b981,var(--neon));box-shadow:0 0 16px rgba(46,230,168,.55)}
+.graph-row.first .main{color:#fff}
+.prow{border-bottom:1px solid rgba(255,255,255,.09)}
+.prow .pc{color:var(--neon)}
+.prow .pc small{color:var(--muted)}
+.empty{color:var(--muted)}
+.note{color:var(--muted)}
+.note b{color:var(--cream)}
+.linklike{color:var(--cream)}
+.linklike:hover{color:var(--neon)}
+.time-tabs button{background:rgba(13,20,27,.9);border:1.5px solid rgba(255,255,255,.18);color:var(--cream);
+  box-shadow:0 6px 0 rgba(0,0,0,.6),0 18px 32px rgba(46,230,168,.18)}
+.time-tabs button.active{background:linear-gradient(180deg,#5ff2c0,#1fd69a);color:#03251a;
+  box-shadow:0 6px 0 var(--neon-dark),0 18px 34px rgba(46,230,168,.34)}
+.time-tabs button:active{transform:translateY(5px);box-shadow:0 1px 0 rgba(0,0,0,.6)}
+
+/* Orders + fields */
+.order,.cust-row{border:1px solid var(--line);background:rgba(255,255,255,.045);
+  box-shadow:0 16px 36px rgba(0,0,0,.35)}
+.cust-row.repeat{border:1.5px solid rgba(46,230,168,.5);
+  background:linear-gradient(165deg,rgba(46,230,168,.12),rgba(255,255,255,.04))}
+.order .meta{color:var(--muted)}
+.order .meta b{color:var(--cream)}
+/* Status pill badge: hara pakka, peela mumkin, laal cancelled/review */
+.tag{border-radius:999px;font-weight:800;letter-spacing:.05em}
+.tag.pakka{background:rgba(46,230,168,.16);color:#5ff2c0;border:1.5px solid rgba(46,230,168,.55);
+  box-shadow:0 0 16px rgba(46,230,168,.25)}
+.tag.mumkin{background:rgba(255,210,62,.14);color:#ffd23e;border:1.5px solid rgba(255,210,62,.55);
+  box-shadow:0 0 16px rgba(255,210,62,.2)}
+.tag.review,.tag.cancelled{background:rgba(255,107,94,.14);color:#ff8a7d;border:1.5px solid rgba(255,107,94,.55);
+  box-shadow:0 0 16px rgba(255,107,94,.2)}
+.wajah span{color:#5ff2c0;border:1px solid rgba(46,230,168,.4);background:rgba(46,230,168,.08)}
+.classline{color:var(--muted)}
+.classline .g b{color:var(--neon)}.classline .a b{color:var(--amber)}
+.classline .r b{color:var(--rose)}.classline .d b{color:#fff}
+.msg-pre{background:rgba(0,0,0,.35);border:1px solid var(--line);color:var(--muted)}
+.cust-fields .fl{color:var(--dim)}
+.cust-fields .fv{color:var(--cream)}
+.cust-fields .fv.dim{color:var(--dim)}
+.field-grid .f{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.08)}
+.field-grid .fl{color:var(--dim)}
+.range-result{background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.range-result b{color:var(--neon)}
+
+/* Summary sections */
+.summary-card .sub{color:var(--muted)}
+.mini-list .ml-row{border-bottom:1px solid rgba(255,255,255,.09)}
+.mini-list .ml-meta{color:var(--muted)}
+.mini-list .ml-val{color:var(--neon)}
+
+/* Monthly compare + buttons */
+.month-btn{background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.13);color:var(--cream);
+  box-shadow:0 6px 0 rgba(0,0,0,.55),0 18px 32px rgba(0,0,0,.35)}
+.month-btn:hover{background:rgba(255,255,255,.09)}
+.month-btn:active{transform:translateY(5px);box-shadow:0 1px 0 rgba(0,0,0,.55)}
+.month-btn.active{background:linear-gradient(180deg,#5ff2c0,#1fd69a);border-color:transparent;color:#03251a;
+  box-shadow:0 7px 0 var(--neon-dark),0 22px 40px rgba(46,230,168,.36)}
+.month-btn.active .ms{color:#06402e}
+.month-btn .mc{color:var(--neon)}
+.month-btn.active .mc{color:#03251a;text-shadow:none}
+.month-btn .ms{color:var(--muted)}
+.compare-card{background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.compare-card .cl{color:var(--muted)}
+.compare-card .cv{color:#fff}
+.cd.up{color:var(--neon)}.cd.down{color:var(--rose)}.cd.flat{color:var(--muted)}
+.day-btn{background:rgba(13,20,27,.9);border:1.5px solid rgba(255,255,255,.18);color:var(--cream);
+  box-shadow:0 6px 0 rgba(0,0,0,.6),0 16px 30px rgba(46,230,168,.16)}
+.day-btn.active{background:linear-gradient(180deg,#5ff2c0,#1fd69a);color:#03251a;
+  box-shadow:0 6px 0 var(--neon-dark),0 18px 34px rgba(46,230,168,.34)}
+.day-btn:active{transform:translateY(5px);box-shadow:0 1px 0 rgba(0,0,0,.6)}
+
+/* Labels screen par safed kagaz jaisay (print saaf), panel dark glass */
+.addr-label{background:#fff;color:#171a17;box-shadow:0 22px 44px rgba(0,0,0,.45)}
+.label-controls label{color:var(--cream)}
+
+/* Form / modal / toast — frosted glass */
+.form{background:rgba(16,24,32,.9);border:1.5px solid rgba(46,230,168,.4);color:var(--cream);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:var(--shadow)}
+.form .fbrand{color:var(--neon)}
+.form th{color:var(--neon);border-bottom:2px solid var(--neon)}
+.form td{border-bottom:1px solid rgba(255,255,255,.1)}
+.form .fsub,.form .disclaimer{color:var(--muted)}
+.form .disclaimer{border-top:1px solid var(--line)}
+.method .panel h3{color:var(--cream)}
+.method p{color:var(--muted)}
+.modal{background:rgba(16,24,32,.92);border:1px solid var(--line);color:var(--cream);
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  box-shadow:0 34px 80px rgba(0,0,0,.6),0 0 60px rgba(46,230,168,.12)}
+.modal h3{color:#fff}
+.modal p{color:var(--muted)}
+.modal p b{color:var(--cream)}
+.modal-head{border-bottom:1px solid var(--line)}
+.modal-close{border:1.5px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:var(--cream);
+  box-shadow:0 5px 0 rgba(0,0,0,.55)}
+.toast{background:rgba(16,24,32,.95);border:1.5px solid rgba(46,230,168,.5);color:#fff;
+  box-shadow:0 20px 44px rgba(0,0,0,.55),0 0 34px rgba(46,230,168,.25)}
+.backdrop{background:rgba(3,6,9,.66)}
+#printComplete h3{color:#fff}
+#printComplete h4{color:var(--neon)}
+#printComplete th{background:#0d141b;color:#fff;border-bottom:2px solid var(--neon)}
+#printComplete td{border-bottom:1px solid rgba(255,255,255,.1)}
+#printComplete tr.winner-row td{background:rgba(46,230,168,.12)}
+.table-wrap{border-color:var(--line)}
+
+/* Phone bottom bar — dark glass */
+@media(max-width:560px){
+  .bottom-bar{background:rgba(7,11,16,.88);border-top:1px solid var(--line);
+    backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+    box-shadow:0 -14px 36px rgba(0,0,0,.5)}
+  .bottom-bar button{color:var(--muted)}
+  .bottom-bar button.active{color:#03251a;background:linear-gradient(180deg,#5ff2c0,#1fd69a);
+    box-shadow:0 5px 0 var(--neon-dark),0 14px 28px rgba(46,230,168,.34)}
+  .kpi .n{font-size:36px}
+}
+@media print{
+  .addr-label{box-shadow:none}
+  .form{background:#fff;color:#14231b}
+}
+
+/* ============================================================
+   REFERENCE STYLE — gehra dark navy, neon blue + purple glow,
+   glass cards halki neon border, KPI bare numbers + icon,
+   donut + line graph neon, quick actions neeche.
+   ============================================================ */
+:root{
+  --bg:#040a1c; --bg2:#02060f; --line:rgba(96,150,255,.28);
+  --gold:#4da3ff; --gold2:#4da3ff; --cream:#eef4ff; --muted:#a9bde0; --dim:#7f95bd;
+  --neon:#38b6ff; --neon2:#a855f7; --neon-dark:#1d3fae;
+  --glass:linear-gradient(160deg,rgba(38,70,160,.20),rgba(10,18,44,.55));
+  --shadow:0 22px 48px rgba(0,0,0,.55),0 0 34px rgba(56,120,255,.12);
+}
+body{background:
+  radial-gradient(980px 560px at 88% -140px, rgba(88,80,255,.30), transparent 62%),
+  radial-gradient(820px 600px at -14% 30%, rgba(0,150,255,.20), transparent 62%),
+  radial-gradient(760px 560px at 110% 82%, rgba(168,85,247,.18), transparent 62%),
+  linear-gradient(180deg,#071331,var(--bg) 460px,var(--bg2))}
+a{color:#7cc4ff}
+:focus-visible{outline:3px solid var(--neon)}
+.btn{background:linear-gradient(120deg,#2f7bff,#7c3aed);color:#fff;
+  box-shadow:0 6px 0 #1d2f8f,0 20px 38px rgba(80,110,255,.45)}
+.btn:active{box-shadow:0 1px 0 #1d2f8f,0 8px 18px rgba(80,110,255,.4)}
+.btn.ghost{background:rgba(20,36,84,.55);border:1.5px solid rgba(96,150,255,.45);color:var(--cream);
+  box-shadow:0 6px 0 rgba(2,6,20,.8),0 18px 34px rgba(56,120,255,.25)}
+.btn.ghost:hover{background:rgba(34,56,120,.6)}
+.btn.ghost:active{box-shadow:0 1px 0 rgba(2,6,20,.8),0 8px 18px rgba(56,120,255,.22)}
+select,input[type="search"],input[type="date"],input[type="text"],textarea,
+.filters input,.filters select,.global-filter input,.daterange input,
+.edit-grid input,.label-controls select{
+  background-color:rgba(8,16,40,.92)!important;border:1.5px solid rgba(96,150,255,.45)!important;
+  box-shadow:0 6px 0 rgba(2,6,20,.85),0 18px 36px rgba(56,120,255,.28)}
+select{
+  background-image:linear-gradient(45deg,transparent 50%,#7cc4ff 50%),linear-gradient(135deg,#7cc4ff 50%,transparent 50%)!important;
+  background-position:calc(100% - 24px) 50%,calc(100% - 17px) 50%!important;
+  background-size:7px 7px!important;background-repeat:no-repeat!important;padding-right:46px!important}
+select option{background:#081028;color:#eef4ff}
+input::placeholder,textarea::placeholder{color:#6f87b3}
+.topbar{background:rgba(4,10,28,.82);border-bottom:1px solid var(--line);
+  box-shadow:0 14px 38px rgba(0,0,0,.5),0 0 30px rgba(56,120,255,.12)}
+.brand .drop{background:linear-gradient(140deg,#2f7bff,#a855f7);
+  box-shadow:0 6px 0 #1d2f8f,0 18px 34px rgba(100,110,255,.5)}
+.brand .drop svg path{stroke:#fff}
+.brand .name span{color:#7cc4ff}
+.menu-btn,.back-btn{background:rgba(20,36,84,.6);border:1.5px solid rgba(96,150,255,.5);color:#fff;
+  border-radius:16px;min-width:56px;min-height:56px;font-size:24px;font-weight:800;
+  box-shadow:0 6px 0 rgba(2,6,20,.85),0 16px 30px rgba(56,120,255,.3);
+  transition:transform .08s ease,box-shadow .08s ease}
+.back-btn:active,.menu-btn:active{transform:translateY(5px);box-shadow:0 1px 0 rgba(2,6,20,.85)}
+.sidebar{background:var(--glass);border:1px solid var(--line)}
+.side-nav button{background:rgba(20,36,84,.4);border:1.5px solid rgba(96,150,255,.22)}
+.side-nav button:hover{background:rgba(38,66,150,.5)}
+.side-nav button.active{background:linear-gradient(120deg,#2f7bff,#7c3aed);color:#fff;
+  box-shadow:0 6px 0 #1d2f8f,0 18px 36px rgba(100,110,255,.5)}
+.side-nav .badge{background:rgba(56,182,255,.2);color:#9fd8ff}
+.side-nav button.active .badge{background:rgba(255,255,255,.25);color:#fff}
+.panel,.dropcard,.summary-card,.kpi,.winner{background:var(--glass);border:1px solid var(--line)}
+.privacy-banner{background:rgba(46,230,168,.10);border-color:rgba(46,230,168,.45);color:#c9f7e3}
+.dropzone{border-color:rgba(96,150,255,.55);background:rgba(38,80,220,.08)}
+.dropzone.drag{border-color:var(--neon);background:rgba(56,182,255,.14)}
+.winner:nth-child(1){background:linear-gradient(160deg,rgba(47,123,255,.30),rgba(10,18,44,.5))}
+.winner:nth-child(2){background:linear-gradient(160deg,rgba(168,85,247,.30),rgba(10,18,44,.5))}
+.winner:nth-child(3){background:linear-gradient(160deg,rgba(0,200,255,.24),rgba(10,18,44,.5))}
+.winner:nth-child(4){background:linear-gradient(160deg,rgba(255,80,200,.20),rgba(10,18,44,.5))}
+.winner .wo{color:#9fd8ff;text-shadow:0 0 26px rgba(56,182,255,.65)}
+.winner .wl,.winner .wm,.winner .wo small{color:var(--muted)}
+.kpis{grid-template-columns:repeat(4,1fr);margin:0 0 16px}
+.kpi{display:flex;gap:16px;align-items:center;padding:22px}
+.kpi .kicon{flex:none;width:58px;height:58px;border-radius:18px;display:grid;place-items:center;
+  background:linear-gradient(140deg,rgba(47,123,255,.45),rgba(168,85,247,.45));
+  border:1px solid rgba(140,180,255,.5);box-shadow:0 0 24px rgba(90,120,255,.45)}
+.kpi .kicon svg{width:30px;height:30px}
+.kpi .n{font-size:44px;color:#fff;text-shadow:0 0 28px rgba(56,182,255,.55)}
+.kpi .l{color:var(--cream);font-size:15.5px}
+.kpi .s{color:var(--muted)}
+.mini{background:rgba(20,36,84,.4);border:1px solid var(--line)}
+.mini .n{color:#fff}.mini .n span{color:#7cc4ff}.mini .l{color:var(--muted)}
+.quick-tile{border:1px solid var(--line);
+  box-shadow:0 7px 0 rgba(2,6,20,.85),0 22px 40px rgba(30,60,180,.35)}
+.quick-tile:active{box-shadow:0 1px 0 rgba(2,6,20,.85),0 10px 22px rgba(80,110,255,.35)}
+.quick-tile .qs{color:var(--muted)}.quick-tile .qn{color:#7cc4ff}
+.qt-mint{background:linear-gradient(160deg,rgba(0,200,255,.24),rgba(10,18,44,.55))}
+.qt-peach{background:linear-gradient(160deg,rgba(255,140,60,.22),rgba(10,18,44,.55))}
+.qt-lilac{background:linear-gradient(160deg,rgba(168,85,247,.30),rgba(10,18,44,.55))}
+.qt-sky{background:linear-gradient(160deg,rgba(47,123,255,.32),rgba(10,18,44,.55))}
+.qt-rose{background:linear-gradient(160deg,rgba(255,80,160,.22),rgba(10,18,44,.55))}
+.qt-sun{background:linear-gradient(160deg,rgba(255,210,62,.20),rgba(10,18,44,.55))}
+.qt-dark{background:linear-gradient(140deg,rgba(47,123,255,.5),rgba(124,58,237,.5));color:#fff}
+.qt-dark .qs{color:#dbe9ff}
+.list-toggle{background:rgba(8,16,40,.92);border:1.5px solid rgba(96,150,255,.45);
+  box-shadow:0 7px 0 rgba(2,6,20,.9),0 22px 40px rgba(56,120,255,.3)}
+.list-toggle:hover{background:rgba(16,30,72,.95)}
+.list-toggle:active{box-shadow:0 2px 0 rgba(2,6,20,.9),0 12px 24px rgba(56,120,255,.28)}
+.list-toggle .cnt{color:#7cc4ff;text-shadow:0 0 20px rgba(56,182,255,.65)}
+.list-toggle .chev{color:#7cc4ff}
+.list-toggle[aria-expanded="true"]+div{background:rgba(8,16,44,.86);
+  box-shadow:0 26px 54px rgba(0,0,0,.55),0 0 40px rgba(80,110,255,.22)}
+.row .val .c,.prow .pc,.mini-list .ml-val,.month-btn .mc{color:#7cc4ff}
+.bar,.graph-row .gbar{background:rgba(120,160,255,.16)}
+.bar i,.graph-row .gbar i{background:linear-gradient(90deg,#2f7bff,#a855f7);
+  box-shadow:0 0 16px rgba(110,110,255,.65)}
+.row.first{background:rgba(56,120,255,.14)}
+.rank{color:#5f7bab}
+.time-tabs button,.day-btn{background:rgba(8,16,40,.92);border:1.5px solid rgba(96,150,255,.45);
+  box-shadow:0 6px 0 rgba(2,6,20,.9),0 18px 34px rgba(56,120,255,.28)}
+.time-tabs button.active,.day-btn.active{background:linear-gradient(120deg,#2f7bff,#7c3aed);color:#fff;
+  box-shadow:0 6px 0 #1d2f8f,0 18px 36px rgba(100,110,255,.5)}
+.order,.cust-row,.finder-card,.compare-card{background:rgba(14,26,64,.5);border:1px solid var(--line)}
+.cust-row.repeat{border-color:rgba(56,182,255,.6);
+  background:linear-gradient(165deg,rgba(47,123,255,.18),rgba(10,18,44,.5))}
+.field-grid .f{background:rgba(20,36,84,.45);border:1px solid rgba(96,150,255,.18)}
+.field-grid .fl,.cust-fields .fl{color:var(--dim)}
+.range-result{background:rgba(20,36,84,.4);border:1px solid var(--line)}
+.range-result b{color:#7cc4ff}
+.month-btn{background:rgba(14,26,64,.55);border:1.5px solid rgba(96,150,255,.3);
+  box-shadow:0 6px 0 rgba(2,6,20,.85),0 18px 34px rgba(30,60,180,.35)}
+.month-btn:hover{background:rgba(26,46,110,.6)}
+.month-btn.active{background:linear-gradient(120deg,#2f7bff,#7c3aed);color:#fff;
+  box-shadow:0 7px 0 #1d2f8f,0 22px 42px rgba(100,110,255,.55)}
+.month-btn.active .mc{color:#fff}
+.month-btn.active .ms{color:#dbe9ff}
+.cd.up{color:#2ee6a8}
+.form{background:rgba(8,16,44,.9);border-color:rgba(96,150,255,.5)}
+.form .fbrand,.form th{color:#7cc4ff}
+.form th{border-bottom-color:#4da3ff}
+.modal{background:rgba(8,16,44,.94);border:1px solid var(--line);
+  box-shadow:0 34px 84px rgba(0,0,0,.65),0 0 70px rgba(80,110,255,.3)}
+.toast{background:rgba(8,16,44,.96);border-color:rgba(96,150,255,.6);
+  box-shadow:0 20px 46px rgba(0,0,0,.6),0 0 40px rgba(80,110,255,.4)}
+#printComplete h4{color:#7cc4ff}
+#printComplete th{background:#0a173d;border-bottom-color:#4da3ff}
+#printComplete tr.winner-row td{background:rgba(56,120,255,.18)}
+
+/* Home dashboard: donut + line + side lists */
+.dash-grid{display:grid;grid-template-columns:1fr 1.45fr 1fr;gap:16px;margin-bottom:16px;align-items:start}
+.dash-side{display:grid;gap:16px}
+.dash-card h3{font-size:19px;margin-bottom:14px}
+.donut-wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.donut-legend{display:grid;gap:9px;font-size:14.5px;font-weight:700}
+.donut-legend .dot{display:inline-block;width:13px;height:13px;border-radius:4px;margin-right:9px;
+  box-shadow:0 0 12px currentColor}
+.donut-legend .pct{color:var(--muted);font-weight:600}
+.chart-svg{width:100%;height:auto;display:block}
+.quick-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.quick-actions .btn{min-height:64px;font-size:17px}
+
+/* PDF / print summary — premium dark neon, har hissa alag page */
+.pdf-cover{background:linear-gradient(160deg,#0a1c4d,#040a1c 70%);border:1.5px solid rgba(96,150,255,.55);
+  border-radius:28px;padding:34px;box-shadow:0 0 50px rgba(80,110,255,.3)}
+.pdf-cover h3{font-size:40px;margin:0 0 6px}
+.pdf-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}
+.pdf-kpi{background:rgba(20,40,100,.55);border:1px solid rgba(96,150,255,.45);border-radius:20px;padding:18px}
+.pdf-kpi .n{font-size:40px;font-weight:800;color:#fff}
+.pdf-kpi .l{font-size:14px;font-weight:700;color:#a9bde0}
+.pdf-charts{display:grid;grid-template-columns:1fr 1.4fr;gap:16px}
+.pdf-chart{background:rgba(10,22,58,.6);border:1px solid rgba(96,150,255,.4);border-radius:22px;padding:20px}
+.pdf-chart h4{margin:0 0 12px;color:#9fd8ff;font-size:17px}
+#printComplete section{background:linear-gradient(165deg,rgba(24,48,120,.35),rgba(6,12,34,.75));
+  border:1.5px solid rgba(96,150,255,.45);border-radius:26px;padding:28px;
+  box-shadow:0 0 40px rgba(80,110,255,.22)}
+#printComplete h3{font-size:30px}
+#printComplete td{font-size:13.5px}
+#printComplete td:first-child{font-weight:800;color:#9fd8ff}
+
+/* Phone fit — sab kuch screen ke andar */
+@media(max-width:1100px){
+  .dash-grid{grid-template-columns:1fr 1fr}
+  .dash-side{grid-column:1/-1;grid-template-columns:1fr 1fr}
+  .kpis{grid-template-columns:1fr 1fr}
+}
+@media(max-width:860px){
+  .shell{grid-template-columns:minmax(0,1fr);padding:16px 14px 56px}
+  .main{min-width:0;width:100%}
+  .sidebar{top:0;bottom:0;left:0;width:min(320px,88vw);max-height:none;z-index:80;
+    border-radius:0 28px 28px 0;visibility:hidden;transition:transform .22s,visibility .22s}
+  .sidebar.open{visibility:visible}
+  .menu-btn{display:grid;place-items:center}
+  .topbar{flex-wrap:nowrap;padding:10px 12px;gap:8px;min-height:72px}
+  .brand .drop{display:none}
+  .brand .name{font-size:20px;white-space:nowrap}
+  .top-actions{flex-wrap:nowrap;gap:7px;margin-left:auto}
+  .top-actions .btn{padding:11px 14px;font-size:14.5px;min-height:54px;white-space:nowrap}
+  .back-btn,.menu-btn{min-width:52px;min-height:54px}
+  .dash-grid{grid-template-columns:minmax(0,1fr)}
+  .dash-side{grid-template-columns:minmax(0,1fr)}
+  .quick-actions{grid-template-columns:1fr 1fr}
+  .pdf-kpis{grid-template-columns:1fr 1fr}
+  .pdf-charts{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .menu-btn{display:grid!important;place-items:center}
+  .shell{padding:14px 12px 56px}
+  .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .quick-tile{min-width:0}
+  .quick-tile .qt,.quick-tile .qs{word-break:break-word}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .kpi{padding:16px 14px;gap:11px}
+  .kpi .kicon{width:46px;height:46px;border-radius:14px}
+  .kpi .kicon svg{width:24px;height:24px}
+  .kpi .n{font-size:31px}
+  .kpi .l{font-size:13.5px}
+  .panel,.dropcard,.summary-card{padding:19px 16px}
+  .bottom-bar{grid-template-columns:repeat(5,minmax(0,1fr));background:rgba(4,10,28,.92);
+    border-top:1px solid var(--line);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+    box-shadow:0 -14px 38px rgba(0,0,0,.55),0 -2px 30px rgba(80,110,255,.25)}
+  .bottom-bar button{font-size:12.5px;padding:12px 1px;min-height:58px;white-space:nowrap;overflow:hidden}
+  .bottom-bar button.active{background:linear-gradient(120deg,#2f7bff,#7c3aed);color:#fff;
+    box-shadow:0 5px 0 #1d2f8f,0 14px 30px rgba(100,110,255,.5)}
+  .sec-head h2{font-size:27px}
+  .pdf-cover{padding:22px 18px}
+  .pdf-cover h3{font-size:30px}
+  #printComplete section{padding:20px 16px}
+}
+@media print{
+  body{background:#040a1c!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #view-print{background:#040a1c;color:#eef4ff}
+  .pdf-cover,#printComplete section,.pdf-kpi,.pdf-chart{
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #printComplete section{break-before:page;page-break-before:always}
+  #printComplete section:first-child{break-before:auto;page-break-before:auto}
+  #printComplete h3{color:#fff}
+  #printComplete h4{color:#7cc4ff}
+  #printComplete th{background:#0a173d!important;color:#fff}
+  #printComplete td{color:#eef4ff;border-bottom:1px solid rgba(120,160,255,.3)}
+  #printComplete tr.winner-row td{background:rgba(56,120,255,.25)}
+  .form{background:#081028;color:#eef4ff;border-color:#4da3ff}
+  .form h3,.form td{color:#eef4ff}
+  .form .fsub,.form .disclaimer{color:#a9bde0}
+  body[data-print="labels"]{background:#fff!important}
+}
+
+/* ============================================================
+   FINAL PLAN RANG — Dark Navy #070B19, sidebar #0B1124,
+   glass cards #111B35, neon blue #278BFF, purple #8957FF,
+   cyan #28D9F5, hara #20D6A0, peela #FFB547.
+   ============================================================ */
+:root{
+  --bg:#070B19; --bg2:#04060F; --line:rgba(39,139,255,.32);
+  --gold:#278BFF; --gold2:#278BFF; --cream:#EEF4FF; --muted:#A9BDE0; --dim:#7F95BD;
+  --neon:#28D9F5; --neon2:#8957FF; --neon-dark:#173A9E;
+  --glass:linear-gradient(160deg,rgba(17,27,53,.92),rgba(11,17,36,.88));
+  --shadow:0 22px 48px rgba(0,0,0,.55),0 0 36px rgba(39,139,255,.14);
+}
+body{background:
+  radial-gradient(980px 560px at 88% -140px, rgba(137,87,255,.28), transparent 62%),
+  radial-gradient(820px 600px at -14% 30%, rgba(39,139,255,.20), transparent 62%),
+  radial-gradient(760px 560px at 110% 82%, rgba(40,217,245,.12), transparent 62%),
+  linear-gradient(180deg,#0A1230,#070B19 460px,#04060F)}
+.sidebar{background:linear-gradient(180deg,#0B1124,#0A1022);border:1px solid var(--line)}
+.panel,.dropcard,.summary-card,.kpi,.winner{background:var(--glass);border:1px solid var(--line)}
+.btn{background:linear-gradient(120deg,#278BFF,#8957FF);
+  box-shadow:0 6px 0 #173A9E,0 20px 38px rgba(80,110,255,.45)}
+.btn:active{box-shadow:0 1px 0 #173A9E,0 8px 18px rgba(80,110,255,.4)}
+.brand .drop{background:linear-gradient(140deg,#278BFF,#8957FF)}
+.side-nav button.active,.time-tabs button.active,.day-btn.active,
+.month-btn.active,.bottom-bar button.active{
+  background:linear-gradient(120deg,#278BFF,#8957FF)}
+.tag.pakka{background:rgba(32,214,160,.15);color:#20D6A0;border-color:rgba(32,214,160,.55);
+  box-shadow:0 0 16px rgba(32,214,160,.25)}
+.tag.mumkin{background:rgba(255,181,71,.14);color:#FFB547;border-color:rgba(255,181,71,.55);
+  box-shadow:0 0 16px rgba(255,181,71,.22)}
+.tag.review,.tag.cancelled{background:rgba(255,107,94,.14);color:#FF8A7D;border-color:rgba(255,107,94,.55)}
+.classline .g b{color:#20D6A0}.classline .a b{color:#FFB547}
+.cd.up{color:#20D6A0}
+.top-tools{display:flex;gap:10px;flex:1;max-width:560px;margin-left:8px}
+.top-tools input{flex:1;min-width:0}
+.top-tools select{flex:none;width:168px}
+.trend-toggle{display:flex;gap:9px;margin-bottom:14px;flex-wrap:wrap}
+.trend-toggle button{background:rgba(8,16,40,.92);border:1.5px solid rgba(96,150,255,.45);
+  color:var(--cream);border-radius:999px;padding:11px 22px;min-height:52px;font-weight:800;font-size:15.5px;
+  box-shadow:0 5px 0 rgba(2,6,20,.9),0 14px 28px rgba(56,120,255,.25);
+  transition:transform .08s ease,box-shadow .08s ease}
+.trend-toggle button.active{background:linear-gradient(120deg,#278BFF,#8957FF);color:#fff;
+  box-shadow:0 5px 0 #173A9E,0 16px 32px rgba(100,110,255,.5)}
+.trend-toggle button:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(2,6,20,.9)}
+.home-bars{display:grid;gap:13px}
+.home-bar .hb-top{display:flex;gap:10px;align-items:baseline;font-weight:700;font-size:15.5px}
+.home-bar .hb-val{margin-left:auto;font-weight:800;color:#7CC4FF;font-size:18px;white-space:nowrap}
+.home-bar .bar{height:12px;margin-top:6px}
+@media(max-width:860px){
+  .topbar{flex-wrap:wrap;height:auto}
+  .top-tools{order:3;flex-basis:100%;max-width:none;margin:4px 0 2px}
+  .top-tools select{width:148px}
+  .top-actions{margin-left:auto}
+}
+@media(max-width:560px){
+  .top-tools input{font-size:15px;padding:12px 14px!important}
+  .top-tools select{width:132px;font-size:14.5px}
+}
+
+/* Phone fit final: top tools andar, sidebar desktop par, phone par tiles + bottom bar */
+.quick-actions{grid-template-columns:repeat(5,1fr)}
+@media(max-width:1100px){.quick-actions{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:860px){
+  .sidebar{display:none!important}
+  .menu-btn{display:none!important}
+  .backdrop{display:none!important}
+  .top-tools{order:3;flex:1 1 100%;width:100%;max-width:100%;min-width:0;margin:4px 0 2px;box-sizing:border-box}
+  .top-tools input{flex:1 1 auto;min-width:0}
+  .top-tools select{flex:0 1 162px;min-width:0;padding-left:16px!important;padding-right:38px!important}
+  .quick-actions{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .top-tools select{flex-basis:150px}
+  .quick-actions .btn{font-size:15.5px;padding:13px 12px}
+}
 </style>
 </head>
 <body>
 <header class="topbar">
+  <button class="back-btn" id="backBtn" type="button" aria-label="Pichle page par wapas jao" title="Wapas">←</button>
   <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu kholo" aria-expanded="false">☰</button>
   <div class="brand">
     <div class="drop" aria-hidden="true">
@@ -374,9 +1314,21 @@ body.modal-open{position:fixed;left:0;right:0;width:100%}
     <div class="name">Count<span>Drop</span></div>
     <span class="sample-badge" id="sampleBadge">SAMPLE</span>
   </div>
+  <div class="top-tools">
+    <input type="search" id="topSearch" placeholder="Search — naam, book, sheher…" aria-label="Search">
+    <select id="topDate" aria-label="Date range">
+      <option value="all">Sab Waqt</option>
+      <option value="7">Aakhri 7 Din</option>
+      <option value="30">Aakhri 30 Din</option>
+      <option value="90">Aakhri 90 Din</option>
+      <option value="thisMonth">Is Mahina</option>
+      <option value="lastMonth">Pichla Mahina</option>
+    </select>
+  </div>
   <nav class="top-actions" aria-label="Main actions">
     <button class="btn small" id="pickBtn" type="button"><span class="lbl-full">Files Select</span><span class="lbl-short">Files</span></button>
-    <button class="btn ghost small" id="csvBtn" type="button"><span class="lbl-full">Complete Summary Download</span><span class="lbl-short">Summary</span></button>
+    <button class="btn ghost small" id="csvBtn" type="button"><span class="lbl-full">Excel Download</span><span class="lbl-short">Excel</span></button>
+    <button class="btn ghost small" id="shareTopBtn" type="button">Share</button>
     <button class="btn ghost small" id="printBtn" type="button">Form</button>
     <button class="btn danger small" id="clearBtn" type="button"><span class="lbl-full">Data Saaf</span><span class="lbl-short">Saaf</span></button>
   </nav>
@@ -411,6 +1363,7 @@ body.modal-open{position:fixed;left:0;right:0;width:100%}
       <button type="button" data-view="unclear">Unclear Orders <span class="badge" id="navUnclear"></span></button>
       <button type="button" data-view="duplicates">Duplicates <span class="badge" id="navDuplicates"></span></button>
       <button type="button" data-view="quality">Data Quality</button>
+      <button type="button" data-view="downloadCenter">Excel Download Center</button>
       <button type="button" data-view="files">Uploaded Files</button>
     </nav>
     <p class="side-note">★ Top Customers, Top City aur Top Books sab se pehle hain. List pehle band hogi, button par click karne se Top 10, See More par saari list. Customer ya book ke naam par click karne se poori history khulegi.</p>
@@ -419,27 +1372,92 @@ body.modal-open{position:fixed;left:0;right:0;width:100%}
       <button class="btn ghost small" id="sidePrintBtn" type="button">Form Dekho</button>
       <button class="btn danger small" id="sideClearBtn" type="button">Data Saaf Karo</button>
     </div>
-  </aside></aside>
+  </aside>
 
   <main class="main">
     <!-- SUMMARY -->
     <section class="view active" id="view-overview">
-      <div class="sec-head"><h2>Overview — Top Customers · Top City · Top Books</h2>
-        <span class="hint">Drop Your Chat Export. Get Your Order Count.</span></div>
+      <div class="sec-head"><h2>Complete Summary</h2>
+        <span class="hint">Sab kuch ek saath bhi, har hissa alag bhi — jo chahiye ek tap mein kholo</span></div>
+      <div class="kpis" id="kpis"></div>
+      <div class="dash-grid">
+        <div class="panel dash-card">
+          <h3>Sheher Ke Hisaab Se Orders</h3>
+          <div id="homeDonut"></div>
+        </div>
+        <div class="panel dash-card">
+          <h3>Orders Trend — Line Graph</h3>
+          <div class="trend-toggle" role="group" aria-label="Trend period">
+            <button type="button" data-trend="daily">Daily</button>
+            <button type="button" data-trend="weekly">Weekly</button>
+            <button type="button" data-trend="monthly" class="active">Monthly</button>
+          </div>
+          <div id="homeLine"></div>
+        </div>
+        <div class="dash-side">
+          <div class="panel dash-card">
+            <h3>Top City — Bars</h3>
+            <div id="homeCityBars"></div>
+            <div class="actions"><button class="btn ghost small" type="button" data-goto="areas">Saaray Sheher</button></div>
+          </div>
+          <div class="panel dash-card">
+            <h3>Top Books — Bars</h3>
+            <div id="homeBookBars"></div>
+            <div class="actions"><button class="btn ghost small" type="button" data-goto="repeatBooks">Saari Books</button></div>
+          </div>
+          <div class="panel dash-card">
+            <h3>Top Customers</h3>
+            <div id="homeTopCustomers"></div>
+            <div class="actions"><button class="btn ghost small" type="button" data-goto="repeatCustomers">Saaray Customers</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="quick-actions">
+        <button class="btn" id="homeExcelBtn" type="button">Excel Download</button>
+        <button class="btn ghost" type="button" data-goto="monthly">Monthly</button>
+        <button class="btn ghost" type="button" data-goto="customerSheet">Customer Sheet</button>
+        <button class="btn ghost" type="button" data-goto="labels">Address Labels</button>
+        <button class="btn ghost" id="homePdfBtn" type="button">PDF Summary Download</button>
+      </div>
+      <div class="panel" style="margin-bottom:16px">
+        <h3 style="font-size:23px;margin-bottom:4px">Sab Kuch Ek Tap Mein</h3>
+        <p class="note" style="margin:0 0 16px">Kuch chhupa nahi hai. Bare button par tap karo, wahi hissa khul jayega.</p>
+        <div class="quick-grid" id="quickGrid"></div>
+      </div>
+      <div class="panel finder-panel" id="finderPanel" style="margin-bottom:16px">
+        <h3 style="font-size:23px;margin-bottom:4px">Customer Search — Naam Ya Number Se</h3>
+        <p class="note" style="margin:0 0 16px">Naam likho ya number ke aakhri digits, sheher aur book se bhi filter kar sakte ho.</p>
+        <div class="finder-grid">
+          <label>Naam ya number
+            <input type="search" id="finderQuery" placeholder="Masalan Ahmed ya 0300…">
+          </label>
+          <label>Sheher filter
+            <select id="finderCity"><option value="">Sab sheher</option></select>
+          </label>
+          <label>Book filter
+            <select id="finderBook"><option value="">Sab books</option></select>
+          </label>
+          <button class="btn ghost" id="finderClear" type="button">Saaf Karo</button>
+        </div>
+        <div class="finder-results" id="finderResults"></div>
+      </div>
       <div id="dateFormatBanner"></div>
       <div id="checkBanner"></div>
       <p class="privacy-banner">🔒 Tumhara data device se bahar nahi jata — saari processing isi browser mein hoti hai, file kahin upload nahi hoti.</p>
       <div class="winners" id="winners" aria-label="Top customer, book, city aur country"></div>
-      <div class="kpis" id="kpis" style="margin-top:14px"></div>
       <div class="panel" style="margin-top:14px">
-        <h3 style="font-size:19px;color:var(--gold2);margin-bottom:10px">Insights</h3>
+        <h3 style="font-size:21px;margin-bottom:10px">Insights</h3>
         <div id="insights"></div>
         <div class="actions">
+          <button class="btn" id="shareSummaryBtn" type="button">Ek Tap Mein Summary Share Karo</button>
           <button class="btn ghost small" id="shareImageBtn" type="button">Share Summary Image (Numbers Baghair)</button>
           <button class="btn ghost small" id="copySummaryBtn" type="button">Summary Copy Karo</button>
           <button class="btn ghost small" id="offlineBtn" type="button">Offline Copy Download</button>
         </div>
       </div>
+      <div class="sec-head" style="margin-top:26px"><h2>Har Hissa Alag Alag</h2>
+        <span class="hint">Top Customers, Top City, Top Books, Monthly aur Customer Sheet — har ek apni jagah</span></div>
+      <div class="summary-sections" id="summarySections"></div>
       <p class="range-note" id="rangeNote"></p>
       <div class="dropcard" style="margin-top:16px">
         <div class="dropzone" id="dropzone">
@@ -451,12 +1469,12 @@ body.modal-open{position:fixed;left:0;right:0;width:100%}
         <p class="privacy">Files ki list, VCF contacts aur date format ki detail sidebar ke <b>Uploaded Files</b> mein hai. VCF (WhatsApp wala <b>item1.TEL;waid=</b> format bhi) number ke saath naam jodne ke liye use hota hai — contact ka naam customer ke saath jud jata hai.</p>
       </div>
       <div class="panel" style="margin-top:16px">
-        <h3 style="font-size:19px;color:var(--gold2);margin-bottom:10px">Filter Wala Hisaab</h3>
+        <h3 style="font-size:21px;margin-bottom:10px">Filter Wala Hisaab</h3>
         <p class="note" style="margin:0 0 12px">Sidebar mein search aur date range lagao — har list, winner card aur export usi filter se bane ga.</p>
         <div class="range-result" id="rangeResult"></div>
       </div>
       <details class="panel" style="margin-top:16px">
-        <summary style="cursor:pointer;font-weight:800;color:var(--gold2);font-size:17px">Hisaab Kaise Hota Hai</summary>
+        <summary style="cursor:pointer;font-weight:800;font-size:18px">Hisaab Kaise Hota Hai</summary>
         <div class="method" style="margin-top:14px">
           <div><h3 style="font-size:17px;color:var(--gold2);margin-bottom:8px">Customer ki pehchan</h3><p style="color:var(--muted);font-size:13.5px;line-height:1.7;margin:0">Group mein orders ek hi banda post karta hai, customer khud group mein nahi hota. Pehchan order message ke <b>mobile number</b> se hoti hai, naam message se liya jata hai. Ek banda do number use kare to do customer gine jayenge — is liye “Client of the Year” ka pakka dawa nahi kiya jata.</p></div>
           <div><h3 style="font-size:17px;color:var(--gold2);margin-bottom:8px">Sheher aur mulk</h3><p style="color:var(--muted);font-size:13.5px;line-height:1.7;margin:0">Pakistan ke <b>tamam zille aur chhote sheher</b> list mein hain, spelling farq ke saath (Nanakana, bahwalnagar, Muzaffar Garh, Rwp). Address mein <b>District/Tehsil/City label</b> ke baad wala naam seedha area ban jata hai. Mulk sirf <b>number code</b> se ya <b>address mein saaf likhe mulk</b> se gina jata hai — book ke naam ya address ke lafz (China Chowk, Qatar Chowk, UK Block) wala mulk country nahi banta. Sheher na mile to wajah saaf likhi ati hai.</p></div>
@@ -479,25 +1497,30 @@ body.modal-open{position:fixed;left:0;right:0;width:100%}
         <p class="note">Number yahan hifazat ke liye masked hai — <b>poora number sirf Address Labels par</b> ata hai, parcel par chipkane ke liye. Sheher Pakistan ke tamam zilon aur chhote shehron ki list se pehchana jata hai; jo confirm na ho, us ki wajah saaf likhi ati hai.</p>
       </div>
       <div class="panel" style="margin-bottom:16px">
-        <h3 style="font-size:20px;color:var(--gold2);margin-bottom:6px">Sab Se Zyada Orders Kis Sheher Se — Graph</h3>
+        <h3 style="font-size:21px;margin-bottom:6px">Sab Se Zyada Orders Kis Sheher Se — Graph</h3>
         <div id="sheetCityGraph"></div>
       </div>
       <div class="panel" style="margin-bottom:16px">
-        <h3 style="font-size:20px;color:var(--gold2);margin-bottom:6px">Repeat Customers — Alag Se</h3>
+        <h3 style="font-size:21px;margin-bottom:6px">Repeat Customers — Alag Se</h3>
         <p class="note" style="margin:0 0 12px">Jis bande ke 2 ya zyada orders hain, wo yahan alag nazar ayega — REPEAT badge ke saath.</p>
         <div id="sheetRepeat"></div>
       </div>
+      <div class="panel" style="margin-bottom:16px" id="inactivePanel">
+        <h3 style="font-size:21px;margin-bottom:6px">Inactive Customers — Dair Se Order Nahi Kiya</h3>
+        <p class="note" style="margin:0 0 12px">Jo customer 60 din se zyada se order nahi kar raha, wo yahan alag nazar ayega — kitne din ho gaye, ye bhi likha hoga.</p>
+        <div id="sheetInactive"></div>
+      </div>
       <div class="panel" style="margin-bottom:16px">
-        <h3 style="font-size:20px;color:var(--gold2);margin-bottom:6px">Har Customer — Poori Sheet</h3>
+        <h3 style="font-size:21px;margin-bottom:6px">Har Customer — Poori Sheet</h3>
         <div id="sheetCustomers"></div>
       </div>
       <div class="report-2col">
         <div class="panel">
-          <h3 style="font-size:20px;color:var(--gold2);margin-bottom:6px">Daily Orders</h3>
+          <h3 style="font-size:21px;margin-bottom:6px">Daily Orders</h3>
           <div id="sheetDaily"></div>
         </div>
         <div class="panel">
-          <h3 style="font-size:20px;color:var(--gold2);margin-bottom:6px">Saal Bhar Ka Data — Yearly</h3>
+          <h3 style="font-size:21px;margin-bottom:6px">Saal Bhar Ka Data — Yearly</h3>
           <div id="sheetYearly"></div>
         </div>
       </div>
@@ -508,15 +1531,31 @@ body.modal-open{position:fixed;left:0;right:0;width:100%}
       <div class="sec-head"><h2>Address Labels</h2>
         <span class="hint">Print karke kaato, parcel par chipkao</span></div>
       <div class="panel no-print" style="margin-bottom:16px">
+        <h3 style="font-size:22px;margin-bottom:4px">From — Tumhara Naam, Pata, Number</h3>
+        <p class="note" style="margin:0 0 14px">Ek dafa likh do, har label ke upar yahi <b>From</b> ayega. Neeche <b>To</b> mein customer ka naam, poora address aur phone number hoga. From wali maloomat page mein save rehti hai aur <b>Corrections Backup</b> / <b>Offline Copy</b> mein bhi chali jati hai, taake dobara na likhni pare.</p>
+        <div class="sender-grid">
+          <label>From — Naam<input type="text" id="senderName" placeholder="Masalan Books by Umar"></label>
+          <label>From — Phone Number<input type="text" id="senderPhone" placeholder="03xx-xxxxxxx"></label>
+          <label class="wide">From — Poora Pata<input type="text" id="senderAddress" placeholder="Shop / House, Street, Area, Sheher"></label>
+        </div>
+        <div class="actions">
+          <button class="btn" id="senderSaveBtn" type="button">From Save Karo — Har Label Par Yahi Aye</button>
+        </div>
+      </div>
+      <div class="panel no-print" style="margin-bottom:16px">
         <div class="label-controls">
           <label>Labels kis ke banein?
             <select id="labelScope">
               <option value="customer">Har customer — ek label (aakhri pata)</option>
+              <option value="newDay">Naye orders — aakhri din ke pakka orders</option>
+              <option value="newWeek">Naye orders — aakhri 7 din ke pakka orders</option>
               <option value="repeat">Sirf repeat customers (2+ orders)</option>
               <option value="orders">Har pakka order — ek label</option>
+              <option value="single">Sirf ye order (Print Address se khula)</option>
             </select>
           </label>
           <button class="btn ghost small" id="labelsSheetBtn" type="button">Customer Sheet Par Wapas</button>
+          <button class="btn ghost small" id="labelsNewBtn" type="button">Naye Orders Ke Labels</button>
         </div>
         <p class="note" id="labelsNote" style="margin:0"></p>
         <p class="note">Print karne ke liye browser ke menu se <b>Print</b> chuno — page par sirf labels ayenge, ek A4 page par kai labels saaf tarteeb mein, dashed line se kaat kar chipka sakte ho. <b>Poora phone number sirf in labels par hai</b>, baaki har jagah masked rehta hai.</p>
@@ -530,6 +1569,9 @@ body.modal-open{position:fixed;left:0;right:0;width:100%}
         <span class="hint">Pehchan mobile number se, naam message se</span></div>
       <div class="panel">
         <div class="minis" id="repeatMinis"></div>
+        <h3 style="font-size:21px;margin:6px 0 6px">Repeat Customers — Alag List</h3>
+        <p class="note" style="margin:0 0 12px">2 ya zyada orders walay bande yahan alag saaf nazar ayenge.</p>
+        <div id="repeatOnlyRows" style="margin-bottom:18px"></div>
         <div id="customerExtras"></div>
         <div id="repeatRows"></div>
         <p class="note" id="repeatNote"></p>
@@ -540,6 +1582,10 @@ body.modal-open{position:fixed;left:0;right:0;width:100%}
     <section class="view" id="view-repeatBooks">
       <div class="sec-head"><h2>Top Books</h2>
         <span class="hint">Book ka naam order message ki pehli line se</span></div>
+      <div class="panel" style="margin-bottom:16px">
+        <h3 style="font-size:21px;margin-bottom:6px">Sab Se Zyada Bikne Wali Books — Graph</h3>
+        <div id="bookGraph"></div>
+      </div>
       <div class="panel">
         <div id="bookTools"></div>
         <div id="bookRows"></div>
@@ -552,6 +1598,11 @@ body.modal-open{position:fixed;left:0;right:0;width:100%}
     <section class="view" id="view-areas">
       <div class="sec-head"><h2>Top City</h2>
         <span class="hint">Tamam zille aur chhote sheher — English, Roman Urdu, Urdu script, spelling farq</span></div>
+      <div class="panel" style="margin-bottom:16px">
+        <h3 style="font-size:21px;margin-bottom:6px">Sheher Wise Top Book</h3>
+        <p class="note" style="margin:0 0 12px">Har bare sheher mein sab se zyada kaun si book bikti hai, ye yahan alag saaf dikhega.</p>
+        <div id="cityTopBook"></div>
+      </div>
       <div class="panel">
         <div id="cityRows"></div>
         <div style="margin-top:14px" id="provinceRows"></div>
@@ -575,7 +1626,7 @@ body.modal-open{position:fixed;left:0;right:0;width:100%}
       <div class="sec-head"><h2>Monthly — Har Mahina Alag</h2>
         <span class="hint">Mahina chuno, usi mahine ki poori stats aa jayegi</span></div>
       <div class="panel" style="margin-bottom:16px">
-        <h3 style="font-size:20px;color:var(--gold2);margin-bottom:6px">Mahinon Ki List</h3>
+        <h3 style="font-size:21px;margin-bottom:6px">Mahinon Ki List</h3>
         <p class="note" style="margin:0 0 14px">Jis mahine par click karo ge, neeche sirf usi mahine ke orders, top customers, top city, top books, repeat customers aur daily orders dikhenge. Excel mein bhi <b>Monthly Summary</b> aur <b>har mahine ki alag sheet</b> banti hai.</p>
         <div id="monthList"></div>
         <div class="actions">
@@ -594,7 +1645,12 @@ body.modal-open{position:fixed;left:0;right:0;width:100%}
         <button type="button" data-time-tab="monthly">Monthly</button>
         <button type="button" data-time-tab="yearly">Yearly</button>
       </div>
-      <div class="panel time-panel" id="time-daily"><div id="dailyRows"></div></div>
+      <div class="panel time-panel" id="time-daily">
+        <h3 style="font-size:21px;margin-bottom:6px">Daily — Har Din Alag</h3>
+        <p class="note" style="margin:0 0 14px">Din chuno, us din ke har order ka naam, address, sheher, number aur book alag alag fields mein dikhega.</p>
+        <div id="dailyDetail"></div>
+        <div id="dailyRows" style="margin-top:18px"></div>
+      </div>
       <div class="panel time-panel" id="time-weekly" hidden><div id="weeklyRows"></div></div>
       <div class="panel time-panel" id="time-monthly" hidden><div id="monthlyRows"></div>
         <div class="actions"><button class="btn small" type="button" data-goto="monthly">Har Mahina Alag Dekho — Mahina Chun Kar Poori Stats</button></div></div>
@@ -617,8 +1673,8 @@ body.modal-open{position:fixed;left:0;right:0;width:100%}
             <option value="cancelled">Cancelled / Return</option>
           </select>
         </div>
-        <details class="panel" style="margin-bottom:14px;background:rgba(4,24,15,.35)">
-          <summary style="cursor:pointer;font-weight:800;color:var(--gold2)">+ Manual Order Add Karo</summary>
+        <details class="panel" style="margin-bottom:14px;background:#fbfcfa">
+          <summary style="cursor:pointer;font-weight:800;font-size:17px">+ Manual Order Add Karo</summary>
           <div class="edit-grid" style="margin-top:14px">
             <label>Date<input type="date" id="manualDate"></label>
             <label>Customer Naam<input id="manualName" placeholder="Naam"></label>
@@ -687,6 +1743,29 @@ body.modal-open{position:fixed;left:0;right:0;width:100%}
       <div class="panel"><div id="detailBody"></div></div>
     </section>
 
+    <!-- EXCEL DOWNLOAD CENTER -->
+    <section class="view" id="view-downloadCenter">
+      <div class="sec-head"><h2>Excel Download Center</h2>
+        <span class="hint">Har report ek click mein — Complete Summary bhi, har hissa alag bhi</span></div>
+      <div class="quick-grid" style="margin-bottom:16px">
+        <button type="button" class="quick-tile qt-sky" id="dcExcelFull"><span class="qt">Excel — Complete Summary</span><span class="qs">Sab kuch ek file mein, har sheet alag</span></button>
+        <button type="button" class="quick-tile qt-lilac" id="dcExcelMonthly"><span class="qt">Excel — Monthly</span><span class="qs">Har mahina alag sheet</span></button>
+        <button type="button" class="quick-tile qt-mint" id="dcExcelTop"><span class="qt">Excel — Top 10 Only</span><span class="qs">Sirf top lists, halki file</span></button>
+        <button type="button" class="quick-tile qt-rose" id="dcPdfFull"><span class="qt">PDF — Complete Summary</span><span class="qs">Premium dark neon, pehla page KPI + graph</span></button>
+        <button type="button" class="quick-tile qt-peach" id="dcPdfTop"><span class="qt">PDF — Top 10 Only</span><span class="qs">Chhoti premium summary</span></button>
+        <button type="button" class="quick-tile qt-sun" id="dcCsv"><span class="qt">CSV — Full Orders</span><span class="qs">Har order ki poori detail</span></button>
+        <button type="button" class="quick-tile qt-mint" data-goto="labels"><span class="qt">Address Labels</span><span class="qs">From hamesha same, To customer</span></button>
+        <button type="button" class="quick-tile qt-dark" id="dcShare"><span class="qt">Summary Share</span><span class="qs">Ek tap mein summary bhejo</span></button>
+        <button type="button" class="quick-tile qt-sky" data-goto="customerSheet"><span class="qt">Customer Sheet</span><span class="qs">Naam, number, sheher, pata alag alag</span></button>
+        <button type="button" class="quick-tile qt-lilac" data-goto="monthly"><span class="qt">Monthly Report</span><span class="qs">Har mahina alag, compare ke saath</span></button>
+        <button type="button" class="quick-tile qt-peach" data-goto="repeatCustomers"><span class="qt">Top Customers Report</span><span class="qs">Repeat + inactive alag</span></button>
+        <button type="button" class="quick-tile qt-mint" data-goto="areas"><span class="qt">Top City Report</span><span class="qs">Sheher wise top book bhi</span></button>
+      </div>
+      <div class="panel">
+        <p class="note" style="margin:0">Excel file asal <b>.xlsx</b> format mein banti hai — phone par <b>Microsoft Excel, Google Sheets ya WPS Office</b> se khulegi. PDF ke liye print page khulega, browser ke menu se <b>Print → Save as PDF</b> chuno, Urdu naam nahi tootenge.</p>
+      </div>
+    </section>
+
     <!-- PRINT -->
     <section class="view" id="view-print">
       <div class="sec-head"><h2>Print / PDF — Complete Summary</h2>
@@ -701,11 +1780,11 @@ body.modal-open{position:fixed;left:0;right:0;width:100%}
   </main>
 </div>
 <nav class="bottom-bar" aria-label="Mobile navigation">
-  <button type="button" data-bottom="overview" class="active">Summary</button>
+  <button type="button" data-bottom="overview" class="active">Home</button>
   <button type="button" data-bottom="repeatCustomers">Customers</button>
   <button type="button" data-bottom="areas">Cities</button>
   <button type="button" data-bottom="repeatBooks">Books</button>
-  <button type="button" data-bottom="more">More</button>
+  <button type="button" data-bottom="monthly">Monthly</button>
 </nav>
 <div class="modal-backdrop" id="confirmModal" hidden>
   <div class="modal" role="dialog" aria-modal="true">
@@ -1835,7 +2914,9 @@ var state={ files:[], orders:[], done:0, media:0, duplicates:0, totalMessages:0,
             corrections:{}, dupOk:{}, globalQuery:'', globalFrom:'', globalTo:'',
             dateFormatChoice:null, dateInfo:null, ignored:0, detailBack:'overview',
             statuses:{}, manualOrders:[], bookCorrections:{}, customBooks:[], undoStack:[],
-            labelScope:'customer', selectedMonth:null };
+            labelScope:'customer', selectedMonth:null, selectedDay:null, viewHistory:[], trendMode:'monthly',
+            labelOrderKey:null, sender:{name:'',address:'',phone:''},
+            finder:{q:'',city:'',book:''} };
 var fileSeq=0;
 
 function orderKey(o){ return o._key||(o.date.getTime()+"|"+(o.phone||"")+"|"+o.text.toLowerCase().replace(/\s+/g," ").slice(0,140)); }
@@ -2102,6 +3183,8 @@ function renderAll(){
   renderQuality(s); renderFilesInfo(s);
   renderCountries(s); renderPeriods(s); renderRange(s); renderOrders(s); renderForm(s);
   renderCustomerSheet(s); renderLabels(s); renderMonthly(s);
+  renderQuick(s); renderFinder(s); renderSummarySections(s); renderHomeDash(s);
+  renderBookGraph(s); renderCityTopBook(s); renderRepeatOnly(s); renderDailyDetail(s);
   $("navSheet").textContent=s.customers.length?fmt(s.customers.length):"";
 }
 
@@ -2123,17 +3206,25 @@ function renderFiles(){
   });
 }
 
+function kpiIcon(kind){
+  var paths={
+    orders:'<path d="M4 7h16M4 12h16M4 17h10" stroke="#9fd8ff" stroke-width="2.4" stroke-linecap="round"/>',
+    pakka:'<path d="M5 12.5l4.5 4.5L19 7.5" stroke="#5ff2c0" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+    customers:'<circle cx="9" cy="8.5" r="3.4" fill="#c4b5fd"/><path d="M3.5 19c.8-3 2.9-4.5 5.5-4.5S13.7 16 14.5 19" fill="#c4b5fd"/><circle cx="17" cy="9.5" r="2.7" fill="#7cc4ff"/><path d="M16 14.7c2.3.1 3.9 1.5 4.5 4" fill="#7cc4ff"/>',
+    repeat:'<path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v4.4h-4.4" stroke="#ffd23e" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+  };
+  return '<span class="kicon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none">'+paths[kind]+'</svg></span>';
+}
 function renderKpis(s){
   var kpis=[
-    [fmt(s.active.length),"Kul Orders","pakka + mumkin + review"],
-    [fmt(s.pakka.length),"Pakka Orders","mobile number wale"],
-    [fmt(s.mumkin.length),"Mumkin Orders","number nahi, address saaf"],
-    [fmt(state.done),"Done Confirmed","Done wale messages"],
-    [fmt(s.customers.length),"Unique Customers","alag alag numbers"],
-    [fmt(s.repeat.length),"Top Customers","2 ya zyada orders"]
+    ["orders",fmt(s.active.length),"Kul Orders","pakka "+fmt(s.pakka.length)+" · mumkin "+fmt(s.mumkin.length)],
+    ["customers",fmt(s.customers.length),"Customers","repeat "+fmt(s.repeat.length)+" bande"],
+    ["pakka",fmt(s.books.length),"Books","alag alag titles"],
+    ["repeat",fmt(s.cities.filter(function(c){return c.city;}).length),"Sheher","jahan se orders aye"]
   ];
   $("kpis").innerHTML=kpis.map(function(k){
-    return '<div class="kpi"><div class="n">'+k[0]+'</div><div class="l">'+k[1]+'</div><div class="s">'+k[2]+'</div></div>';
+    return '<div class="kpi">'+kpiIcon(k[0])+'<div><div class="n">'+k[1]+'</div>'+
+      '<div class="l">'+k[2]+'</div><div class="s">'+k[3]+'</div></div></div>';
   }).join("");
   if(state.orders.length){
     var dates=state.orders.map(function(o){return o.date.getTime();});
@@ -2144,11 +3235,124 @@ function renderKpis(s){
       " · Duplicate hataye: "+fmt(state.duplicates)+
       " · Media messages: "+fmt(state.media)+
       (state.contactCount?" · VCF contacts: "+fmt(state.contactCount):"")+
+      " · Mumkin: "+fmt(s.mumkin.length)+" · Done: "+fmt(state.done)+
       " · City confirm nahi: "+fmt(unknown?unknown.orders:0)+" orders"+
       " · Amount mila: "+fmt(s.amountFound)+" orders mein (Rs "+fmt(s.amountTotal)+"), baaki "+fmt(s.amountMissing)+" mein amount likha nahi mila";
   } else {
     $("rangeNote").textContent="Abhi koi data nahi. Chat export drop karo ya Sample Data dekho.";
   }
+}
+
+/* ---------- Donut chart (sheher) + line graph (monthly) — neon SVG ---------- */
+var CHART_COLORS=["#278BFF","#8957FF","#28D9F5","#20D6A0","#FFB547","#FF5EA8"];
+function donutSVG(s,size){
+  var cities=s.cities.filter(function(c){return c.city;});
+  var top=cities.slice(0,5);
+  var rest=cities.slice(5).reduce(function(a,c){return a+c.orders;},0)+
+    (s.cities.filter(function(c){return !c.city;})[0]||{orders:0}).orders;
+  var parts=top.map(function(c,i){return {label:c.city,orders:c.orders,color:CHART_COLORS[i]};});
+  if(rest>0) parts.push({label:"Baaki / confirm nahi",orders:rest,color:CHART_COLORS[5]});
+  var total=parts.reduce(function(a,x){return a+x.orders;},0);
+  if(!total) return emptyHTML("Abhi sheher ka data nahi hai.");
+  var r=70,cx=90,cy=90,circ=2*Math.PI*r,offset=0;
+  var circles=parts.map(function(x){
+    var frac=x.orders/total;
+    var seg='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="'+x.color+
+      '" stroke-width="30" stroke-dasharray="'+Math.max(0,frac*circ-3)+' '+circ+
+      '" stroke-dashoffset="'+(-offset*circ)+'" transform="rotate(-90 '+cx+' '+cy+')" '+
+      'style="filter:drop-shadow(0 0 7px '+x.color+')"/>';
+    offset+=frac; return seg;
+  }).join("");
+  var legend=parts.map(function(x){
+    return '<div><span class="dot" style="background:'+x.color+';color:'+x.color+'"></span>'+
+      esc(x.label)+' <span class="pct">'+pct(x.orders,total)+'% · '+fmt(x.orders)+'</span></div>';
+  }).join("");
+  return '<div class="donut-wrap"><svg class="chart-svg" style="width:'+(size||180)+'px;flex:none" viewBox="0 0 180 180" role="img" aria-label="Sheher ke hisaab se orders donut chart">'+
+    circles+
+    '<text x="90" y="86" text-anchor="middle" fill="#fff" font-size="30" font-weight="800">'+fmt(total)+'</text>'+
+    '<text x="90" y="108" text-anchor="middle" fill="#a9bde0" font-size="13" font-weight="700">pakka orders</text></svg>'+
+    '<div class="donut-legend">'+legend+'</div></div>';
+}
+function trendPoints(s){
+  var mode=state.trendMode||"monthly";
+  if(mode==="monthly"){
+    return monthsList(s).slice(0,12).reverse().map(function(m){
+      return {label:m.label.split(" ")[0],count:m.stats.pakka.length};
+    });
+  }
+  var g=periodGroups(s.pakka);
+  var groups=(mode==="daily"?g.daily:g.weekly).slice(0,12).reverse();
+  return groups.map(function(x){
+    var label=x.label;
+    if(mode==="daily") label=label.split(" ").slice(0,2).join(" ");
+    else label=label.split(" – ")[0].split(" ").slice(0,2).join(" ");
+    return {label:label,count:x.count};
+  });
+}
+function lineSVG(s){
+  var points=trendPoints(s);
+  if(!points.length) return emptyHTML("Abhi trend data nahi hai.");
+  var W=640,H=270,padL=44,padR=18,padT=30,padB=42;
+  var max=Math.max.apply(null,points.map(function(m){return m.count;}))||1;
+  var stepX=points.length>1?(W-padL-padR)/(points.length-1):0;
+  var pts=points.map(function(m,i){
+    var x=points.length>1?padL+i*stepX:W/2;
+    var y=padT+(1-m.count/max)*(H-padT-padB);
+    return {x:x,y:y,m:m};
+  });
+  var line=pts.map(function(pt){return pt.x.toFixed(1)+","+pt.y.toFixed(1);}).join(" ");
+  var area=padL+","+(H-padB)+" "+line+" "+(W-padR)+","+(H-padB);
+  var grid=[0,.5,1].map(function(f){
+    var y=padT+f*(H-padT-padB);
+    return '<line x1="'+padL+'" y1="'+y+'" x2="'+(W-padR)+'" y2="'+y+'" stroke="rgba(120,160,255,.18)"/>'+
+      '<text x="'+(padL-8)+'" y="'+(y+4)+'" text-anchor="end" fill="#7F95BD" font-size="12" font-weight="700">'+
+      fmt(Math.round(max*(1-f)))+'</text>';
+  }).join("");
+  var dots=pts.map(function(pt){
+    return '<circle cx="'+pt.x+'" cy="'+pt.y+'" r="6" fill="#0B1124" stroke="#28D9F5" stroke-width="3.5" '+
+      'style="filter:drop-shadow(0 0 8px #28D9F5)"/>'+
+      '<text x="'+pt.x+'" y="'+(pt.y-14)+'" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">'+
+      fmt(pt.m.count)+'</text>'+
+      '<text x="'+pt.x+'" y="'+(H-14)+'" text-anchor="middle" fill="#A9BDE0" font-size="12.5" font-weight="700">'+
+      esc(pt.m.label)+'</text>';
+  }).join("");
+  return '<svg class="chart-svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Orders trend line graph">'+
+    '<defs><linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">'+
+    '<stop offset="0" stop-color="#278BFF"/><stop offset="1" stop-color="#8957FF"/></linearGradient>'+
+    '<linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">'+
+    '<stop offset="0" stop-color="rgba(80,110,255,.45)"/><stop offset="1" stop-color="rgba(80,110,255,0)"/></linearGradient></defs>'+
+    grid+
+    '<polygon points="'+area+'" fill="url(#areaGrad)"/>'+
+    '<polyline points="'+line+'" fill="none" stroke="url(#lineGrad)" stroke-width="4.5" '+
+    'stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 10px rgba(90,120,255,.8))"/>'+
+    dots+'</svg>';
+}
+function homeBars(rows,total){
+  if(!rows.length) return emptyHTML("Abhi data nahi hai.");
+  var max=rows[0].orders||1;
+  return '<div class="home-bars">'+rows.map(function(r){
+    return '<div class="home-bar"><div class="hb-top"><span style="min-width:0;word-break:break-word">'+r.name+'</span>'+
+      '<span class="hb-val">'+fmt(r.orders)+'</span></div>'+
+      '<div class="bar"><i style="width:'+Math.max(3,r.orders/max*100)+'%"></i></div>'+
+      '<div class="note" style="margin:4px 0 0;font-size:13px">'+esc(r.meta)+' · '+pct(r.orders,total)+'% orders</div></div>';
+  }).join("")+'</div>';
+}
+
+function renderHomeDash(s){
+  $("homeDonut").innerHTML=donutSVG(s,180);
+  $("homeLine").innerHTML=lineSVG(s);
+  $("homeTopCustomers").innerHTML=miniList(s.customers.slice(0,5).map(function(c){
+    return ['<button type="button" class="linklike" data-customer="'+esc(c.phone)+'">'+esc(c.name)+'</button>',
+      esc(c.city||"City confirm nahi"),fmt(c.orders)];
+  }));
+  $("homeCityBars").innerHTML=homeBars(s.cities.filter(function(c){return c.city;}).slice(0,5).map(function(c){
+    return {name:'<button type="button" class="linklike" data-city="'+esc(c.city)+'">'+esc(c.city)+'</button>',
+      meta:fmt(c.customers)+" customers",orders:c.orders};
+  }),s.pakka.length);
+  $("homeBookBars").innerHTML=homeBars(s.books.slice(0,5).map(function(b){
+    return {name:'<button type="button" class="linklike" data-book="'+esc(bookKey(b.title))+'">'+esc(b.title)+'</button>',
+      meta:fmt(b.customers)+" customers",orders:b.orders};
+  }),s.pakka.length);
 }
 
 function renderRepeat(s){
@@ -2269,7 +3473,7 @@ function customerSheetRow(c,i){
     '<div class="cust-top"><span class="rank">'+(i+1)+'</span>'+
     '<button type="button" class="linklike who" data-customer="'+esc(c.phone)+'">'+esc(c.name)+'</button>'+
     (c.orders>=2?'<span class="tag pakka">REPEAT ×'+c.orders+'</span>':'<span class="tag mumkin">Ek order</span>')+
-    '<span style="margin-left:auto;font-family:Marcellus,serif;font-size:22px;color:var(--gold2)">'+fmt(c.orders)+' <small style="font-family:Manrope,sans-serif;font-size:12px;color:var(--muted);font-weight:700">orders</small></span></div>'+
+    '<span style="margin-left:auto;font-weight:800;font-size:22px;color:var(--gold)">'+fmt(c.orders)+' <small style="font-size:13px;color:var(--muted);font-weight:700">orders</small></span></div>'+
     '<div class="cust-fields">'+
     field("Phone Number",esc(maskPhone(c.phone)))+
     field("Sheher",c.city?esc(c.city)+(c.province?", "+esc(c.province):""):"City confirm nahi"+(c.cityReason?" — "+esc(c.cityReason):""))+
@@ -2280,6 +3484,10 @@ function customerSheetRow(c,i){
     field("Aakhri Order",dstr(c.last))+
     field("Books",books||"Book naam confirm nahi","wide")+
     field("Amount Kul (likha hua)",c.amountTotal?"Rs "+fmt(c.amountTotal):"Amount likha nahi mila")+
+    '</div>'+
+    '<div class="acts" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">'+
+    '<button class="btn small" type="button" data-print-address="'+esc(orderKey(c.items[c.items.length-1]))+'">Address Label Kholo — Parcel Ke Liye</button>'+
+    '<button class="btn ghost small" type="button" data-customer="'+esc(c.phone)+'">Poori History</button>'+
     '</div></div>';
 }
 function renderCustomerSheet(s){
@@ -2323,24 +3531,58 @@ function renderCustomerSheet(s){
       g.monthly.slice(0,12).map(function(m){return esc(m.label)+" — "+fmt(m.count);}).join(" · ")+'</b></p>':"");
 }
 function labelHTML(name,address,cityLine,phone,meta){
-  return '<div class="addr-label"><div class="al-name">'+esc(name)+'</div>'+
+  var from=state.sender||{};
+  var fromHTML='<div class="al-from"><span class="al-tag">FROM</span>'+
+    (from.name||from.address||from.phone?
+      '<div class="al-from-name">'+esc(from.name||"")+'</div>'+
+      (from.address?'<div class="al-from-addr">'+esc(from.address)+'</div>':"")+
+      (from.phone?'<div class="al-from-phone">'+esc(from.phone)+'</div>':"")
+      :'<div class="al-from-addr">From likhna baqi hai — upar walay form mein ek dafa naam, pata aur number likh do.</div>')+
+    '</div>';
+  return '<div class="addr-label">'+fromHTML+
+    '<div class="al-to"><span class="al-tag">TO</span>'+
+    '<div class="al-name">'+esc(name)+'</div>'+
     '<div class="al-addr">'+esc(address||"Pata likha nahi mila — parcel se pehle confirm kar lo")+'</div>'+
     '<div class="al-city">'+esc(cityLine)+'</div>'+
     '<div class="al-phone">'+esc(phone||"Number nahi mila")+'</div>'+
-    (meta?'<div class="al-meta">'+meta+'</div>':"")+'</div>';
+    (meta?'<div class="al-meta">'+meta+'</div>':"")+'</div></div>';
+}
+function orderLabelHTML(o){
+  return labelHTML(o.name,o.address,
+    (o.city||"City confirm nahi")+(o.province?", "+o.province:"")+
+    (o.country&&o.country!=="Pakistan"?", "+o.country:""),
+    o.phone,esc(o.book||"Book naam confirm nahi")+" · "+dstr(o.date)+
+    (o.amount?" · Rs "+fmt(o.amount):""));
+}
+function openSingleLabel(key){
+  state.labelOrderKey=key; state.labelScope="single";
+  var sel=$("labelScope"); if(sel) sel.value="single";
+  renderLabels(stats());
+  showView("labels");
+  toast("Address label tayyar hai — From upar, To neeche. Browser ke menu se Print karo, sirf ye label print hoga.");
 }
 function renderLabels(s){
-  var scope=state.labelScope||"customer", labels=[];
-  if(scope==="orders"){
-    labels=s.pakka.slice().sort(function(a,b){return b.date-a.date;}).map(function(o){
-      return labelHTML(o.name,o.address,
-        (o.city||"City confirm nahi")+(o.province?", "+o.province:"")+
-        (o.country&&o.country!=="Pakistan"?", "+o.country:""),
-        o.phone,esc(o.book||"Book naam confirm nahi")+" · "+dstr(o.date)+
-        (o.amount?" · Rs "+fmt(o.amount):""));
-    });
-  } else {
+  var scope=state.labelScope||"customer", labels=[], scopeText="";
+  var maxTime=s.pakka.length?Math.max.apply(null,s.pakka.map(function(o){return o.date.getTime();})):0;
+  if(scope==="single"&&state.labelOrderKey){
+    var one=s.live.filter(function(o){return orderKey(o)===state.labelOrderKey;})[0];
+    if(one){ labels=[orderLabelHTML(one)]; scopeText="sirf is order ka label"; }
+  }
+  if(!labels.length&&(scope==="orders"||scope==="newDay"||scope==="newWeek"||scope==="single")){
+    var pool=s.pakka.slice();
+    if(scope==="newDay"&&maxTime){
+      var maxDay=isoDate(new Date(maxTime));
+      pool=pool.filter(function(o){return isoDate(o.date)===maxDay;});
+      scopeText="naye orders — aakhri din ("+dstr(new Date(maxTime))+") ke pakka orders";
+    } else if(scope==="newWeek"&&maxTime){
+      pool=pool.filter(function(o){return maxTime-o.date.getTime()<=6*86400000;});
+      scopeText="naye orders — aakhri 7 din ke pakka orders";
+    } else scopeText="har pakka order ka ek";
+    labels=pool.sort(function(a,b){return b.date-a.date;}).map(orderLabelHTML);
+    if(scope==="single") scopeText="har pakka order ka ek";
+  } else if(!labels.length){
     var list=scope==="repeat"?s.repeat:s.customers;
+    scopeText=scope==="repeat"?"sirf repeat customers":"har customer ka ek, aakhri pate par";
     labels=list.map(function(c){
       var last=c.items[c.items.length-1];
       return labelHTML(c.name,c.address,
@@ -2353,9 +3595,258 @@ function renderLabels(s){
   $("labelsGrid").innerHTML=labels.length?labels.join(""):
     emptyHTML("Abhi koi label nahi ban sakta — pehle chat export daalo, phir har customer ka label naam, poora pata, sheher aur phone number ke saath yahan banega.");
   $("labelsNote").innerHTML=labels.length?
-    "<b>"+fmt(labels.length)+" labels</b> tayyar hain ("+
-    (scope==="orders"?"har pakka order ka ek":scope==="repeat"?"sirf repeat customers":"har customer ka ek, aakhri pate par")+
-    ")."+(state.isSample?" <b>SAMPLE DATA</b> — ye asal customers nahi hain.":""):"";
+    "<b>"+fmt(labels.length)+" labels</b> tayyar hain ("+scopeText+"). "+
+    "Har label par upar <b>From</b> aur neeche <b>To</b> hai."+
+    (state.isSample?" <b>SAMPLE DATA</b> — ye asal customers nahi hain.":""):"";
+  var sel=$("labelScope");
+  if(sel&&sel.value!==scope) sel.value=scope;
+}
+
+/* ---------- Quick access: sab kuch samne, ek tap ---------- */
+function renderQuick(s){
+  var d=insightsData(s);
+  var tiles=[
+    ["qt-mint","Top Customers",fmt(s.customers.length)+" customers · "+fmt(s.repeat.length)+" repeat",'data-goto="repeatCustomers"'],
+    ["qt-peach","Top City",(s.cities.filter(function(c){return c.city;})[0]||{}).city||"Sheher wise hisaab",'data-goto="areas"'],
+    ["qt-lilac","Top Books",(s.books[0]?s.books[0].title:"Book wise hisaab"),'data-goto="repeatBooks"'],
+    ["qt-sky","Customer Sheet","Naam, number, sheher, pata alag alag",'data-goto="customerSheet"'],
+    ["qt-sun","Monthly","Har mahina alag, pichle se compare",'data-goto="monthly"'],
+    ["qt-dark","Excel Download Center","Har report ek click mein",'id="quickExcelBtn"'],
+    ["qt-rose","Address Labels","From / To label, parcel ke liye",'data-goto="labels"'],
+    ["qt-mint","Naye Orders Labels","Aakhri din ke labels ek saath",'data-label-scope="newDay"'],
+    ["qt-peach","Customer Search","Naam ya number se dhoondo",'data-scroll-target="finderPanel"'],
+    ["qt-lilac","Repeat Customers",fmt(s.repeat.length)+" bande, 2+ orders",'data-goto="repeatCustomers"'],
+    ["qt-sky","Inactive Customers",fmt(d.inactive.length)+" bande, 60+ din se khamosh",'data-goto-scroll="customerSheet|inactivePanel"'],
+    ["qt-sun","Daily Orders","Har din alag, fields ke saath",'data-goto="time"'],
+    ["qt-mint","All Orders",fmt(s.active.length)+" orders, address label ke saath",'data-goto="orders"'],
+    ["qt-dark","Summary Share","Ek tap mein summary bhejo",'id="quickShareBtn"'],
+    ["qt-peach","Country","Mulk wise hisaab",'data-goto="country"'],
+    ["qt-lilac","Unclear Orders",fmt(s.mumkin.length+s.review.length)+" check karne hain",'data-goto="unclear"'],
+    ["qt-sky","Duplicates","Ek jaisay orders check karo",'data-goto="duplicates"'],
+    ["qt-rose","Data Quality","Kya confirm nahi hua aur kyun",'data-goto="quality"'],
+    ["qt-sun","Uploaded Files","Files, VCF contacts, date format",'data-goto="files"'],
+    ["qt-mint","Files Select Karo","TXT, ZIP, VCF ek saath",'id="quickPickBtn"']
+  ];
+  $("quickGrid").innerHTML=tiles.map(function(t){
+    return '<button type="button" class="quick-tile '+t[0]+'" '+t[3]+'>'+
+      '<span class="qt">'+esc(t[1])+'</span><span class="qs">'+esc(t[2])+'</span></button>';
+  }).join("");
+  var ex=$("quickExcelBtn"); if(ex) ex.addEventListener("click",function(){ showView("downloadCenter"); });
+  var sh=$("quickShareBtn"); if(sh) sh.addEventListener("click",shareSummary);
+  var pk=$("quickPickBtn"); if(pk) pk.addEventListener("click",function(){ $("fileInput").click(); });
+}
+
+/* ---------- Customer search: naam / number + sheher + book filter ---------- */
+function renderFinder(s){
+  var citySel=$("finderCity"), bookSel=$("finderBook");
+  if(!citySel||!bookSel) return;
+  var cities=s.cities.filter(function(c){return c.city;}).map(function(c){return c.city;});
+  var books=s.books.map(function(b){return b.title;});
+  function fill(sel,values,allLabel,current){
+    var html='<option value="">'+allLabel+'</option>'+values.map(function(v){
+      return '<option value="'+esc(v)+'"'+(v===current?" selected":"")+'>'+esc(v)+'</option>';
+    }).join("");
+    if(sel.innerHTML!==html) sel.innerHTML=html;
+    sel.value=current||"";
+  }
+  fill(citySel,cities,"Sab sheher",state.finder.city);
+  fill(bookSel,books,"Sab books",state.finder.book);
+  var q=(state.finder.q||"").trim().toLowerCase();
+  var qDigits=q.replace(/[^0-9]/g,"");
+  var list=s.customers.filter(function(c){
+    if(state.finder.city&&c.city!==state.finder.city) return false;
+    if(state.finder.book&&!c.bookTitles.some(function(b){return b.title===state.finder.book;})) return false;
+    if(!q) return true;
+    if(c.name.toLowerCase().indexOf(q)>-1) return true;
+    if(qDigits.length>=3&&String(c.phone||"").replace(/[^0-9]/g,"").indexOf(qDigits)>-1) return true;
+    return false;
+  });
+  var shown=list.slice(0,20);
+  $("finderResults").innerHTML=
+    '<p class="note" style="margin:0"><b>'+fmt(list.length)+' customers</b> mile'+
+    (q?' — “'+esc(state.finder.q)+'”':"")+
+    (state.finder.city?' · Sheher: '+esc(state.finder.city):"")+
+    (state.finder.book?' · Book: '+esc(state.finder.book):"")+
+    (list.length>20?" · pehle 20 dikha raha hun, search aur saaf likho":"")+'</p>'+
+    (shown.length?shown.map(function(c){
+      var last=c.items[c.items.length-1];
+      return '<div class="finder-card"><div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">'+
+        '<button type="button" class="linklike who" data-customer="'+esc(c.phone)+'">'+esc(c.name)+'</button>'+
+        (c.orders>=2?'<span class="tag pakka">REPEAT ×'+c.orders+'</span>':'<span class="tag mumkin">Ek order</span>')+
+        '<span style="margin-left:auto;font-weight:800;color:var(--gold);font-size:20px">'+fmt(c.orders)+' orders</span></div>'+
+        '<div class="field-grid">'+
+        '<div class="f"><div class="fl">Phone Number</div><div class="fv">'+esc(maskPhone(c.phone))+'</div></div>'+
+        '<div class="f"><div class="fl">Sheher</div><div class="fv">'+esc(c.city||"City confirm nahi")+'</div></div>'+
+        '<div class="f"><div class="fl">Aakhri Order</div><div class="fv">'+dstr(c.last)+'</div></div>'+
+        '<div class="f wide"><div class="fl">Poora Pata</div><div class="fv">'+esc(c.address||"Pata likha nahi mila")+'</div></div>'+
+        '<div class="f"><div class="fl">Books</div><div class="fv">'+esc(c.bookTitles.slice(0,2).map(function(b){return b.title;}).join(", ")||"Book naam confirm nahi")+'</div></div>'+
+        '</div>'+
+        '<div class="acts" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">'+
+        '<button class="btn small" type="button" data-print-address="'+esc(orderKey(last))+'">Address Label Kholo — Parcel Ke Liye</button>'+
+        '<button class="btn ghost small" type="button" data-customer="'+esc(c.phone)+'">Poori History</button>'+
+        '</div></div>';
+    }).join(""):emptyHTML("Koi customer nahi mila. Naam, number, sheher ya book badal kar dekho."));
+}
+
+/* ---------- Complete Summary ke alag alag hisse ---------- */
+function miniList(rows){
+  if(!rows.length) return emptyHTML("Abhi data nahi hai.");
+  return '<div class="mini-list">'+rows.map(function(r){
+    return '<div class="ml-row"><div style="min-width:0"><div class="ml-name">'+r[0]+'</div>'+
+      (r[1]?'<div class="ml-meta">'+r[1]+'</div>':"")+'</div>'+
+      '<div class="ml-val">'+r[2]+'</div></div>';
+  }).join("")+'</div>';
+}
+function summaryCard(title,sub,body,view,btnLabel){
+  return '<div class="summary-card"><h3>'+esc(title)+'</h3><p class="sub">'+esc(sub)+'</p>'+body+
+    '<div class="actions"><button class="btn" type="button" data-goto="'+view+'">'+esc(btnLabel)+'</button></div></div>';
+}
+function renderSummarySections(s){
+  var total=s.pakka.length;
+  var months=monthsList(s);
+  var latest=months[0], prev=months[1];
+  var monthBody=latest?miniList(months.slice(0,5).map(function(m){
+      return [esc(m.label),fmt(m.stats.customers.length)+" customers · "+fmt(m.stats.repeat.length)+" repeat",
+        fmt(m.stats.pakka.length)+" orders"];
+    }))+(prev?'<p class="note">'+esc(latest.label)+' vs '+esc(prev.label)+': <b>'+
+      (latest.stats.pakka.length>=prev.stats.pakka.length?"▲ +":"▼ ")+
+      fmt(latest.stats.pakka.length-prev.stats.pakka.length)+' pakka orders</b></p>':"")
+    :emptyHTML("Abhi koi mahina nahi hai.");
+  var d=insightsData(s);
+  $("summarySections").innerHTML=
+    summaryCard("Top Customers","Sab se zyada order karne walay, alag list",
+      miniList(s.customers.slice(0,5).map(function(c){
+        return ['<button type="button" class="linklike" data-customer="'+esc(c.phone)+'">'+esc(c.name)+'</button>',
+          maskPhone(c.phone)+" · "+esc(c.city||"City confirm nahi"),fmt(c.orders)+" orders"];
+      })),"repeatCustomers","Top Customers Alag Kholo")+
+    summaryCard("Top City","Sheher wise orders, alag list",
+      miniList(s.cities.filter(function(c){return c.city;}).slice(0,5).map(function(c){
+        return ['<button type="button" class="linklike" data-city="'+esc(c.city)+'">'+esc(c.city)+'</button>',
+          fmt(c.customers)+" customers · "+pct(c.orders,total)+"% orders",fmt(c.orders)+" orders"];
+      })),"areas","Top City Alag Kholo")+
+    summaryCard("Top Books","Sab se zyada bikne wali books, graph ke saath",
+      miniList(s.books.slice(0,5).map(function(b){
+        return ['<button type="button" class="linklike" data-book="'+esc(bookKey(b.title))+'">'+esc(b.title)+'</button>',
+          fmt(b.customers)+" customers · "+pct(b.orders,total)+"% orders",fmt(b.orders)+" orders"];
+      })),"repeatBooks","Top Books Alag Kholo")+
+    summaryCard("Monthly","Har mahina alag, pichle mahine se compare",
+      monthBody,"monthly","Monthly Alag Kholo")+
+    summaryCard("Customer Sheet","Har customer ka naam, number, sheher, pata alag alag",
+      miniList([
+        ["Unique customers","alag alag numbers",fmt(s.customers.length)],
+        ["Repeat customers","2 ya zyada orders",fmt(s.repeat.length)],
+        ["Inactive customers","60+ din se order nahi",fmt(d.inactive.length)],
+        ["Sheher","jahan se orders aye",fmt(s.cities.filter(function(c){return c.city;}).length)]
+      ]),"customerSheet","Customer Sheet Alag Kholo")+
+    summaryCard("Address Labels","From / To label — print karke parcel par chipkao",
+      miniList([
+        ["From",state.sender.name?esc(state.sender.name):"abhi likhna baqi hai",state.sender.name?"Save hai":"—"],
+        ["Har customer ka label","aakhri pate par",fmt(s.customers.length)],
+        ["Naye orders ke labels","aakhri din ke pakka orders",
+          fmt(s.pakka.filter(function(o){return latest&&monthKeyOf(o)===latest.key;}).length)+" is mahine"]
+      ]),"labels","Address Labels Alag Kholo");
+}
+
+/* ---------- Top Books graph ---------- */
+function renderBookGraph(s){
+  var total=s.pakka.length, top=s.books.slice(0,10);
+  var max=top.length?top[0].orders:1;
+  $("bookGraph").innerHTML=top.length?top.map(function(b,i){
+    return '<div class="graph-row'+(i===0?" first":"")+'"><div class="rank">'+(i+1)+'</div><div>'+
+      '<div class="main"><button type="button" class="linklike" data-book="'+esc(bookKey(b.title))+'">'+esc(b.title)+'</button></div>'+
+      '<div class="meta">'+fmt(b.customers)+' customers'+(b.repeatBuyers?" · "+fmt(b.repeatBuyers)+" ne dobara mangwayi":"")+'</div>'+
+      '<div class="gbar"><i style="width:'+Math.max(2,b.orders/max*100)+'%"></i></div></div>'+
+      '<div class="val"><div class="c">'+fmt(b.orders)+'</div><div class="p">'+pct(b.orders,total)+'% orders</div></div></div>';
+  }).join(""):emptyHTML("Abhi koi book nahi mili. Chat export daalo, sab se zyada bikne wali book graph mein sab se upar ayegi.");
+}
+
+/* ---------- Sheher wise top book ---------- */
+function renderCityTopBook(s){
+  var cities=s.cities.filter(function(c){return c.city;}).slice(0,10);
+  $("cityTopBook").innerHTML=cities.length?'<div class="mini-list">'+cities.map(function(c){
+    var cityOrders=s.pakka.filter(function(o){return o.city===c.city&&o.book;});
+    var topBook=groupBy(cityOrders,function(o){return bookGroupKey(o.book);})
+      .map(function(g){return {title:mostCommon(g.items.map(function(o){return o.book;})),orders:g.items.length};})
+      .sort(function(a,b){return b.orders-a.orders;})[0];
+    return '<div class="ml-row"><div style="min-width:0"><div class="ml-name">'+
+      '<button type="button" class="linklike" data-city="'+esc(c.city)+'">'+esc(c.city)+'</button>'+
+      ' — '+esc(topBook?topBook.title:"Book naam confirm nahi")+'</div>'+
+      '<div class="ml-meta">Kul '+fmt(c.orders)+' orders · '+fmt(c.customers)+' customers</div></div>'+
+      '<div class="ml-val">'+fmt(topBook?topBook.orders:0)+' orders</div></div>';
+  }).join("")+'</div>':emptyHTML("Abhi koi sheher nahi mila.");
+}
+
+/* ---------- Repeat customers alag list + inactive ---------- */
+function inactiveList(s){
+  var d=insightsData(s);
+  return d.inactive.map(function(c){
+    return {c:c,days:Math.floor((d.maxDate-c.last)/86400000)};
+  }).sort(function(a,b){return b.days-a.days||b.c.orders-a.c.orders;});
+}
+function renderRepeatOnly(s){
+  $("repeatOnlyRows").innerHTML=s.repeat.length?'<div class="rows">'+
+    s.repeat.slice(0,15).map(function(c,i){
+      return rowHTML(i+1,'<button type="button" class="linklike" data-customer="'+esc(c.phone)+'">'+esc(c.name)+'</button> <span class="tag pakka">REPEAT ×'+c.orders+'</span>',
+        maskPhone(c.phone)+" · "+esc(c.city||"City confirm nahi")+" · Pehla: "+dstr(c.first)+" · Aakhri: "+dstr(c.last),
+        c.orders,s.pakka.length,"orders",i===0);
+    }).join("")+'</div>'+
+    (s.repeat.length>15?'<p class="note">Pehle 15 dikhaye hain — poori list Customer Sheet mein hai.</p>':"")
+    :emptyHTML("Abhi koi repeat customer nahi — jis ke 2 ya zyada orders honge, wo yahan alag nazar ayega.");
+  var inactive=inactiveList(s);
+  var box=$("sheetInactive");
+  if(box) box.innerHTML=inactive.length?'<div class="rows">'+
+    inactive.slice(0,15).map(function(x,i){
+      return rowHTML(i+1,'<button type="button" class="linklike" data-customer="'+esc(x.c.phone)+'">'+esc(x.c.name)+'</button>',
+        maskPhone(x.c.phone)+" · "+esc(x.c.city||"City confirm nahi")+
+        " · Aakhri order: "+dstr(x.c.last)+" · <b>"+fmt(x.days)+" din</b> se order nahi",
+        x.c.orders,s.pakka.length,"orders",i===0);
+    }).join("")+'</div>'+
+    (inactive.length>15?'<p class="note">Pehle 15 dikhaye hain — kul '+fmt(inactive.length)+' inactive customers hain.</p>':"")
+    :emptyHTML("Koi inactive customer nahi — sab ne pichle 60 din mein order kiya hai.");
+}
+
+/* ---------- Order ke alag alag fields (daily / monthly / all orders) ---------- */
+function orderFieldCard(o){
+  var cls=effCls(o);
+  var label=cls==="pakka"?"Pakka":cls==="mumkin"?"Mumkin":cls==="cancelled"?"Cancelled / Return":"Review Chahiye";
+  function f(name,value,wide){
+    return '<div class="f'+(wide?" wide":"")+'"><div class="fl">'+name+'</div><div class="fv">'+value+'</div></div>';
+  }
+  return '<div class="order"><div class="top"><span class="who">'+esc(o.name)+'</span>'+
+    '<span class="tag '+cls+'">'+label+'</span>'+
+    '<span style="color:var(--dim);font-size:14px;font-weight:700">'+dstr(o.date)+'</span></div>'+
+    '<div class="field-grid">'+
+    f("Customer Naam",esc(o.name))+
+    f("Phone Number",esc(maskPhone(o.phone)))+
+    f("Sheher",esc(o.city||"City confirm nahi")+(o.province?", "+esc(o.province):""))+
+    f("Poora Address",esc(o.address||"Pata likha nahi mila"),true)+
+    f("Mulk",esc(o.country||"Confirm nahi"))+
+    f("Book",esc(o.book||"Book naam confirm nahi"),true)+
+    f("Amount",o.amount?"Rs "+fmt(o.amount):"Amount likha nahi mila")+
+    '</div>'+
+    (cls==="pakka"?'<div class="acts" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">'+
+      '<button class="btn small" type="button" data-print-address="'+esc(orderKey(o))+'">Address Label Kholo — Parcel Ke Liye</button></div>':"")+
+    '</div>';
+}
+
+/* ---------- Daily: har din alag ---------- */
+function renderDailyDetail(s){
+  var box=$("dailyDetail"); if(!box) return;
+  var days=groupBy(s.active,function(o){return isoDate(o.date);})
+    .map(function(g){return {key:g.key,date:g.items[0].date,orders:g.items};})
+    .sort(function(a,b){return b.date-a.date;});
+  if(!days.length){ box.innerHTML=emptyHTML("Abhi koi din ka data nahi hai."); return; }
+  var sel=days.filter(function(d){return d.key===state.selectedDay;})[0]||days[0];
+  state.selectedDay=sel.key;
+  var orders=sel.orders.slice().sort(function(a,b){return b.date-a.date;});
+  box.innerHTML='<div class="day-grid">'+days.slice(0,31).map(function(d){
+      return '<button type="button" class="day-btn'+(d.key===sel.key?" active":"")+'" data-day="'+d.key+'" aria-pressed="'+(d.key===sel.key)+'">'+
+        esc(dstr(d.date))+' · '+fmt(d.orders.length)+'</button>';
+    }).join("")+'</div>'+
+    '<h3 style="font-size:22px;margin-bottom:6px">'+esc(dstr(sel.date))+' — '+fmt(orders.length)+' orders</h3>'+
+    '<p class="note" style="margin:0 0 14px">Har order ka naam, address, sheher, number aur book alag alag fields mein hai.</p>'+
+    orders.slice(0,30).map(orderFieldCard).join("")+
+    (orders.length>30?'<p class="note">Pehle 30 orders dikhaye hain — baaki All Orders mein hain.</p>':"");
 }
 
 function renderMonthly(s){
@@ -2372,7 +3863,7 @@ function renderMonthly(s){
     var ms=m.stats;
     return '<button type="button" class="month-btn'+(m.key===sel.key?" active":"")+'" data-month="'+m.key+'" aria-pressed="'+(m.key===sel.key)+'">'+
       '<div class="ml">'+esc(m.label)+'</div>'+
-      '<div class="mc">'+fmt(ms.pakka.length)+' <small style="font-family:Manrope,sans-serif;font-size:12px;font-weight:700;color:var(--muted)">pakka orders</small></div>'+
+      '<div class="mc">'+fmt(ms.pakka.length)+' <small style="font-size:13px;font-weight:700;color:var(--muted)">pakka orders</small></div>'+
       '<div class="ms">Kul '+fmt(ms.active.length)+' · '+fmt(ms.customers.length)+' customers · '+fmt(ms.repeat.length)+' repeat</div></button>';
   }).join("")+'</div>';
   var ms=sel.stats, total=ms.pakka.length;
@@ -2401,14 +3892,29 @@ function renderMonthly(s){
       b.orders,total,"orders",i===0);
   }).join("");
   var monthOrders=ms.active.slice().sort(function(a,b){return b.date-a.date;});
-  var orderRows=sliceList("monthOrders",monthOrders).map(function(o,i){
-    var cls=effCls(o);
-    return '<div class="row"><div class="rank">'+(i+1)+'</div><div>'+
-      '<div class="main">'+esc(o.name)+' <span class="tag '+cls+'">'+cls+'</span></div>'+
-      '<div class="meta">'+dstr(o.date)+" · "+esc(o.book||"Book naam confirm nahi")+" · "+esc(o.city||"City confirm nahi")+
-      (o.amount?" · Rs "+fmt(o.amount):" · Amount likha nahi mila")+'</div></div>'+
-      '<div class="val"><div class="p">'+esc(maskPhone(o.phone))+'</div></div></div>';
-  }).join("");
+  var orderRows=sliceList("monthOrders",monthOrders).map(orderFieldCard).join("");
+  var selIdx=months.indexOf(sel), prevMonth=months[selIdx+1]||null;
+  function compareCard(label,cur,prev,money){
+    var diff=cur-prev;
+    var pctTxt=prev?(" ("+(diff>=0?"+":"")+pct(Math.abs(diff),prev)+"%"+(diff<0?" kam":" zyada")+")"):"";
+    var cls=diff>0?"up":diff<0?"down":"flat";
+    var arrow=diff>0?"▲ +":diff<0?"▼ ":"■ ";
+    return '<div class="compare-card"><div class="cl">'+esc(label)+'</div>'+
+      '<div class="cv">'+(money&&cur?"Rs ":"")+fmt(cur)+'</div>'+
+      '<div class="cd '+cls+'">'+arrow+fmt(diff)+pctTxt+'</div>'+
+      '<div class="note" style="margin:4px 0 0">Pichla mahina: '+(money&&prev?"Rs ":"")+fmt(prev)+'</div></div>';
+  }
+  var compareHTML=prevMonth?
+    '<div class="panel" style="margin-bottom:16px"><h3 style="font-size:21px;margin-bottom:6px">Pichle Mahine Se Compare — '+
+    esc(sel.label)+' vs '+esc(prevMonth.label)+'</h3>'+
+    '<div class="compare-grid">'+
+    compareCard("Pakka Orders",ms.pakka.length,prevMonth.stats.pakka.length,false)+
+    compareCard("Unique Customers",ms.customers.length,prevMonth.stats.customers.length,false)+
+    compareCard("Repeat Customers",ms.repeat.length,prevMonth.stats.repeat.length,false)+
+    compareCard("Amount Mila (likha hua)",ms.amountTotal,prevMonth.stats.amountTotal,true)+
+    '</div></div>'
+    :'<div class="panel" style="margin-bottom:16px"><h3 style="font-size:21px;margin-bottom:6px">Pichle Mahine Se Compare</h3>'+
+     '<p class="note" style="margin:0">Ye sab se pehla mahina hai, is se pehle ka data nahi hai — compare agle mahine se hoga.</p></div>';
   $("monthDetail").innerHTML=
     '<div class="sec-head"><h2>'+esc(sel.label)+'</h2><span class="hint">Sirf is mahine ki stats'+(state.isSample?" · SAMPLE DATA":"")+'</span></div>'+
     '<div class="panel" style="margin-bottom:16px"><div class="minis" style="margin-bottom:0">'+
@@ -2418,6 +3924,7 @@ function renderMonthly(s){
      [ms.amountTotal?"Rs "+fmt(ms.amountTotal):"—","Amount mila (likha hua)<br>"+fmt(ms.amountFound)+" orders mein, "+fmt(ms.amountMissing)+" mein nahi"]
     ].map(function(m){return '<div class="mini"><div class="n">'+m[0]+'</div><div class="l">'+m[1]+'</div></div>';}).join("")+
     '</div></div>'+
+    compareHTML+
     '<div class="winners" style="margin-bottom:16px">'+
     winnerCard("★ Top Customer — "+sel.label,tc?tc.name:"Koi customer nahi",tc?tc.orders:0,total,
       tc?maskPhone(tc.phone)+" · "+esc(tc.city||"City confirm nahi"):"",false)+
@@ -2427,20 +3934,20 @@ function renderMonthly(s){
       tb?fmt(tb.customers)+" customers ne mangwayi":"",false)+
     '</div>'+
     '<div class="report-2col">'+
-    '<div class="panel"><h3 style="font-size:20px;color:var(--gold2);margin-bottom:6px">Top Customers — '+esc(sel.label)+'</h3>'+
+    '<div class="panel"><h3 style="font-size:21px;margin-bottom:6px">Top Customers — '+esc(sel.label)+'</h3>'+
       (custRows?'<div class="rows">'+custRows+'</div>':emptyHTML("Is mahine koi pakka order nahi mila."))+'</div>'+
-    '<div class="panel"><h3 style="font-size:20px;color:var(--gold2);margin-bottom:6px">Repeat Customers — Alag Se</h3>'+
+    '<div class="panel"><h3 style="font-size:21px;margin-bottom:6px">Repeat Customers — Alag Se</h3>'+
       (repeatRows?'<div class="rows">'+repeatRows+'</div>':emptyHTML("Is mahine koi repeat customer nahi — jis ke 2 ya zyada orders honge, wo yahan alag nazar ayega."))+'</div>'+
-    '<div class="panel"><h3 style="font-size:20px;color:var(--gold2);margin-bottom:6px">Top City — '+esc(sel.label)+'</h3>'+
+    '<div class="panel"><h3 style="font-size:21px;margin-bottom:6px">Top City — '+esc(sel.label)+'</h3>'+
       (cityRows?'<div class="rows">'+cityRows+'</div>':emptyHTML("Is mahine sheher ka data nahi mila."))+'</div>'+
-    '<div class="panel"><h3 style="font-size:20px;color:var(--gold2);margin-bottom:6px">Top Books — '+esc(sel.label)+'</h3>'+
+    '<div class="panel"><h3 style="font-size:21px;margin-bottom:6px">Top Books — '+esc(sel.label)+'</h3>'+
       (bookRows?'<div class="rows">'+bookRows+'</div>':emptyHTML("Is mahine book ka data nahi mila."))+'</div>'+
     '</div>'+
-    '<div class="panel" style="margin-top:16px"><h3 style="font-size:20px;color:var(--gold2);margin-bottom:6px">Daily Orders — '+esc(sel.label)+' (Pakka)</h3>'+
+    '<div class="panel" style="margin-top:16px"><h3 style="font-size:21px;margin-bottom:6px">Daily Orders — '+esc(sel.label)+' (Pakka)</h3>'+
       (daily.length?periodRows(daily,total):emptyHTML("Is mahine daily data nahi hai."))+'</div>'+
     '<div class="panel" style="margin-top:16px">'+
-      dropdownHTML("monthOrders","Is Mahine Ke Orders — "+sel.label,monthOrders.length,
-        '<div class="rows">'+orderRows+'</div>',"Is mahine koi order nahi hai.")+
+      dropdownHTML("monthOrders","Is Mahine Ke Orders — Naam, Address, Sheher, Number, Book Alag Alag",monthOrders.length,
+        orderRows,"Is mahine koi order nahi hai.")+
       '<p class="note">Poori list Excel ki <b>'+esc(sel.label)+'</b> sheet mein bhi hai — Monthly Excel download karo.</p></div>';
 }
 
@@ -2494,8 +4001,18 @@ function renderOrders(s){
       ' · Number: <b>'+maskPhone(o.phone)+'</b>'+
       ' · Amount: <b>'+(o.amount?"Rs "+fmt(o.amount):"Amount likha nahi mila")+'</b>'+
       '<br>Naam: '+esc(o.nameSource)+' · Bhejne wala: '+esc(o.sender)+'</div>'+
+      '<div class="field-grid">'+
+      '<div class="f"><div class="fl">Customer Naam</div><div class="fv">'+esc(o.name)+'</div></div>'+
+      '<div class="f"><div class="fl">Phone Number</div><div class="fv">'+esc(maskPhone(o.phone))+'</div></div>'+
+      '<div class="f"><div class="fl">Sheher</div><div class="fv">'+esc(o.city||"City confirm nahi")+(o.province?", "+esc(o.province):"")+'</div></div>'+
+      '<div class="f wide"><div class="fl">Poora Address</div><div class="fv">'+esc(o.address||"Pata likha nahi mila")+'</div></div>'+
+      '<div class="f"><div class="fl">Mulk</div><div class="fv">'+esc(o.country||"Confirm nahi")+'</div></div>'+
+      '<div class="f wide"><div class="fl">Book</div><div class="fv">'+esc(o.book||"Book naam confirm nahi")+'</div></div>'+
+      '<div class="f"><div class="fl">Amount</div><div class="fv">'+(o.amount?"Rs "+fmt(o.amount):"Amount likha nahi mila")+'</div></div>'+
+      '</div>'+
       '<div class="wajah">'+o.wajah.map(function(w){return "<span>"+esc(w)+"</span>";}).join("")+'</div>'+
       statusHTML(o)+
+      (cls==="pakka"?'<div class="acts"><button class="btn" type="button" data-print-address="'+esc(orderKey(o))+'">Address Label Kholo — Parcel Ke Liye</button></div>':"")+
       (o.manual?'<div class="acts"><button class="btn danger small" type="button" data-manual-delete="'+esc(orderKey(o))+'">Manual Order Delete Karo</button></div>':"")+
       (cls==="mumkin"||cls==="review"?'<div class="acts"><button class="btn small" type="button" data-act="pakka" data-key="'+esc(orderKey(o))+'">Pakka Karo</button>'+
         '<button class="btn danger small" type="button" data-act="reject" data-key="'+esc(orderKey(o))+'">Reject Karo</button></div>':"")+
@@ -2508,7 +4025,8 @@ function renderOrders(s){
       pushUndo();
       state.overrides[b.getAttribute("data-key")]=b.getAttribute("data-act");
       renderAll();
-      toast(b.getAttribute("data-act")==="pakka"?"Order pakka kar diya, report update ho gayi.":"Order reject kar diya, report update ho gayi.");
+      if(b.getAttribute("data-act")==="pakka") openSingleLabel(b.getAttribute("data-key"));
+      else toast("Order reject kar diya, report update ho gayi.");
     });
   });
 }
@@ -2580,8 +4098,8 @@ function renderCustomerExtras(s){
   $("customerExtras").innerHTML=
     '<div class="minis"><div class="mini"><div class="n">'+d.repeatRate+'%</div><div class="l">Customer Repeat Rate</div></div>'+
     '<div class="mini"><div class="n">'+fmt(d.newCust)+' / '+fmt(d.retCust)+'</div><div class="l">New / Returning Customers<br>is mahina</div></div></div>'+
-    dropdownHTML("inactive","Inactive Customers (60 din se order nahi)",d.inactive.length,
-      '<div class="rows">'+rows+'</div>',"Koi inactive customer nahi.")+
+    '<h3 style="font-size:21px;margin:6px 0 6px">Inactive Customers — 60 Din Se Order Nahi ('+fmt(d.inactive.length)+')</h3>'+
+    (rows?'<div class="rows">'+rows+'</div>':emptyHTML("Koi inactive customer nahi."))+
     '<div style="height:14px"></div>';
 }
 function renderBookTools(s){
@@ -2590,10 +4108,10 @@ function renderBookTools(s){
       '<button type="button" data-bookcorr-remove="'+esc(k)+'" aria-label="Correction hatao">×</button></div>';
   }).join("");
   $("bookTools").innerHTML=
-    '<details class="panel" style="margin-bottom:14px;background:rgba(4,24,15,.35)">'+
-    '<summary style="cursor:pointer;font-weight:800;color:var(--gold2)">Apni Book List + Book Naam Correction</summary>'+
+    '<details class="panel" style="margin-bottom:14px;background:#fbfcfa">'+
+    '<summary style="cursor:pointer;font-weight:800;font-size:17px">Apni Book List + Book Naam Correction</summary>'+
     '<p class="note">Apni books ke titles aur spellings ek baar likh do (har line mein ek title) — pehchan behtar ho jayegi. Galat naam ko sahi naam se jodo, masalan <b>peer e kamil → Peer-e-Kamil</b>. Urdu script aur Roman ek hi book gini jayegi.</p>'+
-    '<label style="font-size:12px;font-weight:800;color:var(--muted);display:grid;gap:5px">Apni Book List<textarea id="customBooksInput" rows="4" style="background:rgba(4,24,15,.55);border:1px solid var(--line);border-radius:10px;color:var(--cream);padding:10px;font:inherit" placeholder="Peer-e-Kamil&#10;Seerat-un-Nabi&#10;الرحیق المختوم">'+esc(state.customBooks.join("\n"))+'</textarea></label>'+
+    '<label style="font-size:14.5px;font-weight:800;display:grid;gap:7px">Apni Book List<textarea id="customBooksInput" rows="4" style="background:#fff;border:2px solid #d8d8ce;border-radius:16px;color:var(--cream);padding:14px;font:inherit" placeholder="Peer-e-Kamil&#10;Seerat-un-Nabi&#10;الرحیق المختوم">'+esc(state.customBooks.join("\n"))+'</textarea></label>'+
     '<div class="actions"><button class="btn small" type="button" id="customBooksSave">Book List Save Karo</button></div>'+
     '<div class="edit-grid"><label>Galat / Doosra Naam<input id="bookCorrFrom" placeholder="peer e kamil"></label>'+
     '<label>Sahi Naam<input id="bookCorrTo" placeholder="Peer-e-Kamil"></label></div>'+
@@ -2652,8 +4170,8 @@ function renderCoPurchased(s){
 }
 function statusHTML(o){
   var key=esc(orderKey(o)), cur=state.statuses[orderKey(o)]||"Pending";
-  return '<div class="acts" style="align-items:center"><label style="font-size:12.5px;font-weight:800;color:var(--muted)">Status '+
-    '<select data-status="'+key+'" style="background:rgba(4,24,15,.55);border:1px solid var(--line);border-radius:10px;color:var(--cream);padding:8px 10px">'+
+  return '<div class="acts" style="align-items:center"><label style="font-size:14.5px;font-weight:800">Status '+
+    '<select data-status="'+key+'" style="min-height:52px">'+
     ["Pending","Sent","Delivered","Returned"].map(function(st){
       return '<option value="'+st+'"'+(st===cur?" selected":"")+'>'+st+'</option>';
     }).join("")+'</select></label>'+
@@ -2693,6 +4211,7 @@ function orderCardHTML(o,actionsHTML){
     '<div class="wajah">'+o.wajah.map(function(w){return "<span>"+esc(w)+"</span>";}).join("")+'</div>'+
     statusHTML(o)+
     '<p class="note" style="margin:10px 0 0">Asal message (original, kabhi overwrite nahi hota):</p><pre class="msg-pre">'+esc(o.text)+'</pre>'+
+    (cls==="pakka"?'<div class="acts"><button class="btn small" type="button" data-print-address="'+esc(orderKey(o))+'">Address Label Kholo — Parcel Ke Liye</button></div>':"")+
     (actionsHTML||"")+'</div>';
 }
 function renderUnclear(s){
@@ -3027,6 +4546,12 @@ function summaryText(){
   s.countries.forEach(function(c){ lines.push("- "+(c.name||"Country confirm nahi")+" — "+c.orders+" orders ("+pct(c.orders,s.pakka.length)+"%)"); });
   lines.push("","Note: Customer ki pehchan mobile number se hai, naam message se hai. Client of the Year ka pakka dawa nahi kiya ja sakta.");
   return lines.join("\n");
+}
+function shareSummary(){
+  var text=summaryText();
+  if(navigator.share){
+    navigator.share({title:"CountDrop Summary",text:text}).catch(function(){});
+  } else copySummary();
 }
 function copySummary(){
   var text=summaryText();
@@ -3778,7 +5303,19 @@ function downloadPDF(mode){
   if(!s.live.length){ toast("Pehle data daalo, phir PDF bane gi."); return; }
   closeDownloadModal();
   var sheets=excelSheets(s,mode);
-  $("printComplete").innerHTML=sheets.map(function(sh){
+  var cover='<section class="pdf-cover"><p class="note" style="margin:0;font-weight:800;letter-spacing:.16em;color:#7cc4ff">COUNTDROP</p>'+
+    '<h3>Complete Summary</h3>'+
+    '<p class="note" style="margin:0">'+(state.isSample?"SAMPLE DATA · ":"")+
+    "Top Customers, Top City, Top Books, Monthly aur Customer Sheet — har hissa alag section mein, numbers bare bold.</p>"+
+    '<div class="pdf-kpis">'+
+    [[fmt(s.active.length),"Kul Orders"],[fmt(s.pakka.length),"Pakka Orders"],
+     [fmt(s.customers.length),"Customers"],[fmt(s.repeat.length),"Repeat Customers"]]
+     .map(function(k){return '<div class="pdf-kpi"><div class="n">'+k[0]+'</div><div class="l">'+k[1]+'</div></div>';}).join("")+
+    '</div><div class="pdf-charts">'+
+    '<div class="pdf-chart"><h4>Sheher Ke Hisaab Se Orders</h4>'+donutSVG(s,160)+'</div>'+
+    '<div class="pdf-chart"><h4>Monthly Orders — Line Graph</h4>'+lineSVG(s)+'</div>'+
+    '</div></section>';
+  $("printComplete").innerHTML=cover+sheets.map(function(sh){
     return "<section><h3>CountDrop — "+esc(sh.name)+"</h3>"+
       '<p class="note" style="margin:0">'+esc(sheetSubtitle(mode))+"</p>"+
       sh.blocks.map(function(block){
@@ -3817,7 +5354,55 @@ $("sheetLabelsBtn").addEventListener("click",function(){ showView("labels"); });
 $("sheetExcelBtn").addEventListener("click",openDownloadModal);
 $("labelsSheetBtn").addEventListener("click",function(){ showView("customerSheet"); });
 $("labelScope").addEventListener("change",function(){
-  state.labelScope=this.value; renderLabels(stats());
+  state.labelScope=this.value;
+  if(this.value!=="single") state.labelOrderKey=null;
+  renderLabels(stats());
+});
+$("labelsNewBtn").addEventListener("click",function(){
+  state.labelScope="newDay"; state.labelOrderKey=null;
+  $("labelScope").value="newDay"; renderLabels(stats());
+  toast("Naye orders ke labels tayyar hain — aakhri din ke pakka orders, ek saath print karo.");
+});
+/* From save: page mein rehta hai, backup + offline copy mein bhi jata hai */
+function syncSenderInputs(){
+  $("senderName").value=state.sender.name||"";
+  $("senderPhone").value=state.sender.phone||"";
+  $("senderAddress").value=state.sender.address||"";
+}
+$("senderSaveBtn").addEventListener("click",function(){
+  state.sender={name:$("senderName").value.trim(),
+    phone:$("senderPhone").value.trim(),
+    address:$("senderAddress").value.trim()};
+  /* offline copy mein bhi save rahe, is liye value attribute set kar do */
+  $("senderName").setAttribute("value",state.sender.name);
+  $("senderPhone").setAttribute("value",state.sender.phone);
+  $("senderAddress").setAttribute("value",state.sender.address);
+  renderLabels(stats()); renderSummarySections(stats());
+  toast(state.sender.name?
+    "From save ho gaya — ab har label ke upar yahi naam, pata aur number ayega.":
+    "From khaali hai — naam, pata aur number likh kar save karo.");
+});
+["senderName","senderPhone","senderAddress"].forEach(function(id){
+  $(id).addEventListener("input",function(){
+    state.sender={name:$("senderName").value.trim(),
+      phone:$("senderPhone").value.trim(),
+      address:$("senderAddress").value.trim()};
+    renderLabels(stats());
+  });
+});
+/* Customer finder events */
+$("finderQuery").addEventListener("input",function(e){
+  state.finder.q=e.target.value; renderFinder(stats());
+});
+$("finderCity").addEventListener("change",function(e){
+  state.finder.city=e.target.value; renderFinder(stats());
+});
+$("finderBook").addEventListener("change",function(e){
+  state.finder.book=e.target.value; renderFinder(stats());
+});
+$("finderClear").addEventListener("click",function(){
+  state.finder={q:"",city:"",book:""};
+  $("finderQuery").value=""; renderFinder(stats());
 });
 $("downloadCloseBtn").addEventListener("click",closeDownloadModal);
 $("downloadCloseX").addEventListener("click",closeDownloadModal);
@@ -3830,7 +5415,11 @@ document.addEventListener("keydown",function(e){
 
 
 /* ================= Events + Init ================= */
-function showView(v){
+function showView(v,fromBack){
+  if(!fromBack&&state.view&&state.view!==v){
+    state.viewHistory.push(state.view);
+    if(state.viewHistory.length>40) state.viewHistory.shift();
+  }
   state.view=v;
   document.body.setAttribute("data-print",v==="labels"?"labels":"summary");
   document.querySelectorAll(".view").forEach(function(el){
@@ -3849,6 +5438,14 @@ function showView(v){
 document.querySelectorAll(".side-nav button").forEach(function(b){
   b.addEventListener("click",function(){ showView(b.getAttribute("data-view")); });
 });
+$("backBtn").addEventListener("click",function(){
+  var prev=state.viewHistory.pop();
+  if(prev&&prev!==state.view) showView(prev,true);
+  else if(state.view!=="overview") showView("overview",true);
+  else toast("Ye home page hai — yahan se har hissa ek tap mein khulta hai.");
+});
+$("homeExcelBtn").addEventListener("click",function(){ showView("downloadCenter"); });
+$("homePdfBtn").addEventListener("click",function(){ downloadPDF("full"); });
 $("menuBtn").addEventListener("click",function(){
   var open=$("sidebar").classList.toggle("open");
   $("backdrop").hidden=!open;
@@ -3896,6 +5493,9 @@ $("confirmClearBtn").addEventListener("click",function(){
   state.files=[]; state.isSample=false; state.overrides={}; state.corrections={};
   state.dupOk={}; state.showLimit=60; state.open={}; state.globalQuery=""; state.selectedMonth=null;
   state.globalFrom=""; state.globalTo=""; state.dateFormatChoice=null;
+  state.selectedDay=null; state.labelOrderKey=null; state.labelScope="customer";
+  state.finder={q:"",city:"",book:""}; $("finderQuery").value=""; $("labelScope").value="customer";
+  $("topSearch").value=""; $("topDate").value="all";
   $("globalSearch").value=""; $("globalFrom").value=""; $("globalTo").value="";
   $("orderSearch").value=""; $("orderFilter").value="all";
   showView("overview"); recompute(); toast("Data saaf ho gaya hai.");
@@ -3908,12 +5508,12 @@ $("printFormBtn").addEventListener("click",function(){
   closeDownloadModal(); $("printComplete").innerHTML=""; showView("print");
   toast("Top Customers form tayyar hai — browser ke menu se Print karo.");
 });
-$("csvBtn").addEventListener("click",openDownloadModal);
+$("csvBtn").addEventListener("click",function(){ showView("downloadCenter"); });
 $("copyBtn").addEventListener("click",copySummary);
 $("orderSearch").addEventListener("input",function(){ if(state.open.orders===0) state.open.orders=1; renderOrders(stats()); });
 $("orderFilter").addEventListener("change",function(){ renderOrders(stats()); });
 /* Global search + date filter: har list aur export par */
-$("globalSearch").addEventListener("input",function(e){ state.globalQuery=e.target.value.trim(); renderAll(); });
+$("globalSearch").addEventListener("input",function(e){ state.globalQuery=e.target.value.trim(); $("topSearch").value=e.target.value; renderAll(); });
 $("globalFrom").addEventListener("change",function(e){ state.globalFrom=e.target.value; renderAll(); });
 $("globalTo").addEventListener("change",function(e){ state.globalTo=e.target.value; renderAll(); });
 $("clearFilterBtn").addEventListener("click",function(){
@@ -3945,6 +5545,40 @@ document.querySelectorAll(".bottom-bar button").forEach(function(b){
 });
 /* Customer / book history, banners, unclear, duplicates */
 document.addEventListener("click",function(e){
+  var pa=e.target.closest?e.target.closest("[data-print-address]"):null;
+  if(pa){ openSingleLabel(pa.getAttribute("data-print-address")); return; }
+  var ls=e.target.closest?e.target.closest("[data-label-scope]"):null;
+  if(ls){
+    state.labelScope=ls.getAttribute("data-label-scope"); state.labelOrderKey=null;
+    $("labelScope").value=state.labelScope; renderLabels(stats()); showView("labels");
+    return;
+  }
+  var st=e.target.closest?e.target.closest("[data-scroll-target]"):null;
+  if(st){
+    showView("overview");
+    setTimeout(function(){
+      var el=$(st.getAttribute("data-scroll-target"));
+      if(el){ el.scrollIntoView({behavior:"smooth",block:"start"});
+        var inp=el.querySelector("input"); if(inp) inp.focus({preventScroll:true}); }
+    },80);
+    return;
+  }
+  var gs=e.target.closest?e.target.closest("[data-goto-scroll]"):null;
+  if(gs){
+    var parts=gs.getAttribute("data-goto-scroll").split("|");
+    showView(parts[0]);
+    setTimeout(function(){
+      var el=$(parts[1]);
+      if(el) el.scrollIntoView({behavior:"smooth",block:"start"});
+    },80);
+    return;
+  }
+  var day=e.target.closest?e.target.closest("[data-day]"):null;
+  if(day){
+    state.selectedDay=day.getAttribute("data-day");
+    renderDailyDetail(stats());
+    return;
+  }
   var mon=e.target.closest?e.target.closest("[data-month]"):null;
   if(mon){
     state.selectedMonth=mon.getAttribute("data-month");
@@ -3970,7 +5604,7 @@ document.addEventListener("click",function(e){
   var un=e.target.closest?e.target.closest("[data-unclear]"):null;
   if(un){
     var key=un.getAttribute("data-key"), act=un.getAttribute("data-unclear");
-    pushUndo(); if(act==="confirm"){ state.overrides[key]="pakka"; toast("Order confirm — pakka kar diya."); }
+    pushUndo(); if(act==="confirm"){ state.overrides[key]="pakka"; }
     else if(act==="reject"){ state.overrides[key]="reject"; toast("Order reject kar diya."); }
     else if(act==="edit"){
       var card=un.closest(".order"), corr={};
@@ -3982,7 +5616,9 @@ document.addEventListener("click",function(e){
       state.corrections[key]=corr;
       toast("Correction save ho gayi — report update ho gayi hai.");
     }
-    renderAll(); return;
+    renderAll();
+    if(act==="confirm") openSingleLabel(key);
+    return;
   }
   var dup=e.target.closest?e.target.closest("[data-dup]"):null;
   if(dup){
@@ -3999,7 +5635,7 @@ $("correctionsExportBtn").addEventListener("click",function(){
     corrections:state.corrections,overrides:state.overrides,dupOk:state.dupOk,
     statuses:state.statuses,manualOrders:state.manualOrders,
     bookCorrections:state.bookCorrections,customBooks:state.customBooks,
-    dateFormatChoice:state.dateFormatChoice};
+    sender:state.sender,dateFormatChoice:state.dateFormatChoice};
   saveBlob(new Blob([JSON.stringify(backup,null,2)],{type:"application/json"}),
     "countdrop-corrections-backup.json");
   toast("Corrections backup download ho gaya hai.");
@@ -4021,6 +5657,7 @@ $("correctionsFile").addEventListener("change",function(e){
     });
     state.bookCorrections=data.bookCorrections||{};
     state.customBooks=data.customBooks||[];
+    if(data.sender){ state.sender=data.sender; syncSenderInputs(); }
     if(data.dateFormatChoice||state.customBooks.length){
       if(data.dateFormatChoice) state.dateFormatChoice=data.dateFormatChoice;
       recompute();
@@ -4099,7 +5736,8 @@ $("manualAddBtn").addEventListener("click",function(){
   state.manualOrders.push(order);
   ["manualName","manualPhone","manualBook","manualCity","manualAmount","manualAddress"].forEach(function(id){$(id).value="";});
   renderAll();
-  toast("Manual order add ho gaya hai.");
+  if(order.cls==="pakka") openSingleLabel(order._key);
+  else toast("Manual order add ho gaya hai.");
 });
 /* Undo */
 $("undoBtn").addEventListener("click",function(){
@@ -4123,11 +5761,11 @@ $("shareImageBtn").addEventListener("click",function(){
   var canvas=document.createElement("canvas");
   canvas.width=1080; canvas.height=1080;
   var ctx=canvas.getContext("2d");
-  ctx.fillStyle="#06231a"; ctx.fillRect(0,0,1080,1080);
-  ctx.strokeStyle="#c9a45c"; ctx.lineWidth=6; ctx.strokeRect(36,36,1008,1008);
-  ctx.fillStyle="#c9a45c"; ctx.font="bold 44px Georgia"; ctx.textAlign="center";
+  ctx.fillStyle="#040a1c"; ctx.fillRect(0,0,1080,1080);
+  ctx.strokeStyle="#4da3ff"; ctx.lineWidth=6; ctx.strokeRect(36,36,1008,1008);
+  ctx.fillStyle="#7cc4ff"; ctx.font="bold 44px Arial"; ctx.textAlign="center";
   ctx.fillText("CountDrop",540,130);
-  ctx.fillStyle="#f4ecd9"; ctx.font="30px Arial";
+  ctx.fillStyle="#eef4ff"; ctx.font="30px Arial";
   ctx.fillText("Order Summary — "+dstr(new Date()),540,185);
   var lines=[
     ["Kul Orders",fmt(s.active.length)],
@@ -4141,14 +5779,14 @@ $("shareImageBtn").addEventListener("click",function(){
   ctx.textAlign="left";
   lines.forEach(function(line,i){
     var y=290+i*105;
-    ctx.fillStyle="#b9c4b2"; ctx.font="28px Arial";
+    ctx.fillStyle="#a9bde0"; ctx.font="28px Arial";
     ctx.fillText(line[0],110,y);
-    ctx.fillStyle="#f4ecd9"; ctx.font="bold 42px Arial";
+    ctx.fillStyle="#eef4ff"; ctx.font="bold 42px Arial";
     var val=String(line[1]);
     if(val.length>26) val=val.slice(0,25)+"…";
     ctx.fillText(val,110,y+48);
   });
-  ctx.fillStyle="#8fa393"; ctx.font="24px Arial"; ctx.textAlign="center";
+  ctx.fillStyle="#7f95bd"; ctx.font="24px Arial"; ctx.textAlign="center";
   ctx.fillText("Phone numbers is image mein nahi hain",540,1010);
   canvas.toBlob(function(blob){
     var file=new File([blob],"countdrop-summary.png",{type:"image/png"});
@@ -4160,7 +5798,52 @@ $("shareImageBtn").addEventListener("click",function(){
     }
   },"image/png");
 });
+$("dcExcelFull").addEventListener("click",function(){ downloadExcel("full"); });
+$("dcExcelMonthly").addEventListener("click",function(){ downloadExcel("monthly"); });
+$("dcExcelTop").addEventListener("click",function(){ downloadExcel("top"); });
+$("dcPdfFull").addEventListener("click",function(){ downloadPDF("full"); });
+$("dcPdfTop").addEventListener("click",function(){ downloadPDF("top"); });
+$("dcCsv").addEventListener("click",downloadCSV);
+$("dcShare").addEventListener("click",shareSummary);
+document.querySelectorAll("[data-trend]").forEach(function(b){
+  b.addEventListener("click",function(){
+    state.trendMode=b.getAttribute("data-trend");
+    document.querySelectorAll("[data-trend]").forEach(function(x){
+      x.classList.toggle("active",x===b);
+    });
+    $("homeLine").innerHTML=lineSVG(stats());
+  });
+});
+$("topSearch").addEventListener("input",function(e){
+  state.globalQuery=e.target.value.trim();
+  $("globalSearch").value=e.target.value;
+  renderAll();
+});
+$("topDate").addEventListener("change",function(e){
+  var v=e.target.value;
+  if(v==="all"){
+    state.globalFrom=""; state.globalTo="";
+    $("globalFrom").value=""; $("globalTo").value="";
+  } else {
+    var all=state.orders.concat(state.manualOrders);
+    var max=all.length?new Date(Math.max.apply(null,all.map(function(o){return o.date.getTime();}))):new Date();
+    var from,to=max;
+    if(v==="thisMonth") from=new Date(max.getFullYear(),max.getMonth(),1);
+    else if(v==="lastMonth"){
+      from=new Date(max.getFullYear(),max.getMonth()-1,1);
+      to=new Date(max.getFullYear(),max.getMonth(),0);
+    } else {
+      from=new Date(max); from.setDate(from.getDate()-(+v-1));
+    }
+    state.globalFrom=isoDate(from); state.globalTo=isoDate(to);
+    $("globalFrom").value=state.globalFrom; $("globalTo").value=state.globalTo;
+  }
+  renderAll();
+  toast(v==="all"?"Sab waqt ka data dikha raha hun.":"Date filter lag gaya hai — har list aur report isi range ki hai.");
+});
 $("copySummaryBtn").addEventListener("click",copySummary);
+$("shareSummaryBtn").addEventListener("click",shareSummary);
+$("shareTopBtn").addEventListener("click",shareSummary);
 /* Offline copy: poora page ek HTML file mein */
 $("offlineBtn").addEventListener("click",function(){
   var html="<!doctype html>\n"+document.documentElement.outerHTML;
