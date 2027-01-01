@@ -1847,7 +1847,7 @@ select:active,select:focus{
         <button type="button" class="quick-tile qt-sky" id="dcExcelFull"><span class="qt">Excel — Complete Summary</span><span class="qs">Sab kuch ek file mein, har sheet alag</span></button>
         <button type="button" class="quick-tile qt-lilac" id="dcExcelMonthly"><span class="qt">Excel — Monthly</span><span class="qs">Har mahina alag sheet</span></button>
         <button type="button" class="quick-tile qt-mint" id="dcExcelTop"><span class="qt">Excel — Top 10 Only</span><span class="qs">Sirf top lists, halki file</span></button>
-        <button type="button" class="quick-tile qt-rose" id="dcPdfFull"><span class="qt">PDF — Complete Summary (.pdf)</span><span class="qs">Asal PDF file download hogi — pehla page KPI + donut + line graph</span></button>
+        <button type="button" class="quick-tile qt-rose" id="dcPdfFull"><span class="qt">PDF — Complete Summary (.pdf)</span><span class="qs">Halki PDF, foran download — pehla page KPI + donut + line graph, har section ke top 50</span></button>
         <button type="button" class="quick-tile qt-peach" id="dcPdfTop"><span class="qt">PDF — Top 10 Only (.pdf)</span><span class="qs">Asal PDF file download hogi — chhoti premium summary</span></button>
         <button type="button" class="quick-tile qt-sun" id="dcCsv"><span class="qt">CSV — Full Orders</span><span class="qs">Har order ki poori detail</span></button>
         <button type="button" class="quick-tile qt-mint" data-goto="labels"><span class="qt">Address Labels</span><span class="qs">From hamesha same, To customer</span></button>
@@ -1858,7 +1858,7 @@ select:active,select:focus{
         <button type="button" class="quick-tile qt-mint" data-goto="areas"><span class="qt">Top City Report</span><span class="qs">Sheher wise top book bhi</span></button>
       </div>
       <div class="panel">
-        <p class="note" style="margin:0">Excel file asal <b>.xlsx</b> format mein banti hai — phone par <b>Microsoft Excel, Google Sheets ya WPS Office</b> se khulegi. PDF button dabate hi asal <b>.pdf file download</b> hogi, print view nahi khulega — Urdu naam bhi saaf ayenge.</p>
+        <p class="note" style="margin:0">Excel file asal <b>.xlsx</b> format mein banti hai — phone par <b>Microsoft Excel, Google Sheets ya WPS Office</b> se khulegi. PDF button dabate hi halki <b>.pdf file foran download</b> hogi, print view nahi khulega — Urdu naam bhi saaf ayenge. PDF mein har section ke top 50 hain; poori Full List Excel mein hai.</p>
       </div>
     </section>
 
@@ -1902,7 +1902,7 @@ select:active,select:focus{
     <div class="modal-body" id="downloadModalBody">
       <p>Ek hi file mein saara hisaab: <b>Summary, Top Customers, Top City, Top Books</b>, <b>Customer Sheet</b> (har customer ka shehar, poora pata aur masked number alag alag), har customer ki poori history, Country, Daily, Weekly, Monthly, Yearly aur har order ki poori detail — date, naam, masked number, book, city, country, amount, pakka/mumkin/review aur kyun gina.</p>
       <p><b>Excel ya PDF? Aur kitna save karna hai — sirf Top 10 ya Full List (har minor detail ke saath)?</b></p>
-      <p>Excel file asal <b>.xlsx</b> format mein banti hai — phone par <b>Microsoft Excel, Google Sheets ya WPS Office</b> se khulegi. Har sheet mein column ki chauraai, freeze panes aur print setting pehle se set hai.</p>
+      <p>Excel file asal <b>.xlsx</b> format mein banti hai — phone par <b>Microsoft Excel, Google Sheets ya WPS Office</b> se khulegi. Har sheet mein column ki chauraai, freeze panes aur print setting pehle se set hai. PDF halki summary hai (har section ke top 50) taake bare data par bhi foran download ho jaye — poori Full List Excel mein hai.</p>
       <div class="modal-actions">
         <button class="btn" id="excelFullBtn" type="button">Excel — Complete Summary (.xlsx)</button>
         <button class="btn" id="excelMonthlyBtn" type="button">Excel — Monthly, Har Mahina Alag Sheet (.xlsx)</button>
@@ -3263,8 +3263,18 @@ function renderWinners(s){
     (tcountry?'<div class="wm">'+fmt(tcountry.customers)+' customers</div>':"")+'</div>';
 }
 
+/* Screen par jo hisaab pehle se bana hai wahi PDF mein reuse hota hai —
+   bare data par download ke waqt poori gintee dobara nahi chalti */
+var lastStatsCache=null,lastStatsKey="";
+function statsCacheKey(){
+  return [state.orders.length,state.manualOrders.length,state.globalQuery,
+    state.globalFrom,state.globalTo,state.done,
+    Object.keys(state.statuses).length,Object.keys(state.corrections).length,
+    Object.keys(state.overrides).length].join("|");
+}
 function renderAll(){
   var s=stats();
+  lastStatsCache=s; lastStatsKey=statsCacheKey();
   $("sampleBadge").classList.toggle("on",state.isSample);
   /* Home ke donut + trend line sab se pehle — kisi aur hisse mein
      masla ho bhi jaye to home chart hamesha nazar aye */
@@ -5468,29 +5478,46 @@ function pdfCell(v,header){
    ki apni shaping se saaf ayen, phir pages ek PDF file mein judte hain. */
 var pdfBusy=false;
 function pdfWrap(ctx,text,maxW,maxLines){
-  var words=String(text==null?"":text).replace(/\s+/g," ").trim().split(" ");
-  var lines=[],line="";
+  /* Lamba pata / baghair space wala text pehle kaat do, warna
+     measureText ki hazaron calls page ko atka deti hain */
+  var raw=String(text==null?"":text).replace(/\s+/g," ").trim();
+  if(raw.length>220) raw=raw.slice(0,220)+"…";
+  var words=raw.split(" ");
+  var lines=[],line="",truncated=raw.length>220;
   function pushWord(w){
     while(ctx.measureText(w).width>maxW&&w.length>1){
-      var cut=w.length-1;
-      while(cut>1&&ctx.measureText(w.slice(0,cut)).width>maxW) cut--;
+      /* Binary search: sab se lamba hissa jo line mein fit ho */
+      var lo=1,hi=w.length,cut=1;
+      while(lo<=hi){
+        var mid=(lo+hi)>>1;
+        if(ctx.measureText(w.slice(0,mid)).width<=maxW){ cut=mid; lo=mid+1; }
+        else hi=mid-1;
+      }
       if(line){ lines.push(line); line=""; }
       lines.push(w.slice(0,cut)); w=w.slice(cut);
+      if(maxLines&&lines.length>=maxLines){ truncated=true; return ""; }
     }
     return w;
   }
   words.forEach(function(w){
     if(!w) return;
+    if(maxLines&&lines.length>=maxLines){ truncated=true; return; }
     w=pushWord(w);
+    if(!w) return;
     var trial=line?line+" "+w:w;
     if(ctx.measureText(trial).width<=maxW||!line) line=trial;
     else{ lines.push(line); line=w; }
   });
-  if(line) lines.push(line);
+  if(line){
+    if(maxLines&&lines.length>=maxLines) truncated=true;
+    else lines.push(line);
+  }
   if(!lines.length) lines=["—"];
   if(maxLines&&lines.length>maxLines){
-    lines=lines.slice(0,maxLines);
-    var last=lines[maxLines-1];
+    lines=lines.slice(0,maxLines); truncated=true;
+  }
+  if(truncated&&maxLines&&lines.length>=maxLines){
+    var last=lines[maxLines-1].replace(/…$/,"");
     while(last.length>1&&ctx.measureText(last+"…").width>maxW) last=last.slice(0,-1);
     lines[maxLines-1]=last+"…";
   }
@@ -5526,7 +5553,7 @@ function canvasJpegBytes(canvas){
   return new Promise(function(resolve,reject){
     function fromDataUrl(){
       try{
-        var b64=canvas.toDataURL("image/jpeg",0.72).split(",")[1];
+        var b64=canvas.toDataURL("image/jpeg",0.66).split(",")[1];
         var bin=atob(b64),bytes=new Uint8Array(bin.length);
         for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
         resolve(bytes);
@@ -5536,7 +5563,7 @@ function canvasJpegBytes(canvas){
       canvas.toBlob(function(blob){
         if(!blob){ fromDataUrl(); return; }
         blob.arrayBuffer().then(function(buf){ resolve(new Uint8Array(buf)); },fromDataUrl);
-      },"image/jpeg",0.72);
+      },"image/jpeg",0.66);
     } else fromDataUrl();
   });
 }
@@ -5574,39 +5601,42 @@ function assemblePDF(pages){
   return new Blob(chunks,{type:"application/pdf"});
 }
 function pdfCoverPage(s,mode,pageNo){
+  /* Canvas chhota (800x1131) rakha hai taake JPEG halki bane aur
+     file foran download ho; drawing 900x1273 wale hisaab se scale hoti hai */
   var W=900,H=1273,canvas=document.createElement("canvas");
-  canvas.width=W; canvas.height=H;
+  canvas.width=800; canvas.height=1131;
   var ctx=canvas.getContext("2d");
+  ctx.scale(800/W,1131/H);
   pdfBg(ctx,W,H);
-  var x=56,y=84;
+  var x=56,y=72;
   ctx.fillStyle="#7CC4FF"; ctx.font="800 24px 'Plus Jakarta Sans',Arial,sans-serif";
-  ctx.fillText("C O U N T D R O P",x,y); y+=64;
-  ctx.fillStyle="#FFFFFF"; ctx.font="800 62px 'Plus Jakarta Sans',Arial,sans-serif";
-  ctx.fillText("Complete Summary",x,y); y+=44;
-  ctx.fillStyle="#A9BDE0"; ctx.font="600 25px 'Plus Jakarta Sans',Arial,sans-serif";
+  ctx.fillText("C O U N T D R O P",x,y); y+=56;
+  ctx.fillStyle="#FFFFFF"; ctx.font="800 58px 'Plus Jakarta Sans',Arial,sans-serif";
+  ctx.fillText("Complete Summary",x,y); y+=40;
+  ctx.fillStyle="#A9BDE0"; ctx.font="600 24px 'Plus Jakarta Sans',Arial,sans-serif";
   pdfWrap(ctx,"Top Customers, Top City, Top Books, Monthly aur Customer Sheet — har hissa alag section mein, numbers bare bold.",W-112,2)
-    .forEach(function(l){ ctx.fillText(l,x,y); y+=34; });
-  y+=8;
+    .forEach(function(l){ ctx.fillText(l,x,y); y+=32; });
+  y+=6;
   ctx.fillStyle="#7CC4FF"; ctx.font="800 22px 'Plus Jakarta Sans',Arial,sans-serif";
   ctx.fillText((state.isSample?"SAMPLE DATA · ":"")+
-    (mode==="top"?"Sirf Top 10":"Full List")+" · "+dstr(new Date()),x,y); y+=36;
+    (mode==="top"?"Sirf Top 10":"Full List")+" · "+dstr(new Date()),x,y); y+=32;
   var kpis=[[fmt(s.active.length),"Kul Orders"],[fmt(s.pakka.length),"Pakka Orders"],
     [fmt(s.customers.length),"Customers"],[fmt(s.repeat.length),"Repeat Customers"]];
-  var kw=(W-112-20)/2,kh=138;
+  var kw=(W-112-20)/2,kh=118;
   kpis.forEach(function(k,i){
-    var kx=x+(i%2)*(kw+20),ky=y+Math.floor(i/2)*(kh+18);
+    var kx=x+(i%2)*(kw+20),ky=y+Math.floor(i/2)*(kh+16);
     ctx.fillStyle="rgba(20,40,100,.62)";
     pdfRoundRect(ctx,kx,ky,kw,kh,22); ctx.fill();
     ctx.strokeStyle="rgba(96,150,255,.55)"; ctx.lineWidth=2; ctx.stroke();
-    ctx.fillStyle="#FFFFFF"; ctx.font="800 56px 'Plus Jakarta Sans',Arial,sans-serif";
-    ctx.fillText(k[0],kx+26,ky+66);
+    ctx.fillStyle="#FFFFFF"; ctx.font="800 52px 'Plus Jakarta Sans',Arial,sans-serif";
+    ctx.fillText(k[0],kx+26,ky+58);
     ctx.fillStyle="#A9BDE0"; ctx.font="700 23px 'Plus Jakarta Sans',Arial,sans-serif";
-    ctx.fillText(k[1],kx+26,ky+106);
+    ctx.fillText(k[1],kx+26,ky+94);
   });
-  y+=2*kh+18+42;
+  y+=2*kh+16+34;
   /* Donut chart — sheher ke hisaab se */
-  ctx.fillStyle="#FFFFFF"; ctx.font="800 30px 'Plus Jakarta Sans',Arial,sans-serif";
-  ctx.fillText("Sheher Ke Hisaab Se Orders — Donut Chart",x,y); y+=26;
+  ctx.fillStyle="#FFFFFF"; ctx.font="800 28px 'Plus Jakarta Sans',Arial,sans-serif";
+  ctx.fillText("Sheher Ke Hisaab Se Orders — Donut Chart",x,y); y+=22;
   var cities=s.cities.filter(function(c){return c.city;});
   var top=cities.slice(0,5);
   var rest=cities.slice(5).reduce(function(a,c){return a+c.orders;},0)+
@@ -5614,40 +5644,40 @@ function pdfCoverPage(s,mode,pageNo){
   var parts=top.map(function(c,i){return {label:c.city,orders:c.orders,color:CHART_COLORS[i]};});
   if(rest>0) parts.push({label:"Baaki / confirm nahi",orders:rest,color:CHART_COLORS[5]});
   var total=parts.reduce(function(a,p){return a+p.orders;},0);
-  var cx=x+150,cy=y+150;
+  var cx=x+138,cy=y+132;
   if(total>0){
     var start=-Math.PI/2;
     parts.forEach(function(p){
       var sweep=p.orders/total*Math.PI*2;
       ctx.beginPath();
-      ctx.arc(cx,cy,118,start+0.015,start+sweep-0.015);
-      ctx.strokeStyle=p.color; ctx.lineWidth=54;
-      ctx.shadowColor=p.color; ctx.shadowBlur=18; ctx.stroke(); ctx.shadowBlur=0;
+      ctx.arc(cx,cy,104,start+0.015,start+sweep-0.015);
+      ctx.strokeStyle=p.color; ctx.lineWidth=48;
+      ctx.shadowColor=p.color; ctx.shadowBlur=16; ctx.stroke(); ctx.shadowBlur=0;
       start+=sweep;
     });
   } else {
-    ctx.beginPath(); ctx.arc(cx,cy,118,0,Math.PI*2);
-    ctx.strokeStyle="rgba(120,160,255,.35)"; ctx.lineWidth=54; ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx,cy,104,0,Math.PI*2);
+    ctx.strokeStyle="rgba(120,160,255,.35)"; ctx.lineWidth=48; ctx.stroke();
   }
-  ctx.fillStyle="#FFFFFF"; ctx.font="800 48px 'Plus Jakarta Sans',Arial,sans-serif";
-  ctx.textAlign="center"; ctx.fillText(fmt(total),cx,cy+8);
-  ctx.fillStyle="#A9BDE0"; ctx.font="700 20px 'Plus Jakarta Sans',Arial,sans-serif";
-  ctx.fillText("pakka orders",cx,cy+40); ctx.textAlign="left";
-  var ly=y+52;
+  ctx.fillStyle="#FFFFFF"; ctx.font="800 44px 'Plus Jakarta Sans',Arial,sans-serif";
+  ctx.textAlign="center"; ctx.fillText(fmt(total),cx,cy+6);
+  ctx.fillStyle="#A9BDE0"; ctx.font="700 19px 'Plus Jakarta Sans',Arial,sans-serif";
+  ctx.fillText("pakka orders",cx,cy+36); ctx.textAlign="left";
+  var ly=y+44;
   (parts.length?parts:[{label:"Abhi sheher ka data nahi",orders:0,color:"#278BFF"}])
     .forEach(function(p){
-      ctx.fillStyle=p.color; pdfRoundRect(ctx,x+330,ly-20,22,22,6); ctx.fill();
-      ctx.fillStyle="#EEF4FF"; ctx.font="700 24px 'Plus Jakarta Sans',Arial,sans-serif";
-      var label=pdfWrap(ctx,p.label+" — "+pct(p.orders,total)+"% · "+fmt(p.orders),W-x-330-70,1)[0];
-      ctx.fillText(label,x+366,ly); ly+=44;
+      ctx.fillStyle=p.color; pdfRoundRect(ctx,x+300,ly-20,22,22,6); ctx.fill();
+      ctx.fillStyle="#EEF4FF"; ctx.font="700 23px 'Plus Jakarta Sans',Arial,sans-serif";
+      var label=pdfWrap(ctx,p.label+" — "+pct(p.orders,total)+"% · "+fmt(p.orders),W-x-336-40,1)[0];
+      ctx.fillText(label,x+336,ly); ly+=40;
     });
-  y+=330;
+  y+=272;
   /* Trend line graph — monthly */
-  ctx.fillStyle="#FFFFFF"; ctx.font="800 30px 'Plus Jakarta Sans',Arial,sans-serif";
-  ctx.fillText("Monthly Orders — Trend Line Graph",x,y); y+=24;
+  ctx.fillStyle="#FFFFFF"; ctx.font="800 28px 'Plus Jakarta Sans',Arial,sans-serif";
+  ctx.fillText("Monthly Orders — Trend Line Graph",x,y); y+=20;
   var savedMode=state.trendMode; state.trendMode="monthly";
   var points=trendPoints(s); state.trendMode=savedMode;
-  var plotX=x+52,plotW=W-112-70,plotY=y+44,plotH=190;
+  var plotX=x+52,plotW=W-112-70,plotY=y+36,plotH=142;
   var max=Math.max.apply(null,points.map(function(p){return p.count;}))||1;
   [0,.5,1].forEach(function(f){
     var gy=plotY+f*plotH;
@@ -5672,7 +5702,7 @@ function pdfCoverPage(s,mode,pageNo){
   ctx.beginPath();
   pts.forEach(function(pt,i){ if(i===0) ctx.moveTo(pt.x,pt.y); else ctx.lineTo(pt.x,pt.y); });
   ctx.strokeStyle=lineGrad; ctx.lineWidth=6; ctx.lineJoin="round"; ctx.lineCap="round";
-  ctx.shadowColor="rgba(90,120,255,.85)"; ctx.shadowBlur=16; ctx.stroke(); ctx.shadowBlur=0;
+  ctx.shadowColor="rgba(90,120,255,.85)"; ctx.shadowBlur=14; ctx.stroke(); ctx.shadowBlur=0;
   pts.forEach(function(pt){
     ctx.beginPath(); ctx.arc(pt.x,pt.y,8,0,Math.PI*2);
     ctx.fillStyle="#0B1124"; ctx.fill();
@@ -5680,47 +5710,218 @@ function pdfCoverPage(s,mode,pageNo){
     ctx.fillStyle="#FFFFFF"; ctx.font="800 19px 'Plus Jakarta Sans',Arial,sans-serif";
     ctx.textAlign="center"; ctx.fillText(fmt(pt.p.count),pt.x,pt.y-16);
     ctx.fillStyle="#A9BDE0"; ctx.font="700 17px 'Plus Jakarta Sans',Arial,sans-serif";
-    ctx.fillText(pt.p.label,pt.x,plotY+plotH+30); ctx.textAlign="left";
+    ctx.fillText(pt.p.label,pt.x,plotY+plotH+28); ctx.textAlign="left";
   });
-  y=plotY+plotH+66;
+  y=plotY+plotH+56;
   var tc=s.customers[0],tb=s.books[0];
   var tcity=cities[0];
   var tops=[["★ Top Customers",tc?tc.name+" — "+fmt(tc.orders)+" orders":"—"],
     ["★ Top City",tcity?tcity.city+" — "+fmt(tcity.orders)+" orders":"—"],
     ["★ Top Books",tb?tb.title+" — "+fmt(tb.orders)+" orders":"—"]];
   tops.forEach(function(t){
-    ctx.fillStyle="#7CC4FF"; ctx.font="800 23px 'Plus Jakarta Sans',Arial,sans-serif";
+    ctx.fillStyle="#7CC4FF"; ctx.font="800 22px 'Plus Jakarta Sans',Arial,sans-serif";
     ctx.fillText(t[0],x,y);
-    ctx.fillStyle="#EEF4FF"; ctx.font="700 23px 'Plus Jakarta Sans',Arial,sans-serif";
+    ctx.fillStyle="#EEF4FF"; ctx.font="700 22px 'Plus Jakarta Sans',Arial,sans-serif";
     ctx.fillText(pdfWrap(ctx,t[1],W-x-300,1)[0],x+250,y);
-    y+=38;
+    y+=34;
   });
   pdfFooter(ctx,W,H,pageNo);
   return canvas;
 }
+/* ---------- PDF ke liye halka data ----------
+   Pehle PDF excelSheets() chalati thi: har mahine ki alag stats,
+   har book par poora data scan, har customer ki history aur har
+   order ki rows — bare data par page wahin atak jata tha, phir
+   hazaron customers ke canvas pages bante thay, file download
+   hi nahi hoti thi. Ab PDF seedha stats se banti hai, ek hi
+   pass mein, har section top 50 tak (Top 10 mode mein 10).
+   Poori Full List Excel download mein milti hai — PDF summary
+   hai, halki aur foran download honay wali. */
+function pdfSheets(s,mode){
+  var total=s.pakka.length;
+  var cap=mode==="top"?10:50;
+  var ins=insightsData(s);
+  var tc=s.customers[0], tb=s.books[0];
+  var tcity=s.cities.filter(function(c){return c.city;})[0];
+  var tcountry=s.countries.filter(function(c){return c.name;})[0];
+  var unknown=s.cities.filter(function(c){return !c.city;})[0];
+  var minD=null,maxD=null;
+  s.live.forEach(function(o){
+    if(!minD||o.date<minD) minD=o.date;
+    if(!maxD||o.date>maxD) maxD=o.date;
+  });
+  var summary={name:"Summary",widths:[26,22,13,11],blocks:[
+    {heading:"KUL HISAAB",header:["Cheez","Tadaad / Detail"],rows:[
+      ["Report",(state.isSample?"SAMPLE DATA — ":"")+"Complete Summary ("+(mode==="top"?"Sirf Top 10":"Full List — PDF mein har section ke top 50")+")"],
+      ["Chat ki date range",minD?dstr(minD)+" se "+dstr(maxD)+" tak":"—"],
+      ["Kul Orders",s.live.length],["Pakka Orders",s.pakka.length],
+      ["Mumkin Orders",s.mumkin.length],["Review Chahiye",s.review.length],
+      ["Done Confirmed",state.done],["Cancelled / Return",s.cancelled.length],
+      ["Check karne hain",s.mumkin.length+s.review.length],["Unique Customers",s.customers.length],
+      ["Top Customers (2+ orders)",s.repeat.length],
+      ["Top Customers ke kul orders",s.repeatOrders],
+      ["Ek dafa order karne wale",s.oneTime.length],
+      ["Alag Books",s.books.length],
+      ["Sheher (Cities)",s.cities.filter(function(c){return c.city;}).length],
+      ["City confirm nahi (orders)",unknown?unknown.orders:0],
+      ["City confirm nahi ki wajah",unknown&&unknown.reasons&&unknown.reasons.length?
+        unknown.reasons.map(function(r){return r.count+" mein "+r.reason;}).join("; "):"—"],
+      ["Mulk (Countries)",s.countries.filter(function(c){return c.name;}).length],
+      ["Amount mila (orders)",s.amountFound],["Amount kul (Rs)",s.amountTotal],
+      ["Amount likha nahi mila (orders)",s.amountMissing],
+      ["Kul messages parhe",state.totalMessages],
+      ["Duplicate hataye",state.duplicates],["Media messages",state.media],
+      ["Customer Repeat Rate (%)",ins.repeatRate],
+      ["New Customers (is mahina)",ins.newCust],
+      ["Returning Customers (is mahina)",ins.retCust],
+      ["Most Active Day",ins.bestDay+" ("+ins.bestDayN+" orders)"],
+      ["Most Active Hour",ins.bestHour+" ("+ins.bestHourN+" orders)"],
+      ["Inactive Customers (60 din+)",ins.inactive.length],
+      ["Report Generated",dateTimeStr(new Date())]
+    ]},
+    {heading:"★ TOP — BARA BOLD",header:["Top","Naam","Orders","Percent"],top:true,rows:[
+      ["★ Top Customers",tc?tc.name+" ("+maskPhone(tc.phone)+")":"—",tc?tc.orders:0,frac(tc?tc.orders:0,total)],
+      ["★ Top City",tcity?tcity.city:"—",tcity?tcity.orders:0,frac(tcity?tcity.orders:0,total)],
+      ["★ Top Books",tb?tb.title:"—",tb?tb.orders:0,frac(tb?tb.orders:0,total)],
+      ["Top Country",tcountry?tcountry.name:"—",tcountry?tcountry.orders:0,frac(tcountry?tcountry.orders:0,total)]
+    ]},
+    {heading:"NOTE",header:["Note"],merge:true,rows:[
+      ["Customer ki pehchan mobile number se hai, naam order message se liya gaya hai (andaza ho sakta hai). Client of the Year ka pakka dawa nahi kiya ja sakta."],
+      ["Sheher District/Tehsil/City label aur tamam zilon ki list se pehchana gaya hai. City confirm nahi ke saath wajah di gayi hai — andaza pakka nahi banaya gaya."],
+      ["Mulk sirf number code se ya address mein saaf likhe mulk se gina gaya hai. Book ke naam ya address ke lafz (China Chowk, Qatar Chowk, UK Block) wala mulk country nahi banaya gaya."],
+      ["Amount sirf wahi joda gaya hai jo order mein likha tha. Jahan nahi likha, wahan saaf likha hai ke amount likha nahi mila."],
+      ["Numbers hifazat ke liye masked hain — poora number sirf Address Labels par ata hai (parcel ke liye), is file mein kahin nahi."],
+      ["Ye PDF halki summary hai taake foran download ho jaye — har section ke top "+cap+" is mein hain. Har customer, har order aur har mahine ki poori Full List Excel — Complete Summary download mein hai."]
+    ]}
+  ]};
+  /* Monthly: ek hi pass mein har mahine ka hisaab, alag alag stats nahi */
+  var monthMap={},monthKeys=[];
+  s.live.forEach(function(o){
+    var key=o.date.getFullYear()+"-"+o.date.getMonth();
+    var m=monthMap[key];
+    if(!m){
+      m=monthMap[key]={key:key,label:MONTHS[o.date.getMonth()]+" "+o.date.getFullYear(),
+        sort:o.date.getFullYear()*12+o.date.getMonth(),
+        kul:0,pakka:0,mumkin:0,review:0,amount:0,cust:{},city:{},book:{}};
+      monthKeys.push(key);
+    }
+    m.kul++;
+    var cls=effCls(o);
+    if(cls==="pakka"){
+      m.pakka++; m.amount+=o.amount||0;
+      if(o.phone){
+        var c=m.cust[o.phone]||(m.cust[o.phone]={name:o.name,n:0});
+        c.n++; if(o.name&&o.name!=="Naam nahi mila") c.name=o.name;
+      }
+      if(o.city) m.city[o.city]=(m.city[o.city]||0)+1;
+      if(o.book) m.book[o.book]=(m.book[o.book]||0)+1;
+    }
+    else if(cls==="mumkin") m.mumkin++;
+    else if(cls==="review") m.review++;
+  });
+  function topOf(map){
+    var best=null,bestN=0;
+    Object.keys(map).forEach(function(k){
+      var n=typeof map[k]==="number"?map[k]:map[k].n;
+      if(n>bestN){ bestN=n; best=k; }
+    });
+    return {key:best,n:bestN};
+  }
+  var monthRows=monthKeys.map(function(k){ return monthMap[k]; })
+    .sort(function(a,b){ return b.sort-a.sort; })
+    .slice(0,48)
+    .map(function(m){
+      var custKeys=Object.keys(m.cust);
+      var repeatN=custKeys.filter(function(k){ return m.cust[k].n>=2; }).length;
+      var mtc=topOf(m.cust), mtcity=topOf(m.city), mtb=topOf(m.book);
+      return [m.label,m.kul,m.pakka,m.mumkin,m.review,custKeys.length,repeatN,
+        mtc.key?m.cust[mtc.key].name+" ("+maskPhone(mtc.key)+")":"—",mtc.n,
+        mtcity.key||"—",mtcity.n,mtb.key||"—",mtb.n,m.amount];
+    });
+  var monthly={name:"Monthly Summary",widths:[16,11,11,11,11,15,15,26,12,18,12,30,12,15],blocks:[
+    {heading:"★ MONTHLY SUMMARY — HAR MAHINA ALAG",top:true,
+     header:["Mahina","Kul Orders","Pakka","Mumkin","Review","Unique Customers","Repeat Customers","Top Customer","Uske Orders","Top City","City Orders","Top Book","Book Orders","Amount (Rs, likha hua)"],
+     rows:monthRows},
+    {heading:"NOTE",header:["Note"],merge:true,rows:[
+      ["Har mahine ki alag sheet Excel — Monthly download mein hai. Repeat customer ka matlab hai: usi mahine mein 2 ya zyada pakka orders. Amount sirf wahi hai jo order mein likha tha."]]}
+  ]};
+  var customerRows=s.customers.slice(0,cap).map(function(c,i){
+    return [i+1,c.name,maskPhone(c.phone),c.city||"City confirm nahi",
+      c.country||"Confirm nahi",c.orders,frac(c.orders,total),
+      c.books,dstr(c.first),dstr(c.last)];
+  });
+  var sheetRows=s.customers.slice(0,cap).map(function(c,i){
+    var addr=c.address||"Pata likha nahi mila";
+    if(addr.length>110) addr=addr.slice(0,110)+"…";
+    var books=c.bookTitles.map(function(b){return b.title+(b.orders>1?" x"+b.orders:"");}).join(", ");
+    if(books.length>110) books=books.slice(0,110)+"…";
+    return [i+1,c.name,maskPhone(c.phone),c.city||"City confirm nahi",addr,
+      c.orders,c.orders>=2?"REPEAT":"Ek order",books,
+      c.amountTotal||"Amount likha nahi mila",dstr(c.last)];
+  });
+  var cityRows=s.cities.slice(0,cap).map(function(c,i){
+    return [c.city?i+1:"—",c.city||"City confirm nahi",c.orders,frac(c.orders,total),
+      c.customers,c.repeatCustomers,c.province||"Address mein likha nahi"];
+  });
+  var bookRows=s.books.slice(0,cap).map(function(b,i){
+    return [i+1,b.title,b.orders,frac(b.orders,total),b.customers,b.repeatBuyers,dstr(b.last)];
+  });
+  if(s.bookUnknown&&bookRows.length<cap)
+    bookRows.push(["—","Book naam confirm nahi",s.bookUnknown,frac(s.bookUnknown,total),"","",""]);
+  var countryRows=s.countries.slice(0,mode==="top"?10:30).map(function(c,i){
+    return [c.name?i+1:"—",c.name||"Country confirm nahi",c.orders,frac(c.orders,total),
+      c.customers,c.byNumber||0,c.byAddress||0,c.byCity||0];
+  });
+  /* Rows pehle hi capped hain; heading mein kul tadaad bhi likhi hai
+     taake saaf pata chale ke ye top hissa hai, poori list Excel mein hai */
+  function cappedSection(name,widths,header,rows,totalRows,top){
+    var shown=rows.length;
+    var blocks=[{heading:(mode==="top"?"★ TOP 10 — ":"★ TOP "+shown+" — ")+name+
+      (totalRows>shown?" (kul "+fmt(totalRows)+" mein se)":""),
+      header:header,rows:rows,top:!!top}];
+    if(mode!=="top"&&totalRows>shown)
+      blocks.push({heading:"NOTE",header:["Note"],merge:true,rows:[
+        ["PDF halki summary hai, is liye is section mein top "+shown+" dikhaye hain (kul "+fmt(totalRows)+"). Poori list Excel — Complete Summary (Full List) download mein hai."]]});
+    return {name:name,widths:widths,blocks:blocks};
+  }
+  return [summary,monthly,
+    cappedSection("Top Customers",[5,24,15,16,14,10,10,11,13,13],
+      ["#","Customer","Number (Masked)","City","Country","Orders","Percent","Alag Books","Pehla Order","Aakhri Order"],
+      customerRows,s.customers.length,true),
+    cappedSection("Customer Sheet",[5,22,15,16,40,10,11,34,15,13],
+      ["#","Customer","Phone Number (Masked)","Sheher","Poora Pata","Orders","Repeat?","Books","Amount Kul (Rs)","Aakhri Order"],
+      sheetRows,s.customers.length,true),
+    cappedSection("Top City",[5,22,10,10,11,14,20],
+      ["#","City","Orders","Percent","Customers","Top Customers (2+)","Province"],
+      cityRows,s.cities.length,true),
+    cappedSection("Top Books",[5,36,10,10,11,14,13],
+      ["#","Book","Orders","Percent","Customers","Dobara Mangwane Wale","Aakhri Order"],
+      bookRows,s.books.length+(s.bookUnknown?1:0),true),
+    cappedSection("Country",[5,20,10,10,11,13,11,11],
+      ["#","Country","Orders","Percent","Customers","Number Code Se","Address Se","Sheher Se"],
+      countryRows,s.countries.length,false)
+  ];
+}
 async function buildSummaryPDF(s,mode,onPage){
   var pages=[],pageNo=0;
+  function yieldPage(){ return new Promise(function(r){ setTimeout(r,0); }); }
   async function addPage(canvas,pageW,pageH){
     pageNo++;
     var jpeg=await canvasJpegBytes(canvas);
     pages.push({jpeg:jpeg,width:canvas.width,height:canvas.height,pageW:pageW,pageH:pageH});
     if(onPage) onPage(pageNo);
-    if(pageNo%8===0) await new Promise(function(r){ setTimeout(r,0); });
+    /* Har page ke baad browser ko saans do — page kabhi atke nahi */
+    await yieldPage();
   }
+  await yieldPage();
   await addPage(pdfCoverPage(s,mode,1),595,842);
-  /* PDF summary hai, database dump nahi: cover ke baad kul hisaab,
-     monthly (har mahina alag table mein), Top Customers, Customer
-     Sheet, Top City, Top Books, Country aur Monthly sections.
-     Har mahine ki alag sheets, history aur har order ki detail
-     Excel Full List mein milti hai — PDF halki aur jaldi banti hai. */
-  var pdfSections={"Summary":1,"Monthly Summary":1,"Top Customers":1,
-    "Customer Sheet":1,"Top City":1,"Top Books":1,"Country":1,"Monthly":1};
-  var sheets=excelSheets(s,mode).filter(function(sh){ return pdfSections[sh.name]; });
+  var sheets=pdfSheets(s,mode);
   for(var si=0;si<sheets.length;si++){
     var sh=sheets[si];
     for(var bi=0;bi<sh.blocks.length;bi++){
       var block=sh.blocks[bi];
-      var W=1273,H=900,margin=46,tableW=W-margin*2;
+      /* Canvas pehle se chhota: JPEG halki, encode tez, file chhoti */
+      var W=1100,H=778,margin=40,tableW=W-margin*2;
       var header=block.header||["Detail"];
       var colWs;
       if(block.merge||header.length===1){ colWs=[tableW]; }
@@ -5728,11 +5929,11 @@ async function buildSummaryPDF(s,mode,onPage){
         var raw=sh.widths.slice(0,header.length);
         while(raw.length<header.length) raw.push(14);
         var rawTotal=raw.reduce(function(a,b){return a+b;},0)||1;
-        var base=Math.min(64,tableW/header.length*0.55);
+        var base=Math.min(56,tableW/header.length*0.55);
         colWs=raw.map(function(w){ return base+(tableW-base*header.length)*w/rawTotal; });
       }
-      var many=header.length>11;
-      var fontSize=many?15:17,lineH=many?20:22;
+      var many=header.length>9;
+      var fontSize=many?13:15,lineH=many?17:19;
       var rows=block.rows&&block.rows.length?block.rows:[["Data nahi hai."]];
       var ri=0,continued=false;
       while(ri<rows.length){
@@ -5740,38 +5941,38 @@ async function buildSummaryPDF(s,mode,onPage){
         canvas.width=W; canvas.height=H;
         var ctx=canvas.getContext("2d");
         pdfBg(ctx,W,H);
-        var y=64;
-        ctx.fillStyle="#FFFFFF"; ctx.font="800 34px 'Plus Jakarta Sans',Arial,sans-serif";
-        ctx.fillText(pdfWrap(ctx,"CountDrop — "+sh.name,tableW,1)[0],margin,y); y+=38;
-        ctx.fillStyle="#9FD8FF"; ctx.font="800 24px 'Plus Jakarta Sans',Arial,sans-serif";
-        ctx.fillText(pdfWrap(ctx,block.heading+(continued?" (jaari)":""),tableW,1)[0],margin,y); y+=30;
-        ctx.fillStyle="#A9BDE0"; ctx.font="600 17px 'Plus Jakarta Sans',Arial,sans-serif";
-        ctx.fillText(pdfWrap(ctx,sheetSubtitle(mode),tableW,1)[0],margin,y); y+=22;
+        var y=54;
+        ctx.fillStyle="#FFFFFF"; ctx.font="800 30px 'Plus Jakarta Sans',Arial,sans-serif";
+        ctx.fillText(pdfWrap(ctx,"CountDrop — "+sh.name,tableW,1)[0],margin,y); y+=34;
+        ctx.fillStyle="#9FD8FF"; ctx.font="800 21px 'Plus Jakarta Sans',Arial,sans-serif";
+        ctx.fillText(pdfWrap(ctx,block.heading+(continued?" (jaari)":""),tableW,1)[0],margin,y); y+=26;
+        ctx.fillStyle="#A9BDE0"; ctx.font="600 15px 'Plus Jakarta Sans',Arial,sans-serif";
+        ctx.fillText(pdfWrap(ctx,sheetSubtitle(mode),tableW,1)[0],margin,y); y+=20;
         /* Header row */
-        var headerH=48;
+        var headerH=42;
         ctx.fillStyle="rgba(10,23,61,.92)";
         pdfRoundRect(ctx,margin,y,tableW,headerH,10); ctx.fill();
         ctx.strokeStyle="rgba(96,150,255,.6)"; ctx.lineWidth=2; ctx.stroke();
-        ctx.font="800 "+(many?15:17)+"px 'Plus Jakarta Sans',Arial,sans-serif";
+        ctx.font="800 "+(many?13:15)+"px 'Plus Jakarta Sans',Arial,sans-serif";
         var hx=margin;
         header.forEach(function(h,ci){
           ctx.fillStyle="#FFFFFF";
-          pdfWrap(ctx,h,colWs[ci]-16,2).forEach(function(l,li){
-            ctx.fillText(l,hx+8,y+24+li*20);
+          pdfWrap(ctx,h,colWs[ci]-14,2).forEach(function(l,li){
+            ctx.fillText(l,hx+7,y+21+li*17);
           });
           hx+=colWs[ci];
         });
-        y+=headerH+8;
-        var bottom=H-56,startY=y;
+        y+=headerH+7;
+        var bottom=H-48,startY=y;
         while(ri<rows.length){
           var row=rows[ri];
           ctx.font="600 "+fontSize+"px 'Plus Jakarta Sans',Arial,sans-serif";
           var cellLines=header.map(function(h,ci){
             var v=block.merge?row[0]:row[ci];
-            return pdfWrap(ctx,pdfCell(v,h),colWs[ci]-16,block.merge?7:3);
+            return pdfWrap(ctx,pdfCell(v,h),colWs[ci]-14,block.merge?5:2);
           });
           var maxLines=Math.max.apply(null,cellLines.map(function(l){return l.length;}));
-          var rowH=Math.max(32,maxLines*lineH+12);
+          var rowH=Math.max(28,maxLines*lineH+10);
           if(y+rowH>bottom&&y>startY) break;
           if(block.top&&ri===0&&!continued){
             ctx.fillStyle="rgba(56,120,255,.30)";
@@ -5786,7 +5987,7 @@ async function buildSummaryPDF(s,mode,onPage){
               "px 'Plus Jakarta Sans',Arial,sans-serif";
             ctx.fillStyle=ci===0&&!block.merge?"#9FD8FF":"#EEF4FF";
             lines.forEach(function(l,li){
-              ctx.fillText(l,cx2+8,y+fontSize+6+li*lineH);
+              ctx.fillText(l,cx2+7,y+fontSize+5+li*lineH);
             });
             cx2+=colWs[ci];
           });
@@ -5803,15 +6004,26 @@ async function buildSummaryPDF(s,mode,onPage){
   return assemblePDF(pages);
 }
 function downloadPDF(mode){
-  var s=stats();
-  if(!s.live.length){ toast("Pehle data daalo, phir PDF bane gi."); return; }
   if(pdfBusy){ toast("PDF ban rahi hai — thoda sabar karo, file khud download ho jayegi."); return; }
+  if(!state.orders.length&&!state.manualOrders.length){
+    toast("Pehle data daalo, phir PDF bane gi."); return;
+  }
   closeDownloadModal();
   pdfBusy=true;
-  toast("PDF ban rahi hai — asal .pdf file download hogi, print view nahi khulega.");
+  /* Pehle toast nazar aye, phir kaam shuru ho — click par page atke nahi */
+  toast("PDF ban rahi hai — halki file hai, foran download hogi.");
   setTimeout(function(){
+    var s;
+    try{
+      s=(lastStatsCache&&lastStatsKey===statsCacheKey())?lastStatsCache:stats();
+    }catch(e){ s=null; }
+    if(!s||!s.live.length){
+      pdfBusy=false;
+      toast("Pehle data daalo, phir PDF bane gi.");
+      return;
+    }
     buildSummaryPDF(s,mode,function(n){
-      if(n%20===0) toast("PDF ban rahi hai… page "+n+" tayyar hai.");
+      if(n%4===0) toast("PDF ban rahi hai… page "+n+" tayyar hai.");
     }).then(function(blob){
       pdfBusy=false;
       saveBlob(blob,"countdrop-complete-summary-"+
@@ -5821,7 +6033,7 @@ function downloadPDF(mode){
       pdfBusy=false;
       toast("PDF nahi ban saki — dobara try karo, ya Excel download kar lo.");
     });
-  },40);
+  },30);
 }
 $("excelFullBtn").addEventListener("click",function(){ downloadExcel("full"); });
 $("excelMonthlyBtn").addEventListener("click",function(){ downloadExcel("monthly"); });
