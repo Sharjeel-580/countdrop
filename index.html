@@ -1301,6 +1301,102 @@ body{background:
   .top-tools select{flex-basis:150px}
   .quick-actions .btn{font-size:15.5px;padding:13px 12px}
 }
+
+/* ============================================================
+   QC FIX — dropdown asal 3D (utha hua, moti neeche wali kinari,
+   upar roshni, andar saaya, gol chevron badge), home chart
+   hamesha nazar aye, label par From/To saaf alag box.
+   ============================================================ */
+select{
+  background-image:
+    linear-gradient(45deg,transparent 50%,#fff 50%),
+    linear-gradient(135deg,#fff 50%,transparent 50%),
+    radial-gradient(circle 17px at 50% 50%,#6db4ff 0%,#278BFF 55%,#8957FF 92%,rgba(137,87,255,0) 100%),
+    linear-gradient(180deg,#33509e 0%,#1b3170 42%,#0d1c4d 78%,#081233 100%)!important;
+  background-position:
+    calc(100% - 27px) 50%,calc(100% - 20px) 50%,
+    calc(100% - 24px) 50%,0 0!important;
+  background-size:7px 7px,7px 7px,34px 34px,100% 100%!important;
+  background-repeat:no-repeat!important;
+  border:1.5px solid rgba(150,200,255,.85)!important;
+  border-bottom:8px solid #0a1e63!important;
+  border-radius:18px!important;
+  padding:15px 58px 15px 18px!important;
+  min-height:62px;font-weight:800;color:#fff!important;
+  text-shadow:0 2px 6px rgba(0,0,0,.55);
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,.45),
+    inset 0 -14px 22px rgba(0,0,0,.5),
+    inset 2px 0 0 rgba(255,255,255,.14),
+    0 16px 30px rgba(39,139,255,.38),
+    0 8px 16px rgba(0,0,0,.55)!important;
+  transition:transform .08s ease,box-shadow .08s ease,border-bottom-width .08s ease}
+select:hover{filter:brightness(1.12);transform:translateY(-2px)}
+select:active,select:focus{
+  transform:translateY(5px);border-bottom-width:3px!important;
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,.35),
+    inset 0 -8px 16px rgba(0,0,0,.55),
+    0 6px 14px rgba(39,139,255,.3),
+    0 3px 8px rgba(0,0,0,.5)!important}
+.list-toggle{
+  background:linear-gradient(180deg,#2c448c 0%,#182c66 45%,#0c1a45 100%);
+  border:1.5px solid rgba(150,200,255,.8);
+  border-bottom:8px solid #0a1e63;border-radius:20px;
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,.4),
+    inset 0 -14px 22px rgba(0,0,0,.45),
+    0 18px 34px rgba(39,139,255,.32),
+    0 8px 16px rgba(0,0,0,.5)}
+.list-toggle:hover{background:linear-gradient(180deg,#3856ad 0%,#1f387e 45%,#102258 100%)}
+.list-toggle:active{transform:translateY(5px);border-bottom-width:3px;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.3),inset 0 -8px 16px rgba(0,0,0,.5),
+    0 7px 16px rgba(39,139,255,.28),0 3px 8px rgba(0,0,0,.5)}
+.list-toggle .chev{
+  flex:none;width:46px;height:46px;display:grid;place-items:center;
+  border-radius:50%;color:#fff;font-size:24px;line-height:1;
+  background:radial-gradient(circle at 50% 35%,#6db4ff,#278BFF 48%,#8957FF 105%);
+  border:1.5px solid rgba(190,220,255,.9);border-bottom:5px solid #173A9E;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.55),0 10px 20px rgba(80,110,255,.55);
+  text-shadow:0 2px 5px rgba(0,0,0,.5)}
+.list-toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.trend-toggle button,.time-tabs button,.day-btn{
+  border-bottom:7px solid #0a1e63;
+  background:linear-gradient(180deg,#2c448c,#12245c 60%,#0a173d);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -12px 20px rgba(0,0,0,.45),
+    0 15px 28px rgba(39,139,255,.3),0 7px 14px rgba(0,0,0,.5)}
+.trend-toggle button.active,.time-tabs button.active,.day-btn.active{
+  border-bottom:7px solid #173A9E}
+.trend-toggle button:active,.time-tabs button:active,.day-btn:active{
+  transform:translateY(5px);border-bottom-width:2px}
+
+/* Home chart: card aur chart dono saaf bare */
+.dash-card{border:1.5px solid rgba(96,150,255,.5);
+  box-shadow:0 24px 50px rgba(0,0,0,.55),0 0 42px rgba(56,120,255,.22)}
+.dash-card h3{font-size:21px}
+.donut-wrap{justify-content:center}
+#homeDonut svg,#homeLine svg{filter:drop-shadow(0 10px 24px rgba(56,120,255,.35))}
+.chart-empty-note{color:var(--muted);font-size:14px;font-weight:700;
+  text-align:center;margin:10px 0 0;line-height:1.55}
+
+/* Address label: From upar alag box, To neeche alag box — dono hamesha */
+.addr-label .al-from{
+  background:#e8eefc;border:2.5px solid #171a17;border-radius:12px;
+  padding:14px 16px;margin-bottom:14px}
+.addr-label .al-to{
+  background:#e9f7ef;border:2.5px solid #0b6b4f;border-radius:12px;
+  padding:14px 16px}
+.addr-label .al-tag{font-size:15px;padding:7px 18px;letter-spacing:.12em}
+.addr-label .al-from .al-tag{background:#171a17}
+.addr-label .al-line{font-size:16.5px;line-height:1.6;color:#171a17;word-break:break-word}
+.addr-label .al-line b{font-weight:800}
+.addr-label .al-from-name{font-size:21px}
+.addr-label .al-blank{color:#5a6470;letter-spacing:.08em}
+@media print{
+  .addr-label .al-from{background:#fff;border:2.5px solid #000}
+  .addr-label .al-to{background:#fff;border:2.5px solid #000}
+  .addr-label .al-line{color:#000}
+}
 </style>
 </head>
 <body>
@@ -1382,8 +1478,8 @@ body{background:
       <div class="kpis" id="kpis"></div>
       <div class="dash-grid">
         <div class="panel dash-card">
-          <h3>Sheher Ke Hisaab Se Orders</h3>
-          <div id="homeDonut"></div>
+          <h3>Sheher Ke Hisaab Se Orders — Donut Chart</h3>
+          <div id="homeDonut"><div class="donut-wrap"><svg class="chart-svg" style="width:190px;flex:none" viewBox="0 0 180 180" role="img" aria-label="Sheher ke hisaab se orders donut chart"><circle cx="90" cy="90" r="70" fill="none" stroke="#278BFF" stroke-width="30" stroke-dasharray="150 440" transform="rotate(-90 90 90)"/><circle cx="90" cy="90" r="70" fill="none" stroke="#8957FF" stroke-width="30" stroke-dasharray="120 440" stroke-dashoffset="-155" transform="rotate(-90 90 90)"/><circle cx="90" cy="90" r="70" fill="none" stroke="#28D9F5" stroke-width="30" stroke-dasharray="90 440" stroke-dashoffset="-280" transform="rotate(-90 90 90)"/><circle cx="90" cy="90" r="70" fill="none" stroke="#20D6A0" stroke-width="30" stroke-dasharray="65 440" stroke-dashoffset="-375" transform="rotate(-90 90 90)"/><text x="90" y="86" text-anchor="middle" fill="#fff" font-size="30" font-weight="800">0</text><text x="90" y="108" text-anchor="middle" fill="#a9bde0" font-size="13" font-weight="700">pakka orders</text></svg></div></div>
         </div>
         <div class="panel dash-card">
           <h3>Orders Trend — Line Graph</h3>
@@ -1392,7 +1488,7 @@ body{background:
             <button type="button" data-trend="weekly">Weekly</button>
             <button type="button" data-trend="monthly" class="active">Monthly</button>
           </div>
-          <div id="homeLine"></div>
+          <div id="homeLine"><svg class="chart-svg" viewBox="0 0 640 270" role="img" aria-label="Orders trend line graph"><line x1="44" y1="30" x2="622" y2="30" stroke="rgba(120,160,255,.18)"/><line x1="44" y1="129" x2="622" y2="129" stroke="rgba(120,160,255,.18)"/><line x1="44" y1="228" x2="622" y2="228" stroke="rgba(120,160,255,.18)"/><polyline points="44,228 160,228 275,228 391,228 506,228 622,228" fill="none" stroke="#278BFF" stroke-width="4.5" stroke-linecap="round"/><circle cx="44" cy="228" r="6" fill="#0B1124" stroke="#28D9F5" stroke-width="3.5"/><circle cx="275" cy="228" r="6" fill="#0B1124" stroke="#28D9F5" stroke-width="3.5"/><circle cx="506" cy="228" r="6" fill="#0B1124" stroke="#28D9F5" stroke-width="3.5"/><text x="333" y="150" text-anchor="middle" fill="#A9BDE0" font-size="16" font-weight="700">Data aate hi trend line yahan bane gi</text></svg></div>
         </div>
         <div class="dash-side">
           <div class="panel dash-card">
@@ -1751,8 +1847,8 @@ body{background:
         <button type="button" class="quick-tile qt-sky" id="dcExcelFull"><span class="qt">Excel — Complete Summary</span><span class="qs">Sab kuch ek file mein, har sheet alag</span></button>
         <button type="button" class="quick-tile qt-lilac" id="dcExcelMonthly"><span class="qt">Excel — Monthly</span><span class="qs">Har mahina alag sheet</span></button>
         <button type="button" class="quick-tile qt-mint" id="dcExcelTop"><span class="qt">Excel — Top 10 Only</span><span class="qs">Sirf top lists, halki file</span></button>
-        <button type="button" class="quick-tile qt-rose" id="dcPdfFull"><span class="qt">PDF — Complete Summary</span><span class="qs">Premium dark neon, pehla page KPI + graph</span></button>
-        <button type="button" class="quick-tile qt-peach" id="dcPdfTop"><span class="qt">PDF — Top 10 Only</span><span class="qs">Chhoti premium summary</span></button>
+        <button type="button" class="quick-tile qt-rose" id="dcPdfFull"><span class="qt">PDF — Complete Summary (.pdf)</span><span class="qs">Asal PDF file download hogi — pehla page KPI + donut + line graph</span></button>
+        <button type="button" class="quick-tile qt-peach" id="dcPdfTop"><span class="qt">PDF — Top 10 Only (.pdf)</span><span class="qs">Asal PDF file download hogi — chhoti premium summary</span></button>
         <button type="button" class="quick-tile qt-sun" id="dcCsv"><span class="qt">CSV — Full Orders</span><span class="qs">Har order ki poori detail</span></button>
         <button type="button" class="quick-tile qt-mint" data-goto="labels"><span class="qt">Address Labels</span><span class="qs">From hamesha same, To customer</span></button>
         <button type="button" class="quick-tile qt-dark" id="dcShare"><span class="qt">Summary Share</span><span class="qs">Ek tap mein summary bhejo</span></button>
@@ -1762,15 +1858,16 @@ body{background:
         <button type="button" class="quick-tile qt-mint" data-goto="areas"><span class="qt">Top City Report</span><span class="qs">Sheher wise top book bhi</span></button>
       </div>
       <div class="panel">
-        <p class="note" style="margin:0">Excel file asal <b>.xlsx</b> format mein banti hai — phone par <b>Microsoft Excel, Google Sheets ya WPS Office</b> se khulegi. PDF ke liye print page khulega, browser ke menu se <b>Print → Save as PDF</b> chuno, Urdu naam nahi tootenge.</p>
+        <p class="note" style="margin:0">Excel file asal <b>.xlsx</b> format mein banti hai — phone par <b>Microsoft Excel, Google Sheets ya WPS Office</b> se khulegi. PDF button dabate hi asal <b>.pdf file download</b> hogi, print view nahi khulega — Urdu naam bhi saaf ayenge.</p>
       </div>
     </section>
 
     <!-- PRINT -->
     <section class="view" id="view-print">
-      <div class="sec-head"><h2>Print / PDF — Complete Summary</h2>
-        <span class="hint">PDF browser Print se banta hai taake Urdu naam na tootein — Print mein “Save as PDF” chuno</span></div>
+      <div class="sec-head"><h2>Top Customers Form — Print</h2>
+        <span class="hint">PDF chahiye to neeche wala button dabao — asal .pdf file download hogi</span></div>
       <div class="actions" style="margin:0 0 18px">
+        <button class="btn" id="printPdfBtn" type="button">PDF Summary Download (.pdf)</button>
         <button class="btn ghost" id="copyBtn" type="button">Summary Copy Karo</button>
         <button class="btn ghost" id="backSummaryBtn" type="button">Overview Par Wapas</button>
       </div>
@@ -1809,9 +1906,9 @@ body{background:
       <div class="modal-actions">
         <button class="btn" id="excelFullBtn" type="button">Excel — Complete Summary (.xlsx)</button>
         <button class="btn" id="excelMonthlyBtn" type="button">Excel — Monthly, Har Mahina Alag Sheet (.xlsx)</button>
-        <button class="btn" id="pdfFullBtn" type="button">PDF — Complete Summary</button>
+        <button class="btn" id="pdfFullBtn" type="button">PDF — Complete Summary (.pdf Download)</button>
         <button class="btn ghost" id="excelTopBtn" type="button">Excel — Top 10 Only</button>
-        <button class="btn ghost" id="pdfTopBtn" type="button">PDF — Top 10 Only</button>
+        <button class="btn ghost" id="pdfTopBtn" type="button">PDF — Top 10 Only (.pdf Download)</button>
         <button class="btn ghost" id="csvFullBtn" type="button">CSV — Full Lists (Orders)</button>
         <button class="btn ghost" id="printFormBtn" type="button">Top Customers Form</button>
         <button class="btn" id="labelsBtn" type="button">Address Labels Dekho</button>
@@ -3169,7 +3266,10 @@ function renderWinners(s){
 function renderAll(){
   var s=stats();
   $("sampleBadge").classList.toggle("on",state.isSample);
-  renderFiles(); renderWinners(s); renderKpis(s); renderRepeat(s); renderBooks(s); renderAreas(s);
+  /* Home ke donut + trend line sab se pehle — kisi aur hisse mein
+     masla ho bhi jaye to home chart hamesha nazar aye */
+  renderKpis(s); renderHomeDash(s); renderLabels(s);
+  renderFiles(); renderWinners(s); renderRepeat(s); renderBooks(s); renderAreas(s);
   $("navRepeat").textContent=s.customers.length?fmt(s.customers.length):"";
   $("navBooks").textContent=s.books.length?fmt(s.books.length):"";
   $("navAreas").textContent=s.cities.filter(function(c){return c.city;}).length?fmt(s.cities.filter(function(c){return c.city;}).length):"";
@@ -3182,8 +3282,8 @@ function renderAll(){
   renderBanners(s,checkCount); renderInsights(s); renderCustomerExtras(s); renderBookTools(s); renderCoPurchased(s); renderUnclear(s); renderDuplicates(s);
   renderQuality(s); renderFilesInfo(s);
   renderCountries(s); renderPeriods(s); renderRange(s); renderOrders(s); renderForm(s);
-  renderCustomerSheet(s); renderLabels(s); renderMonthly(s);
-  renderQuick(s); renderFinder(s); renderSummarySections(s); renderHomeDash(s);
+  renderCustomerSheet(s); renderMonthly(s);
+  renderQuick(s); renderFinder(s); renderSummarySections(s);
   renderBookGraph(s); renderCityTopBook(s); renderRepeatOnly(s); renderDailyDetail(s);
   $("navSheet").textContent=s.customers.length?fmt(s.customers.length):"";
 }
@@ -3253,7 +3353,30 @@ function donutSVG(s,size){
   var parts=top.map(function(c,i){return {label:c.city,orders:c.orders,color:CHART_COLORS[i]};});
   if(rest>0) parts.push({label:"Baaki / confirm nahi",orders:rest,color:CHART_COLORS[5]});
   var total=parts.reduce(function(a,x){return a+x.orders;},0);
-  if(!total) return emptyHTML("Abhi sheher ka data nahi hai.");
+  if(!total){
+    /* Khaali data par bhi donut chart nazar aye — halke rang ke hisse,
+       beech mein 0, neeche saaf note ke data aate hi asal hisse bharenge */
+    var ghost=[["#278BFF",.34],["#8957FF",.27],["#28D9F5",.21],["#20D6A0",.18]];
+    var gc=2*Math.PI*70, goff=0;
+    var grings=ghost.map(function(g){
+      var seg='<circle cx="90" cy="90" r="70" fill="none" stroke="'+g[0]+
+        '" stroke-width="30" opacity="0.35" stroke-dasharray="'+
+        Math.max(0,g[1]*gc-3)+' '+gc+'" stroke-dashoffset="'+(-goff*gc)+
+        '" transform="rotate(-90 90 90)"/>';
+      goff+=g[1]; return seg;
+    }).join("");
+    return '<div class="donut-wrap"><svg class="chart-svg" style="width:'+(size||190)+
+      'px;flex:none" viewBox="0 0 180 180" role="img" aria-label="Sheher ke hisaab se orders donut chart — abhi data nahi">'+
+      grings+
+      '<text x="90" y="86" text-anchor="middle" fill="#fff" font-size="30" font-weight="800">0</text>'+
+      '<text x="90" y="108" text-anchor="middle" fill="#a9bde0" font-size="13" font-weight="700">pakka orders</text></svg>'+
+      '<div class="donut-legend">'+
+      CHART_COLORS.slice(0,4).map(function(c){
+        return '<div><span class="dot" style="background:'+c+';color:'+c+
+          '"></span>Sheher <span class="pct">0% · 0</span></div>';
+      }).join("")+'</div></div>'+
+      '<p class="chart-empty-note">Abhi sheher ka data nahi hai — chat file daalte hi donut ke hisse asal shehron se bhar jayenge.</p>';
+  }
   var r=70,cx=90,cy=90,circ=2*Math.PI*r,offset=0;
   var circles=parts.map(function(x){
     var frac=x.orders/total;
@@ -3274,24 +3397,58 @@ function donutSVG(s,size){
     '<div class="donut-legend">'+legend+'</div></div>';
 }
 function trendPoints(s){
+  /* Trend line hamesha poori bane gi: beech ke khaali mahine/din 0 ke
+     saath, aur data bilkul na ho to aaj tak ke aakhri hisse 0 par —
+     ek point ya khaali jagah kabhi nahi ayegi */
   var mode=state.trendMode||"monthly";
+  var pakka=s.pakka||[];
+  var latest=pakka.length?
+    new Date(Math.max.apply(null,pakka.map(function(o){return o.date.getTime();}))):
+    new Date();
+  var counts={}, points=[], i, d, key;
   if(mode==="monthly"){
-    return monthsList(s).slice(0,12).reverse().map(function(m){
-      return {label:m.label.split(" ")[0],count:m.stats.pakka.length};
+    pakka.forEach(function(o){
+      key=o.date.getFullYear()+"-"+o.date.getMonth();
+      counts[key]=(counts[key]||0)+1;
     });
+    for(i=11;i>=0;i--){
+      d=new Date(latest.getFullYear(),latest.getMonth()-i,1);
+      key=d.getFullYear()+"-"+d.getMonth();
+      points.push({label:MONTHS[d.getMonth()]+" "+String(d.getFullYear()).slice(2),
+        count:counts[key]||0});
+    }
+    return points;
   }
-  var g=periodGroups(s.pakka);
-  var groups=(mode==="daily"?g.daily:g.weekly).slice(0,12).reverse();
-  return groups.map(function(x){
-    var label=x.label;
-    if(mode==="daily") label=label.split(" ").slice(0,2).join(" ");
-    else label=label.split(" – ")[0].split(" ").slice(0,2).join(" ");
-    return {label:label,count:x.count};
+  if(mode==="daily"){
+    pakka.forEach(function(o){
+      key=isoDate(o.date); counts[key]=(counts[key]||0)+1;
+    });
+    for(i=13;i>=0;i--){
+      d=new Date(latest.getFullYear(),latest.getMonth(),latest.getDate()-i);
+      points.push({label:d.getDate()+" "+MONTHS[d.getMonth()],
+        count:counts[isoDate(d)]||0});
+    }
+    return points;
+  }
+  /* weekly: har haftay ke Monday se ginna */
+  function mondayOf(dt){
+    var m=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate());
+    m.setDate(m.getDate()-((m.getDay()+6)%7)); return m;
+  }
+  pakka.forEach(function(o){
+    key=isoDate(mondayOf(o.date)); counts[key]=(counts[key]||0)+1;
   });
+  var lastMonday=mondayOf(latest);
+  for(i=7;i>=0;i--){
+    d=new Date(lastMonday.getFullYear(),lastMonday.getMonth(),lastMonday.getDate()-i*7);
+    points.push({label:d.getDate()+" "+MONTHS[d.getMonth()],
+      count:counts[isoDate(d)]||0});
+  }
+  return points;
 }
 function lineSVG(s){
   var points=trendPoints(s);
-  if(!points.length) return emptyHTML("Abhi trend data nahi hai.");
+  var hasData=points.some(function(p){return p.count>0;});
   var W=640,H=270,padL=44,padR=18,padT=30,padB=42;
   var max=Math.max.apply(null,points.map(function(m){return m.count;}))||1;
   var stepX=points.length>1?(W-padL-padR)/(points.length-1):0;
@@ -3325,7 +3482,8 @@ function lineSVG(s){
     '<polygon points="'+area+'" fill="url(#areaGrad)"/>'+
     '<polyline points="'+line+'" fill="none" stroke="url(#lineGrad)" stroke-width="4.5" '+
     'stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 10px rgba(90,120,255,.8))"/>'+
-    dots+'</svg>';
+    dots+'</svg>'+
+    (hasData?"":'<p class="chart-empty-note">Abhi trend data nahi hai — chat file daalte hi line asal orders par uthay gi.</p>');
 }
 function homeBars(rows,total){
   if(!rows.length) return emptyHTML("Abhi data nahi hai.");
@@ -3531,16 +3689,22 @@ function renderCustomerSheet(s){
       g.monthly.slice(0,12).map(function(m){return esc(m.label)+" — "+fmt(m.count);}).join(" · ")+'</b></p>':"");
 }
 function labelHTML(name,address,cityLine,phone,meta){
+  /* Har label par upar FROM (bhejne wala — hamesha wahi jo ek dafa
+     save kiya) aur neeche TO (customer). From khaali ho tab bhi
+     naam / pata / phone ki teen linein saaf nazar ayengi. */
   var from=state.sender||{};
-  var fromHTML='<div class="al-from"><span class="al-tag">FROM</span>'+
-    (from.name||from.address||from.phone?
-      '<div class="al-from-name">'+esc(from.name||"")+'</div>'+
-      (from.address?'<div class="al-from-addr">'+esc(from.address)+'</div>':"")+
-      (from.phone?'<div class="al-from-phone">'+esc(from.phone)+'</div>':"")
-      :'<div class="al-from-addr">From likhna baqi hai — upar walay form mein ek dafa naam, pata aur number likh do.</div>')+
+  function fromLine(label,value,big){
+    return '<div class="al-line'+(big?" al-from-name":"")+'"><b>'+label+':</b> '+
+      (value?esc(value):'<span class="al-blank">____________________</span>')+'</div>';
+  }
+  var fromHTML='<div class="al-from"><span class="al-tag">FROM — Bhejne Wala</span>'+
+    fromLine("Naam",from.name,true)+
+    fromLine("Pata",from.address)+
+    fromLine("Phone",from.phone)+
+    (from.name||from.address||from.phone?"":'<div class="al-line" style="font-size:13.5px;color:#5a6470">Upar walay form mein ek dafa likh do — phir har label par yahi From ayega.</div>')+
     '</div>';
   return '<div class="addr-label">'+fromHTML+
-    '<div class="al-to"><span class="al-tag">TO</span>'+
+    '<div class="al-to"><span class="al-tag">TO — Customer</span>'+
     '<div class="al-name">'+esc(name)+'</div>'+
     '<div class="al-addr">'+esc(address||"Pata likha nahi mila — parcel se pehle confirm kar lo")+'</div>'+
     '<div class="al-city">'+esc(cityLine)+'</div>'+
@@ -5298,46 +5462,366 @@ function pdfCell(v,header){
   if(typeof v==="number") return fmt(v);
   return String(v);
 }
+/* ---------- Asal PDF file download ----------
+   Button dabate hi .pdf file banti aur download hoti hai, print view
+   nahi khulta. Har page canvas par banta hai taake Urdu naam browser
+   ki apni shaping se saaf ayen, phir pages ek PDF file mein judte hain. */
+var pdfBusy=false;
+function pdfWrap(ctx,text,maxW,maxLines){
+  var words=String(text==null?"":text).replace(/\s+/g," ").trim().split(" ");
+  var lines=[],line="";
+  function pushWord(w){
+    while(ctx.measureText(w).width>maxW&&w.length>1){
+      var cut=w.length-1;
+      while(cut>1&&ctx.measureText(w.slice(0,cut)).width>maxW) cut--;
+      if(line){ lines.push(line); line=""; }
+      lines.push(w.slice(0,cut)); w=w.slice(cut);
+    }
+    return w;
+  }
+  words.forEach(function(w){
+    if(!w) return;
+    w=pushWord(w);
+    var trial=line?line+" "+w:w;
+    if(ctx.measureText(trial).width<=maxW||!line) line=trial;
+    else{ lines.push(line); line=w; }
+  });
+  if(line) lines.push(line);
+  if(!lines.length) lines=["—"];
+  if(maxLines&&lines.length>maxLines){
+    lines=lines.slice(0,maxLines);
+    var last=lines[maxLines-1];
+    while(last.length>1&&ctx.measureText(last+"…").width>maxW) last=last.slice(0,-1);
+    lines[maxLines-1]=last+"…";
+  }
+  return lines;
+}
+function pdfRoundRect(ctx,x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r);
+  ctx.closePath();
+}
+function pdfBg(ctx,W,H){
+  var g=ctx.createLinearGradient(0,0,W,H);
+  g.addColorStop(0,"#0a1c4d"); g.addColorStop(.55,"#071331"); g.addColorStop(1,"#040a1c");
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  var glow=ctx.createRadialGradient(W*.88,-H*.08,10,W*.88,-H*.08,W*.75);
+  glow.addColorStop(0,"rgba(137,87,255,.38)"); glow.addColorStop(1,"rgba(137,87,255,0)");
+  ctx.fillStyle=glow; ctx.fillRect(0,0,W,H);
+  glow=ctx.createRadialGradient(-W*.1,H*.42,10,-W*.1,H*.42,W*.7);
+  glow.addColorStop(0,"rgba(39,139,255,.30)"); glow.addColorStop(1,"rgba(39,139,255,0)");
+  ctx.fillStyle=glow; ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle="rgba(96,150,255,.55)"; ctx.lineWidth=3;
+  pdfRoundRect(ctx,18,18,W-36,H-36,26); ctx.stroke();
+}
+function pdfFooter(ctx,W,H,pageNo){
+  ctx.fillStyle="#7F95BD"; ctx.font="700 17px 'Plus Jakarta Sans',Arial,sans-serif";
+  ctx.textAlign="left"; ctx.fillText("CountDrop — Complete Summary",44,H-30);
+  ctx.textAlign="right"; ctx.fillText("Page "+pageNo,W-44,H-30);
+  ctx.textAlign="left";
+}
+function canvasJpegBytes(canvas){
+  return new Promise(function(resolve,reject){
+    function fromDataUrl(){
+      try{
+        var b64=canvas.toDataURL("image/jpeg",0.72).split(",")[1];
+        var bin=atob(b64),bytes=new Uint8Array(bin.length);
+        for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+        resolve(bytes);
+      }catch(e){ reject(e); }
+    }
+    if(canvas.toBlob){
+      canvas.toBlob(function(blob){
+        if(!blob){ fromDataUrl(); return; }
+        blob.arrayBuffer().then(function(buf){ resolve(new Uint8Array(buf)); },fromDataUrl);
+      },"image/jpeg",0.72);
+    } else fromDataUrl();
+  });
+}
+function assemblePDF(pages){
+  var enc=new TextEncoder(),chunks=[],offsets=[],pos=0;
+  function push(bytes){ chunks.push(bytes); pos+=bytes.length; }
+  function pushText(t){ push(enc.encode(t)); }
+  function obj(num,bodyBytes){
+    offsets[num]=pos;
+    pushText(num+" 0 obj\n"); push(bodyBytes); pushText("\nendobj\n");
+  }
+  pushText("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
+  var kids=pages.map(function(_,i){ return (3+i*3)+" 0 R"; }).join(" ");
+  obj(1,enc.encode("<< /Type /Catalog /Pages 2 0 R >>"));
+  obj(2,enc.encode("<< /Type /Pages /Kids ["+kids+"] /Count "+pages.length+" >>"));
+  pages.forEach(function(pg,i){
+    var pageObj=3+i*3,contentObj=4+i*3,imageObj=5+i*3;
+    obj(pageObj,enc.encode("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+
+      pg.pageW+" "+pg.pageH+"] /Resources << /XObject << /Im0 "+imageObj+
+      " 0 R >> >> /Contents "+contentObj+" 0 R >>"));
+    var content="q "+pg.pageW+" 0 0 "+pg.pageH+" 0 0 cm /Im0 Do Q";
+    obj(contentObj,enc.encode("<< /Length "+content.length+" >>\nstream\n"+content+"\nendstream"));
+    offsets[imageObj]=pos;
+    pushText(imageObj+" 0 obj\n<< /Type /XObject /Subtype /Image /Width "+pg.width+
+      " /Height "+pg.height+" /ColorSpace /DeviceRGB /BitsPerComponent 8 "+
+      "/Filter /DCTDecode /Length "+pg.jpeg.length+" >>\nstream\n");
+    push(pg.jpeg);
+    pushText("\nendstream\nendobj\n");
+  });
+  var xrefPos=pos,total=3+pages.length*3;
+  var xref="xref\n0 "+total+"\n0000000000 65535 f \n";
+  for(var n=1;n<total;n++)
+    xref+=String(offsets[n]||0).padStart(10,"0")+" 00000 n \n";
+  pushText(xref+"trailer\n<< /Size "+total+" /Root 1 0 R >>\nstartxref\n"+xrefPos+"\n%%EOF");
+  return new Blob(chunks,{type:"application/pdf"});
+}
+function pdfCoverPage(s,mode,pageNo){
+  var W=900,H=1273,canvas=document.createElement("canvas");
+  canvas.width=W; canvas.height=H;
+  var ctx=canvas.getContext("2d");
+  pdfBg(ctx,W,H);
+  var x=56,y=84;
+  ctx.fillStyle="#7CC4FF"; ctx.font="800 24px 'Plus Jakarta Sans',Arial,sans-serif";
+  ctx.fillText("C O U N T D R O P",x,y); y+=64;
+  ctx.fillStyle="#FFFFFF"; ctx.font="800 62px 'Plus Jakarta Sans',Arial,sans-serif";
+  ctx.fillText("Complete Summary",x,y); y+=44;
+  ctx.fillStyle="#A9BDE0"; ctx.font="600 25px 'Plus Jakarta Sans',Arial,sans-serif";
+  pdfWrap(ctx,"Top Customers, Top City, Top Books, Monthly aur Customer Sheet — har hissa alag section mein, numbers bare bold.",W-112,2)
+    .forEach(function(l){ ctx.fillText(l,x,y); y+=34; });
+  y+=8;
+  ctx.fillStyle="#7CC4FF"; ctx.font="800 22px 'Plus Jakarta Sans',Arial,sans-serif";
+  ctx.fillText((state.isSample?"SAMPLE DATA · ":"")+
+    (mode==="top"?"Sirf Top 10":"Full List")+" · "+dstr(new Date()),x,y); y+=36;
+  var kpis=[[fmt(s.active.length),"Kul Orders"],[fmt(s.pakka.length),"Pakka Orders"],
+    [fmt(s.customers.length),"Customers"],[fmt(s.repeat.length),"Repeat Customers"]];
+  var kw=(W-112-20)/2,kh=138;
+  kpis.forEach(function(k,i){
+    var kx=x+(i%2)*(kw+20),ky=y+Math.floor(i/2)*(kh+18);
+    ctx.fillStyle="rgba(20,40,100,.62)";
+    pdfRoundRect(ctx,kx,ky,kw,kh,22); ctx.fill();
+    ctx.strokeStyle="rgba(96,150,255,.55)"; ctx.lineWidth=2; ctx.stroke();
+    ctx.fillStyle="#FFFFFF"; ctx.font="800 56px 'Plus Jakarta Sans',Arial,sans-serif";
+    ctx.fillText(k[0],kx+26,ky+66);
+    ctx.fillStyle="#A9BDE0"; ctx.font="700 23px 'Plus Jakarta Sans',Arial,sans-serif";
+    ctx.fillText(k[1],kx+26,ky+106);
+  });
+  y+=2*kh+18+42;
+  /* Donut chart — sheher ke hisaab se */
+  ctx.fillStyle="#FFFFFF"; ctx.font="800 30px 'Plus Jakarta Sans',Arial,sans-serif";
+  ctx.fillText("Sheher Ke Hisaab Se Orders — Donut Chart",x,y); y+=26;
+  var cities=s.cities.filter(function(c){return c.city;});
+  var top=cities.slice(0,5);
+  var rest=cities.slice(5).reduce(function(a,c){return a+c.orders;},0)+
+    (s.cities.filter(function(c){return !c.city;})[0]||{orders:0}).orders;
+  var parts=top.map(function(c,i){return {label:c.city,orders:c.orders,color:CHART_COLORS[i]};});
+  if(rest>0) parts.push({label:"Baaki / confirm nahi",orders:rest,color:CHART_COLORS[5]});
+  var total=parts.reduce(function(a,p){return a+p.orders;},0);
+  var cx=x+150,cy=y+150;
+  if(total>0){
+    var start=-Math.PI/2;
+    parts.forEach(function(p){
+      var sweep=p.orders/total*Math.PI*2;
+      ctx.beginPath();
+      ctx.arc(cx,cy,118,start+0.015,start+sweep-0.015);
+      ctx.strokeStyle=p.color; ctx.lineWidth=54;
+      ctx.shadowColor=p.color; ctx.shadowBlur=18; ctx.stroke(); ctx.shadowBlur=0;
+      start+=sweep;
+    });
+  } else {
+    ctx.beginPath(); ctx.arc(cx,cy,118,0,Math.PI*2);
+    ctx.strokeStyle="rgba(120,160,255,.35)"; ctx.lineWidth=54; ctx.stroke();
+  }
+  ctx.fillStyle="#FFFFFF"; ctx.font="800 48px 'Plus Jakarta Sans',Arial,sans-serif";
+  ctx.textAlign="center"; ctx.fillText(fmt(total),cx,cy+8);
+  ctx.fillStyle="#A9BDE0"; ctx.font="700 20px 'Plus Jakarta Sans',Arial,sans-serif";
+  ctx.fillText("pakka orders",cx,cy+40); ctx.textAlign="left";
+  var ly=y+52;
+  (parts.length?parts:[{label:"Abhi sheher ka data nahi",orders:0,color:"#278BFF"}])
+    .forEach(function(p){
+      ctx.fillStyle=p.color; pdfRoundRect(ctx,x+330,ly-20,22,22,6); ctx.fill();
+      ctx.fillStyle="#EEF4FF"; ctx.font="700 24px 'Plus Jakarta Sans',Arial,sans-serif";
+      var label=pdfWrap(ctx,p.label+" — "+pct(p.orders,total)+"% · "+fmt(p.orders),W-x-330-70,1)[0];
+      ctx.fillText(label,x+366,ly); ly+=44;
+    });
+  y+=330;
+  /* Trend line graph — monthly */
+  ctx.fillStyle="#FFFFFF"; ctx.font="800 30px 'Plus Jakarta Sans',Arial,sans-serif";
+  ctx.fillText("Monthly Orders — Trend Line Graph",x,y); y+=24;
+  var savedMode=state.trendMode; state.trendMode="monthly";
+  var points=trendPoints(s); state.trendMode=savedMode;
+  var plotX=x+52,plotW=W-112-70,plotY=y+44,plotH=190;
+  var max=Math.max.apply(null,points.map(function(p){return p.count;}))||1;
+  [0,.5,1].forEach(function(f){
+    var gy=plotY+f*plotH;
+    ctx.strokeStyle="rgba(120,160,255,.22)"; ctx.lineWidth=1.5;
+    ctx.beginPath(); ctx.moveTo(plotX,gy); ctx.lineTo(plotX+plotW,gy); ctx.stroke();
+    ctx.fillStyle="#7F95BD"; ctx.font="700 18px 'Plus Jakarta Sans',Arial,sans-serif";
+    ctx.textAlign="right"; ctx.fillText(fmt(Math.round(max*(1-f))),plotX-10,gy+6);
+    ctx.textAlign="left";
+  });
+  var pts=points.map(function(p,i){
+    return {x:plotX+(points.length>1?i*plotW/(points.length-1):plotW/2),
+      y:plotY+(1-p.count/max)*plotH,p:p};
+  });
+  var areaGrad=ctx.createLinearGradient(0,plotY,0,plotY+plotH);
+  areaGrad.addColorStop(0,"rgba(80,110,255,.45)"); areaGrad.addColorStop(1,"rgba(80,110,255,0)");
+  ctx.beginPath(); ctx.moveTo(pts[0].x,plotY+plotH);
+  pts.forEach(function(pt){ ctx.lineTo(pt.x,pt.y); });
+  ctx.lineTo(pts[pts.length-1].x,plotY+plotH); ctx.closePath();
+  ctx.fillStyle=areaGrad; ctx.fill();
+  var lineGrad=ctx.createLinearGradient(plotX,0,plotX+plotW,0);
+  lineGrad.addColorStop(0,"#278BFF"); lineGrad.addColorStop(1,"#8957FF");
+  ctx.beginPath();
+  pts.forEach(function(pt,i){ if(i===0) ctx.moveTo(pt.x,pt.y); else ctx.lineTo(pt.x,pt.y); });
+  ctx.strokeStyle=lineGrad; ctx.lineWidth=6; ctx.lineJoin="round"; ctx.lineCap="round";
+  ctx.shadowColor="rgba(90,120,255,.85)"; ctx.shadowBlur=16; ctx.stroke(); ctx.shadowBlur=0;
+  pts.forEach(function(pt){
+    ctx.beginPath(); ctx.arc(pt.x,pt.y,8,0,Math.PI*2);
+    ctx.fillStyle="#0B1124"; ctx.fill();
+    ctx.strokeStyle="#28D9F5"; ctx.lineWidth=4.5; ctx.stroke();
+    ctx.fillStyle="#FFFFFF"; ctx.font="800 19px 'Plus Jakarta Sans',Arial,sans-serif";
+    ctx.textAlign="center"; ctx.fillText(fmt(pt.p.count),pt.x,pt.y-16);
+    ctx.fillStyle="#A9BDE0"; ctx.font="700 17px 'Plus Jakarta Sans',Arial,sans-serif";
+    ctx.fillText(pt.p.label,pt.x,plotY+plotH+30); ctx.textAlign="left";
+  });
+  y=plotY+plotH+66;
+  var tc=s.customers[0],tb=s.books[0];
+  var tcity=cities[0];
+  var tops=[["★ Top Customers",tc?tc.name+" — "+fmt(tc.orders)+" orders":"—"],
+    ["★ Top City",tcity?tcity.city+" — "+fmt(tcity.orders)+" orders":"—"],
+    ["★ Top Books",tb?tb.title+" — "+fmt(tb.orders)+" orders":"—"]];
+  tops.forEach(function(t){
+    ctx.fillStyle="#7CC4FF"; ctx.font="800 23px 'Plus Jakarta Sans',Arial,sans-serif";
+    ctx.fillText(t[0],x,y);
+    ctx.fillStyle="#EEF4FF"; ctx.font="700 23px 'Plus Jakarta Sans',Arial,sans-serif";
+    ctx.fillText(pdfWrap(ctx,t[1],W-x-300,1)[0],x+250,y);
+    y+=38;
+  });
+  pdfFooter(ctx,W,H,pageNo);
+  return canvas;
+}
+async function buildSummaryPDF(s,mode,onPage){
+  var pages=[],pageNo=0;
+  async function addPage(canvas,pageW,pageH){
+    pageNo++;
+    var jpeg=await canvasJpegBytes(canvas);
+    pages.push({jpeg:jpeg,width:canvas.width,height:canvas.height,pageW:pageW,pageH:pageH});
+    if(onPage) onPage(pageNo);
+    if(pageNo%8===0) await new Promise(function(r){ setTimeout(r,0); });
+  }
+  await addPage(pdfCoverPage(s,mode,1),595,842);
+  /* PDF summary hai, database dump nahi: cover ke baad kul hisaab,
+     monthly (har mahina alag table mein), Top Customers, Customer
+     Sheet, Top City, Top Books, Country aur Monthly sections.
+     Har mahine ki alag sheets, history aur har order ki detail
+     Excel Full List mein milti hai — PDF halki aur jaldi banti hai. */
+  var pdfSections={"Summary":1,"Monthly Summary":1,"Top Customers":1,
+    "Customer Sheet":1,"Top City":1,"Top Books":1,"Country":1,"Monthly":1};
+  var sheets=excelSheets(s,mode).filter(function(sh){ return pdfSections[sh.name]; });
+  for(var si=0;si<sheets.length;si++){
+    var sh=sheets[si];
+    for(var bi=0;bi<sh.blocks.length;bi++){
+      var block=sh.blocks[bi];
+      var W=1273,H=900,margin=46,tableW=W-margin*2;
+      var header=block.header||["Detail"];
+      var colWs;
+      if(block.merge||header.length===1){ colWs=[tableW]; }
+      else{
+        var raw=sh.widths.slice(0,header.length);
+        while(raw.length<header.length) raw.push(14);
+        var rawTotal=raw.reduce(function(a,b){return a+b;},0)||1;
+        var base=Math.min(64,tableW/header.length*0.55);
+        colWs=raw.map(function(w){ return base+(tableW-base*header.length)*w/rawTotal; });
+      }
+      var many=header.length>11;
+      var fontSize=many?15:17,lineH=many?20:22;
+      var rows=block.rows&&block.rows.length?block.rows:[["Data nahi hai."]];
+      var ri=0,continued=false;
+      while(ri<rows.length){
+        var canvas=document.createElement("canvas");
+        canvas.width=W; canvas.height=H;
+        var ctx=canvas.getContext("2d");
+        pdfBg(ctx,W,H);
+        var y=64;
+        ctx.fillStyle="#FFFFFF"; ctx.font="800 34px 'Plus Jakarta Sans',Arial,sans-serif";
+        ctx.fillText(pdfWrap(ctx,"CountDrop — "+sh.name,tableW,1)[0],margin,y); y+=38;
+        ctx.fillStyle="#9FD8FF"; ctx.font="800 24px 'Plus Jakarta Sans',Arial,sans-serif";
+        ctx.fillText(pdfWrap(ctx,block.heading+(continued?" (jaari)":""),tableW,1)[0],margin,y); y+=30;
+        ctx.fillStyle="#A9BDE0"; ctx.font="600 17px 'Plus Jakarta Sans',Arial,sans-serif";
+        ctx.fillText(pdfWrap(ctx,sheetSubtitle(mode),tableW,1)[0],margin,y); y+=22;
+        /* Header row */
+        var headerH=48;
+        ctx.fillStyle="rgba(10,23,61,.92)";
+        pdfRoundRect(ctx,margin,y,tableW,headerH,10); ctx.fill();
+        ctx.strokeStyle="rgba(96,150,255,.6)"; ctx.lineWidth=2; ctx.stroke();
+        ctx.font="800 "+(many?15:17)+"px 'Plus Jakarta Sans',Arial,sans-serif";
+        var hx=margin;
+        header.forEach(function(h,ci){
+          ctx.fillStyle="#FFFFFF";
+          pdfWrap(ctx,h,colWs[ci]-16,2).forEach(function(l,li){
+            ctx.fillText(l,hx+8,y+24+li*20);
+          });
+          hx+=colWs[ci];
+        });
+        y+=headerH+8;
+        var bottom=H-56,startY=y;
+        while(ri<rows.length){
+          var row=rows[ri];
+          ctx.font="600 "+fontSize+"px 'Plus Jakarta Sans',Arial,sans-serif";
+          var cellLines=header.map(function(h,ci){
+            var v=block.merge?row[0]:row[ci];
+            return pdfWrap(ctx,pdfCell(v,h),colWs[ci]-16,block.merge?7:3);
+          });
+          var maxLines=Math.max.apply(null,cellLines.map(function(l){return l.length;}));
+          var rowH=Math.max(32,maxLines*lineH+12);
+          if(y+rowH>bottom&&y>startY) break;
+          if(block.top&&ri===0&&!continued){
+            ctx.fillStyle="rgba(56,120,255,.30)";
+            pdfRoundRect(ctx,margin,y,tableW,rowH,8); ctx.fill();
+          } else if(ri%2===1){
+            ctx.fillStyle="rgba(255,255,255,.045)";
+            ctx.fillRect(margin,y,tableW,rowH);
+          }
+          var cx2=margin;
+          cellLines.forEach(function(lines,ci){
+            ctx.font=(ci===0&&!block.merge?"800 ":"600 ")+fontSize+
+              "px 'Plus Jakarta Sans',Arial,sans-serif";
+            ctx.fillStyle=ci===0&&!block.merge?"#9FD8FF":"#EEF4FF";
+            lines.forEach(function(l,li){
+              ctx.fillText(l,cx2+8,y+fontSize+6+li*lineH);
+            });
+            cx2+=colWs[ci];
+          });
+          ctx.strokeStyle="rgba(120,160,255,.20)"; ctx.lineWidth=1;
+          ctx.beginPath(); ctx.moveTo(margin,y+rowH); ctx.lineTo(margin+tableW,y+rowH); ctx.stroke();
+          y+=rowH; ri++;
+        }
+        pdfFooter(ctx,W,H,pageNo+1);
+        await addPage(canvas,842,595);
+        continued=true;
+      }
+    }
+  }
+  return assemblePDF(pages);
+}
 function downloadPDF(mode){
   var s=stats();
   if(!s.live.length){ toast("Pehle data daalo, phir PDF bane gi."); return; }
+  if(pdfBusy){ toast("PDF ban rahi hai — thoda sabar karo, file khud download ho jayegi."); return; }
   closeDownloadModal();
-  var sheets=excelSheets(s,mode);
-  var cover='<section class="pdf-cover"><p class="note" style="margin:0;font-weight:800;letter-spacing:.16em;color:#7cc4ff">COUNTDROP</p>'+
-    '<h3>Complete Summary</h3>'+
-    '<p class="note" style="margin:0">'+(state.isSample?"SAMPLE DATA · ":"")+
-    "Top Customers, Top City, Top Books, Monthly aur Customer Sheet — har hissa alag section mein, numbers bare bold.</p>"+
-    '<div class="pdf-kpis">'+
-    [[fmt(s.active.length),"Kul Orders"],[fmt(s.pakka.length),"Pakka Orders"],
-     [fmt(s.customers.length),"Customers"],[fmt(s.repeat.length),"Repeat Customers"]]
-     .map(function(k){return '<div class="pdf-kpi"><div class="n">'+k[0]+'</div><div class="l">'+k[1]+'</div></div>';}).join("")+
-    '</div><div class="pdf-charts">'+
-    '<div class="pdf-chart"><h4>Sheher Ke Hisaab Se Orders</h4>'+donutSVG(s,160)+'</div>'+
-    '<div class="pdf-chart"><h4>Monthly Orders — Line Graph</h4>'+lineSVG(s)+'</div>'+
-    '</div></section>';
-  $("printComplete").innerHTML=cover+sheets.map(function(sh){
-    return "<section><h3>CountDrop — "+esc(sh.name)+"</h3>"+
-      '<p class="note" style="margin:0">'+esc(sheetSubtitle(mode))+"</p>"+
-      sh.blocks.map(function(block){
-        var colW=sh.widths.slice(0,block.header.length);
-        var colTotal=colW.reduce(function(a,b){return a+b;},0)||1;
-        return "<h4>"+esc(block.heading)+"</h4>"+
-          '<div class="table-wrap"><table style="table-layout:fixed;width:100%"><colgroup>'+
-          colW.map(function(w){return '<col style="width:'+(Math.round(w/colTotal*1000)/10)+'%">';}).join("")+
-          "</colgroup><thead><tr>"+
-          block.header.map(function(h){return "<th>"+esc(h)+"</th>";}).join("")+
-          "</tr></thead><tbody>"+
-          (block.rows.length?block.rows.map(function(row,ri){
-            return '<tr'+(block.top&&ri===0?' class="winner-row"':"")+">"+
-              block.header.map(function(h,ci){
-                return "<td>"+esc(pdfCell(row[ci],h))+"</td>";
-              }).join("")+"</tr>";
-          }).join(""):'<tr><td>Data nahi hai.</td></tr>')+
-          "</tbody></table></div>";
-      }).join("")+"</section>";
-  }).join("");
-  showView("print");
-  toast("Complete Summary print ke liye tayyar hai — browser ke menu se Print karo aur “Save as PDF” chuno. Urdu naam is tareeqay se nahi tootte.");
+  pdfBusy=true;
+  toast("PDF ban rahi hai — asal .pdf file download hogi, print view nahi khulega.");
+  setTimeout(function(){
+    buildSummaryPDF(s,mode,function(n){
+      if(n%20===0) toast("PDF ban rahi hai… page "+n+" tayyar hai.");
+    }).then(function(blob){
+      pdfBusy=false;
+      saveBlob(blob,"countdrop-complete-summary-"+
+        (mode==="top"?"top-10":"full-list")+".pdf");
+      toast("PDF summary download ho gayi hai — asal .pdf file hai, pehle page par KPI, donut chart aur trend line graph ke saath.");
+    }).catch(function(){
+      pdfBusy=false;
+      toast("PDF nahi ban saki — dobara try karo, ya Excel download kar lo.");
+    });
+  },40);
 }
 $("excelFullBtn").addEventListener("click",function(){ downloadExcel("full"); });
 $("excelMonthlyBtn").addEventListener("click",function(){ downloadExcel("monthly"); });
@@ -5446,6 +5930,7 @@ $("backBtn").addEventListener("click",function(){
 });
 $("homeExcelBtn").addEventListener("click",function(){ showView("downloadCenter"); });
 $("homePdfBtn").addEventListener("click",function(){ downloadPDF("full"); });
+$("printPdfBtn").addEventListener("click",function(){ downloadPDF("full"); });
 $("menuBtn").addEventListener("click",function(){
   var open=$("sidebar").classList.toggle("open");
   $("backdrop").hidden=!open;
